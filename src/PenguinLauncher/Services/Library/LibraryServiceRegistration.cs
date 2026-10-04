@@ -1,0 +1,22 @@
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace PenguinLauncher.Services.Library;
+
+public static class LibraryServiceRegistration
+{
+    public static IServiceCollection AddLibraryServices(this IServiceCollection services)
+    {
+        var appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PenguinLauncher");
+        services.TryAddSingleton(TimeProvider.System);
+        services.TryAddSingleton<ILegacyStateReader>(_ => new LegacyStateReader(Path.Combine(appData, "state.json")));
+        services.TryAddSingleton<IStoredAccountCatalog, StoredAccountCatalog>();
+        services.TryAddSingleton<ILibraryFileSystem, LibraryFileSystem>();
+        services.TryAddSingleton<ILibrarySnapshotStore>(provider => new LibrarySnapshotStore(Path.Combine(appData, "library"),
+            provider.GetRequiredService<ILibraryFileSystem>(), provider.GetRequiredService<TimeProvider>()));
+        services.TryAddSingleton<LibraryProjectionService>();
+        services.TryAddSingleton<LibraryMigration>();
+        services.TryAddSingleton<IInstallationProbe, InstallationProbe>();
+        services.TryAddSingleton<LocalLibraryDiscovery>();
+        return services;
+    }
+}

@@ -18,7 +18,7 @@ public sealed class LibraryMigration(ILegacyStateReader reader, ILibrarySnapshot
             var memberships = ImmutableArray.CreateBuilder<LibraryMembership>();
             foreach (var game in legacy.Games)
             {
-                var key = LegacyKey(game);
+                var key = LibraryLegacyIdentity.Key(game);
                 games.Add(new(key, game.Id, game.Name, game.CoverImageUrl, game.BackgroundImageUrl, game.LaunchUri, false)
                 {
                     PlatformGameId = game.PlatformGameId
@@ -35,13 +35,5 @@ public sealed class LibraryMigration(ILegacyStateReader reader, ILibrarySnapshot
                 Memberships = document.Memberships.AddRange(memberships)
             };
         }, cancellationToken);
-    }
-
-    private static GameKey LegacyKey(Game game)
-    {
-        var id = game.PlatformGameId;
-        var stable = game.Platform == Platform.Steam && !string.IsNullOrEmpty(id) && id.All(c => c is >= '0' and <= '9')
-            || game.Platform == Platform.Riot && id is "valorant" or "league_of_legends" or "lor";
-        return new(game.Platform, stable ? id : "legacy:" + game.Id);
     }
 }

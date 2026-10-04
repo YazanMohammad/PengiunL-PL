@@ -6,6 +6,7 @@ using PenguinLauncher.Services.AccountSwapper;
 using PenguinLauncher.Services.GameScanner;
 using PenguinLauncher.Services.LaunchManager;
 using PenguinLauncher.Services.Storage;
+using PenguinLauncher.Services.Library;
 
 namespace PenguinLauncher;
 
@@ -72,6 +73,7 @@ public class Program
         builder.Services.AddSingleton<IGameScanner, EAGameScanner>();
         builder.Services.AddSingleton<IGameScanner, LinuxDesktopScanner>();
         builder.Services.AddSingleton<GameScannerService>();
+            builder.Services.AddLibraryServices();
 
         // Register launch manager
         builder.Services.AddSingleton<LaunchManagerService>();

@@ -53,7 +53,8 @@ public sealed class GuardApiFixture : IAsyncDisposable
         var storage = (JsonStorageService)RuntimeHelpers.GetUninitializedObject(typeof(JsonStorageService));
         var swapper = new RejectingAccountSwapper();
         var accounts = new AccountSwapperService([swapper], NullLogger<AccountSwapperService>.Instance);
-        var scanner = new GameScannerService([], accounts, storage, NullLogger<GameScannerService>.Instance);
+        // Guard requests must reject before game lookup; null dependencies fail before any library I/O.
+        var scanner = new GameScannerService(null!, null!, null!, null!, null!);
         var launcher = new LaunchManagerService(scanner, accounts, storage, NullLogger<LaunchManagerService>.Instance);
         builder.Services.AddSingleton(storage);
         builder.Services.AddSingleton(accounts);
