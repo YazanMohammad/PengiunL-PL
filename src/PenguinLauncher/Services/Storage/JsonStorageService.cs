@@ -8,11 +8,16 @@ namespace PenguinLauncher.Services.Storage;
 /// </summary>
 public class JsonStorageService
 {
-    private static readonly string AppDataDir = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "PenguinLauncher");
+    private readonly string AppDataDir;
+    private readonly string StateFilePath;
 
-    private static readonly string StateFilePath = Path.Combine(AppDataDir, "state.json");
+    public JsonStorageService(string? appDataDirectory = null)
+    {
+        AppDataDir = appDataDirectory ?? Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "PenguinLauncher");
+        StateFilePath = Path.Combine(AppDataDir, "state.json");
+    }
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
