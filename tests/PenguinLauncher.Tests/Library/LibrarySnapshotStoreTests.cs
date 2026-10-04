@@ -159,6 +159,8 @@ public sealed class LibrarySnapshotStoreTests
         var valid = LibraryDocument.Empty with { Games = [Game], Bindings = [Binding], Memberships = [Membership] };
         yield return [valid with { Games = [Game, Game] }];
         yield return [valid with { Games = [Game with { PublicId = "" }] }];
+        yield return [valid with { Games = [Game with { Name = null! }] }];
+        yield return [valid with { Games = [Game with { Key = new(Platform.Epic, "") }] }];
         yield return [valid with { Games = [Game, Game with { Key = new(Platform.Epic, "Other") }] }];
         yield return [valid with { Games = [Game with { Key = new((Platform)99, "A") }] }];
         yield return [valid with { Bindings = [Binding, Binding] }];
@@ -422,5 +424,23 @@ public sealed class LibrarySnapshotStoreTests
         cancellation.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => read);
         Assert.False(File.Exists(Path.Combine(directory.RootPath, "library-v1.json")));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \t\r\n ")]
+    public async Task NonNullBlankGameTitlesCommitAndRoundTripVerbatim(string title)
+    {
+        using var directory = new TemporaryDirectory();
+        await using var store = Create(directory);
+        var result = await store.UpdateAsync((d, _) => ValueTask.FromResult(d with { Games = [Game with { Name = title }] }), default);
+        Assert.Equal(title, Assert.Single(result.Document.Games).Name);
+        await using var freshStore = Create(directory);
+        var read = (await freshStore.ReadAsync(default)).Document;
+        Assert.Equal(1, read.Revision);
+        var fact = Assert.Single(read.Games);
+        Assert.Equal(title, fact.Name);
+        Assert.Equal("public-a", fact.PublicId);
+        Assert.Equal("Product-A", fact.Key.ProductId);
     }
 }

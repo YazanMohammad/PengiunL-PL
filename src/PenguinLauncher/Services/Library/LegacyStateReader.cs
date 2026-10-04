@@ -80,7 +80,7 @@ public sealed class LegacyStateReader : ILegacyStateReader
         }
         foreach (var game in state.Games)
         {
-            Require(game is not null && !string.IsNullOrWhiteSpace(game.Id) && !string.IsNullOrWhiteSpace(game.Name)
+            Require(game is not null && !string.IsNullOrWhiteSpace(game.Id) && game.Name is not null
                 && Enum.IsDefined(game.Platform) && game.InstallPath is not null && game.PlatformGameId is not null
                 && game.AssociatedAccountIds is not null);
             Require(game!.AssociatedAccountIds.All(id => !string.IsNullOrWhiteSpace(id)));

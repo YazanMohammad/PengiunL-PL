@@ -103,3 +103,52 @@ Evidence:
 Self-review inspected the production files, existing-storage diff, both test files, path usage and the task checklist. The only writable path reached by migration is the store's fixed root; game/account IDs never form paths. Malicious-looking public IDs remain metadata. Source state bytes, synthetic backup/session bytes and metadata bytes remain unchanged. Reader/catalog carry no scanner/swapper/process dependency; the rejecting swapper registered in the synthetic service container recorded zero operations. Projection returned zero eligible owners for migrated hints. Conflicting stable/public identities fail without setting the marker. Failed read and failed replacement both leave migration retryable. Reviewed no-op semantics preserve the exact input reference/revision. No implementation/helper/reviewer subagents were spawned.
 
 No unresolved implementation concerns. DI/default library root registration is explicitly Task 4, endpoint/catalog consumption Task 6, and online providers remain out of scope. Controller independent review follows this implementer handoff.
+
+
+## Review fix round 1: non-null blank game titles
+
+Base: 3487f2f0370f327fa87993fc00832619e20335d5. The independent review found that reader validation rejected legal empty/whitespace Game.Name strings, causing passive account reads and migration to fail. The inherited snapshot-store validation also treated title metadata as a nonblank identity field. Controller confirmed the legacy Game model permits these non-null strings and explicitly authorized this narrow inherited store correction.
+
+Systematic investigation inspected LegacyStateReader.Validate:83, LibrarySnapshotStore.Validate:200, and the legacy model/fixtures. Both predicates used nonblank checks for names, while title content is metadata and public/platform/product IDs carry identity. No title-based matching is introduced.
+
+Before production edits, added literal empty-string and whitespace (" \\t\\r\\n ") rows covering passive reader/catalog, migration/projection and actual store commit/fresh-store round trip. Added null-title reader/migration regression coverage and null-name/empty-product-key store update and persisted-record characterization cases; those already-safe cases passed before the fix.
+
+RED command (root):
+
+```powershell
+dotnet test tests/PenguinLauncher.Tests --filter 'FullyQualifiedName~LibraryMigrationTests|FullyQualifiedName~StoredAccountCatalogTests|FullyQualifiedName~LibrarySnapshotStoreTests' --verbosity minimal
+```
+
+Actual RED: exit 1, 6 failed / 135 passed, total 141; compilation succeeded without warnings. Both title data rows failed for each of:
+- NonNullBlankGameTitlesCommitAndRoundTripVerbatim: LibraryStoreException, "Library storage operation failed."; stack points to LibrarySnapshotStore.Validate:200.
+- BlankGameTitlesPreserveMetadataAndAllowPassiveProfileReads: LegacyStateReadException, "Stored profile data could not be read."; stack points to LegacyStateReader.Validate:83.
+- BlankGameTitlesMigrateAndProjectVerbatim: the same LegacyStateReadException from Validate:83 during migration.
+
+These were expected behavioral failures from the incorrect title predicates. Null-title and invalid-product-key cases were passing characterization; no correct behavior was broken to manufacture RED.
+
+Minimal fix: changed only the name condition in each production validation method to game.Name is not null. Nonblank public IDs and platform/product key validation are retained. Titles are serialized, migrated, read and projected verbatim; no trimming, synthesized title, matching, storage rewrite or other policy change.
+
+GREEN: re-ran the exact covering command above; exit 0, 141 passed, 0 failed/skipped, no compiler warnings.
+
+Fresh full matrix after the final production fix:
+
+| Working directory | Command | Result |
+| --- | --- | --- |
+| Root | dotnet test PenguinLauncher.sln --configuration Release --verbosity minimal | Exit 0; 545 passed, 0 failed/skipped |
+| src/penguinlauncher-ui | npm test -- --reporter=dot | Exit 0; 169 passed in 9 files |
+| src/penguinlauncher-ui | npm run typecheck | Exit 0 |
+| src/penguinlauncher-ui | npm run build | Exit 0; 1,988 modules, existing artifact names |
+| Root | dotnet build PenguinLauncher.sln --configuration Release --verbosity minimal | Exit 0; 0 warnings/errors |
+| Root | dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal | Native exit 2; 165 baseline WHITESPACE diagnostics, other logical lines 0 |
+| Root | changed-file command below | Exit 0 |
+| Root | git diff --check | Exit 0 |
+
+```powershell
+dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal --include src/PenguinLauncher/Services/Library/LegacyStateReader.cs src/PenguinLauncher/Services/Library/LibrarySnapshotStore.cs tests/PenguinLauncher.Tests/Library/LibraryMigrationTests.cs tests/PenguinLauncher.Tests/Library/StoredAccountCatalogTests.cs tests/PenguinLauncher.Tests/Library/LibrarySnapshotStoreTests.cs
+```
+
+Full formatter used the previously documented stdout/stderr capture, immediate LASTEXITCODE recording, error\\s+WHITESPACE counting and explicit native-code exit. Output exactly: Formatter native exit: 2; WHITESPACE diagnostics: 165; Other logical lines: 0. Baseline formatting and the historical nine npm advisories remain unchanged.
+
+The UI build again generated known CR/extra-CR HTML and blank-line CSS-string JS spaces. Exact git-show HEAD comparison after only the documented normalization proved equivalent before mechanical byte restoration; no generated artifact is included in this fix.
+
+Changed production/test files: LegacyStateReader.cs, LibrarySnapshotStore.cs, StoredAccountCatalogTests.cs, LibraryMigrationTests.cs, LibrarySnapshotStoreTests.cs. Appended both task-3 reports. Self-review read the complete focused diff: two production predicate changes only; no identity checks removed. Tests prove exact title strings on disk, in detached profiles' source, migrated facts and projection, while null titles remain rejected without migration marker/revision changes or legacy byte writes. Source file bytes remain identical. No scanner, vendor/session, dependency, UI, endpoint or DI work was added; no child agents were spawned. Runtime wiring and real endpoint/UI integration remain assigned to Tasks 4/6/8; no vendor E2E claim is made. Controller re-review follows this focused fix.

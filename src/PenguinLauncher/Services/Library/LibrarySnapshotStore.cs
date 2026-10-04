@@ -197,7 +197,7 @@ public sealed class LibrarySnapshotStore : ILibrarySnapshotStore, IAsyncDisposab
         var publicIds = new HashSet<string>(StringComparer.Ordinal);
         foreach (var game in document.Games)
         {
-            Require(game is not null && ValidKey(game.Key) && Text(game.PublicId) && Text(game.Name));
+            Require(game is not null && ValidKey(game.Key) && Text(game.PublicId) && game.Name is not null);
             Require(keys.Add(game!.Key) && publicIds.Add(game.PublicId));
         }
         var installations = new HashSet<GameKey>();

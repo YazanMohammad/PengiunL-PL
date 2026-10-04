@@ -265,4 +265,48 @@ public class LibraryMigrationTests
         Assert.Equal("legacy:../../outside-file", game.Key.ProductId);
         Assert.Equal(["library-v1.json", "library-v1.lock"], Directory.GetFiles(Path.Combine(directory.RootPath, "library")).Select(Path.GetFileName).Order());
     }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \t\r\n ")]
+    public async Task BlankGameTitlesMigrateAndProjectVerbatim(string title)
+    {
+        using var directory = new TemporaryDirectory();
+        var state = LibraryTestData.LegacyState();
+        state.Games[0] = state.Games[0] with { Name = title };
+        await new JsonStorageService(directory.RootPath).SaveAsync(state);
+        var path = Path.Combine(directory.RootPath, "state.json");
+        var bytes = await File.ReadAllBytesAsync(path);
+        await using var store = CreateStore(directory);
+
+        await new LibraryMigration(new LegacyStateReader(path), store, TimeProvider.System).EnsureAsync(default);
+
+        var migrated = (await store.ReadAsync(default)).Document;
+        Assert.True(migrated.LegacyMigrationComplete);
+        var fact = Assert.Single(migrated.Games);
+        Assert.Equal(title, fact.Name);
+        Assert.Equal("epic-public-a", fact.PublicId);
+        Assert.Equal("legacy:epic-public-a", fact.Key.ProductId);
+        var projected = Assert.Single(new LibraryProjectionService().Project(migrated, [.. state.Accounts]));
+        Assert.Equal(title, projected.Name);
+        Assert.Empty(projected.AssociatedAccountIds);
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(path));
+    }
+
+    [Fact]
+    public async Task NullGameTitleNeverMarksMigrationComplete()
+    {
+        using var directory = new TemporaryDirectory();
+        var state = LibraryTestData.LegacyState();
+        state.Games[0] = state.Games[0] with { Name = null! };
+        await new JsonStorageService(directory.RootPath).SaveAsync(state);
+        var path = Path.Combine(directory.RootPath, "state.json");
+        var bytes = await File.ReadAllBytesAsync(path);
+        await using var store = CreateStore(directory);
+        var error = await Assert.ThrowsAsync<LegacyStateReadException>(() => new LibraryMigration(new LegacyStateReader(path), store, TimeProvider.System).EnsureAsync(default));
+        Assert.Equal("legacy_state_corrupt", error.Code);
+        Assert.False((await store.ReadAsync(default)).Document.LegacyMigrationComplete);
+        Assert.Equal(0, (await store.ReadAsync(default)).Document.Revision);
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(path));
+    }
 }

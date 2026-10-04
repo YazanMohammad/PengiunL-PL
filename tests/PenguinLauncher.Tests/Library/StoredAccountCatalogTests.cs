@@ -180,4 +180,37 @@ public class StoredAccountCatalogTests
     {
         Assert.Throws<ArgumentException>(() => new LegacyStateReader("relative-state.json"));
     }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" \t\r\n ")]
+    public async Task BlankGameTitlesPreserveMetadataAndAllowPassiveProfileReads(string title)
+    {
+        using var directory = new TemporaryDirectory();
+        var state = LibraryTestData.LegacyState();
+        state.Games[0] = state.Games[0] with { Name = title };
+        await new JsonStorageService(directory.RootPath).SaveAsync(state);
+        var path = Path.Combine(directory.RootPath, "state.json");
+        var bytes = await File.ReadAllBytesAsync(path);
+        var reader = new LegacyStateReader(path);
+
+        Assert.Equal(title, Assert.Single((await reader.ReadAsync(default)).Games).Name);
+        var profiles = await new StoredAccountCatalog(reader).ReadAsync(default);
+        Assert.Equal(["account-a", "account-b", "mapped-only"], profiles.Select(a => a.Id));
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(path));
+    }
+
+    [Fact]
+    public async Task NullGameTitleRemainsCorruptForPassiveReads()
+    {
+        using var directory = new TemporaryDirectory();
+        var state = LibraryTestData.LegacyState();
+        state.Games[0] = state.Games[0] with { Name = null! };
+        await new JsonStorageService(directory.RootPath).SaveAsync(state);
+        var path = Path.Combine(directory.RootPath, "state.json");
+        var bytes = await File.ReadAllBytesAsync(path);
+        var error = await Assert.ThrowsAsync<LegacyStateReadException>(() => new StoredAccountCatalog(new LegacyStateReader(path)).ReadAsync(default));
+        Assert.Equal("legacy_state_corrupt", error.Code);
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(path));
+    }
 }
