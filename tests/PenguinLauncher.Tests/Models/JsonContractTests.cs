@@ -109,6 +109,87 @@ public class JsonContractTests
         Assert.False(game.CanInstall);
     }
 
+    [Theory]
+    [InlineData(true, false, "NotInstalled")]
+    [InlineData(false, true, "Installed")]
+    public void LegacyObjectInitializerUsesFinalInstallationState(bool initial, bool final, string status)
+    {
+        var game = new Game("public", "Synthetic game", Platform.Epic, "synthetic-path",
+            null, null, null, [], initial)
+        { IsInstalled = final };
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize(game, CreateOptions()));
+
+        Assert.Equal(final, json.RootElement.GetProperty("isInstalled").GetBoolean());
+        Assert.Equal(status, json.RootElement.GetProperty("installationStatus").GetString());
+        Assert.Equal(final, json.RootElement.GetProperty("canPlay").GetBoolean());
+    }
+
+    [Theory]
+    [InlineData("", null, "synthetic-path", null, true)]
+    [InlineData("", null, "", "synthetic://launch", true)]
+    [InlineData("synthetic-path", null, "", null, false)]
+    [InlineData("", "synthetic://launch", "", null, false)]
+    public void LegacyObjectInitializerUsesFinalLaunchMetadata(string initialPath, string? initialUri,
+        string finalPath, string? finalUri, bool canPlay)
+    {
+        var game = new Game("public", "Synthetic game", Platform.Steam, initialPath,
+            initialUri, null, null, [])
+        { InstallPath = finalPath, LaunchUri = finalUri };
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize(game, CreateOptions()));
+
+        Assert.Equal(canPlay, json.RootElement.GetProperty("canPlay").GetBoolean());
+    }
+
+    [Theory]
+    [InlineData(true, false, "NotInstalled")]
+    [InlineData(false, true, "Installed")]
+    public void LegacyRecordCopyUsesCurrentInstallationState(bool initial, bool final, string status)
+    {
+        var original = new Game("public", "Synthetic game", Platform.Steam, "synthetic-path",
+            null, null, null, [], initial);
+        var copy = original with { IsInstalled = final };
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize(copy, CreateOptions()));
+
+        Assert.Equal(final, json.RootElement.GetProperty("isInstalled").GetBoolean());
+        Assert.Equal(status, json.RootElement.GetProperty("installationStatus").GetString());
+        Assert.Equal(final, json.RootElement.GetProperty("canPlay").GetBoolean());
+        Assert.Equal(initial, original.IsInstalled);
+    }
+
+    [Theory]
+    [InlineData("", null, "synthetic-path", null, true)]
+    [InlineData("", null, "", "synthetic://launch", true)]
+    [InlineData("synthetic-path", null, "", null, false)]
+    [InlineData("", "synthetic://launch", "", null, false)]
+    public void LegacyRecordCopyUsesCurrentLaunchMetadata(string initialPath, string? initialUri,
+        string finalPath, string? finalUri, bool canPlay)
+    {
+        var original = new Game("public", "Synthetic game", Platform.Steam, initialPath,
+            initialUri, null, null, []);
+        var copy = original with { InstallPath = finalPath, LaunchUri = finalUri };
+        using var json = JsonDocument.Parse(JsonSerializer.Serialize(copy, CreateOptions()));
+
+        Assert.Equal(canPlay, json.RootElement.GetProperty("canPlay").GetBoolean());
+    }
+
+    [Fact]
+    public void ExplicitProjectionOverridesSurviveRecordCopyAndJsonRoundTrip()
+    {
+        var document = LibraryDocument.Empty with
+        {
+            Games = [new(new(Platform.Steam, "product"), "public", "Synthetic game", null, null,
+                "synthetic://launch", true)]
+        };
+        var projected = Assert.Single(new LibraryProjectionService().Project(document, []));
+        var copy = projected with { IsInstalled = true, InstallPath = "synthetic-path" };
+        var restored = JsonSerializer.Deserialize<Game>(JsonSerializer.Serialize(copy, CreateOptions()), CreateOptions());
+
+        Assert.NotNull(restored);
+        Assert.Equal(InstallationStatus.Unknown, restored.InstallationStatus);
+        Assert.False(restored.CanPlay);
+        Assert.False(restored.CanInstall);
+    }
+
     [Fact]
     public void LaunchRequest_DtoContract_SerializesIdentifiers()
     {

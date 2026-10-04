@@ -136,3 +136,62 @@ to report generated trailing whitespace; its final rerun is clean.
 
 Remaining concerns: the pre-existing 165 formatter diagnostics and nine npm
 advisories remain unchanged. No new known task defect was identified in self-review.
+
+## Independent review fix round 1
+
+Review base: `3180732bd3bedc7a4f9bea5a6b46987e1495d514`.
+The reviewer identified an important compatibility defect in constructor-time
+`InstallationStatus`/`CanPlay` defaults. Systematic tracing confirmed
+`EpicGameScanner.cs` constructs games then initializes `IsInstalled`, and
+`GameScannerService.cs:70-76` copies installation/path/URI with a record
+`with` expression. The additive auto-property initializers captured constructor
+values once and remained stale after these existing operations.
+
+Changed `Models/Game.cs` only: nullable private override fields distinguish an
+absent legacy value from an explicit projection value. Getters derive absent
+defaults from current `IsInstalled`, `InstallPath`, and `LaunchUri`; init setters
+retain explicit overrides, including false. Record copying retains this
+distinction. No scanner, endpoint, UI, or later-task behavior was changed.
+
+Covering tests: `tests/PenguinLauncher.Tests/Models/JsonContractTests.cs` added
+two installation-state rows each for object initialization and record copying,
+four add/remove path/URI rows for each, and an explicit projection override
+copy/JSON-round-trip characterization. Existing
+`Library/LibraryProjectionTests.cs` remains part of every covering focused run.
+
+Before the fix, the combined focused command above exited 1:
+**12 failed, 41 passed, zero skipped**. Both installation-state rows for
+`LegacyObjectInitializerUsesFinalInstallationState` and
+`LegacyRecordCopyUsesCurrentInstallationState` reported the opposite status
+(`Installed` versus `NotInstalled`). All four rows for each of
+`LegacyObjectInitializerUsesFinalLaunchMetadata` and
+`LegacyRecordCopyUsesCurrentLaunchMetadata` reported opposite booleans for
+`canPlay`. `ExplicitProjectionOverridesSurviveRecordCopyAndJsonRoundTrip`
+already passed and was not fabricated RED. After the fix, the identical focused
+command exited 0: **53 passed, zero failed/skipped**. A subsequent covering run
+after authored whitespace correction also passed 53/53.
+
+Changed-file formatter initially found two new object-initializer newline
+diagnostics in the added tests. Their exact reported locations were
+`JsonContractTests.cs(118,43)` and `(135,40)`; both were fixed with whitespace-only
+`apply_patch` edits. This command then exited 0 with no diagnostics:
+
+```powershell
+dotnet format PenguinLauncher.sln --verify-no-changes --include src/PenguinLauncher/Models/Game.cs tests/PenguinLauncher.Tests/Models/JsonContractTests.cs --verbosity minimal
+```
+
+The full matrix was repeated after the last authored correction, before the fix
+commit, with the exact same commands/working directories in the table above:
+backend **404 passed, zero failed/skipped**, UI **169 passed in nine files**,
+typecheck exit 0, UI build exit 0/1,988 modules, Release build exit 0/zero
+warnings/errors, formatter native exit 2/**165 baseline WHITESPACE**. Fresh
+normalized comparisons again returned `HtmlEquivalent: true` and
+`JsEquivalent: true` before restoring the known generated drift using
+`apply_patch`. Final generated diff and diff checks exited 0.
+
+Self-review: optional overrides preserve projection's explicit Unknown/false
+values across copying and JSON, while absent legacy values follow current
+properties. Existing positional constructor, all JSON property names/types,
+and additive init setters remain available. No new known defect remains;
+controller re-review is required. Production endpoint/UI wiring verification
+remains assigned to Tasks 6/8. Baseline formatter165/npm9 remain unchanged.
