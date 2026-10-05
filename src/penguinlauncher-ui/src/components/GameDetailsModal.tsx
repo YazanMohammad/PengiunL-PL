@@ -10,6 +10,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Play, Folder, Link2, User, Gamepad2, ShieldAlert, Zap, CheckCircle2, Download } from 'lucide-react';
 import type { Game, Account } from '../types';
+import { canAutomaticallySelect, getGameActionLabel, getInstallationLabel, getOwningAccounts, getOwnershipLabel } from '../lib/library';
 
 interface GameDetailsModalProps {
   game: Game | null;
@@ -30,9 +31,11 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
 }) => {
   if (!game) return null;
 
-  const associatedAccounts = accounts.filter((a) =>
-    game.associatedAccountIds.includes(a.id)
-  );
+  const associatedAccounts = getOwningAccounts(game, accounts);
+  const action = getGameActionLabel(game);
+  const hasMembership = game.memberships.some(m => m.evidence !== 'Inferred');
+  const preferenceAccounts = !hasMembership && game.installationStatus === 'Installed' && game.canPlay
+    ? accounts.filter(a => a.platform === game.platform) : [];
 
   return (
     <Dialog open={!!game} onOpenChange={(open) => !open && onClose()}>
@@ -63,7 +66,7 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
                   variant={game.isInstalled ? 'active' : 'outline'}
                   className={`text-[10px] uppercase font-semibold ${!game.isInstalled ? 'border-border text-muted-foreground' : ''}`}
                 >
-                  {game.isInstalled ? 'Installed' : 'Ready to Install'}
+                  {getInstallationLabel(game)}
                 </Badge>
                 {game.platformGameId && (
                   <span className="text-[11px] font-mono text-muted-foreground">
@@ -75,7 +78,7 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
                 {game.name}
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground mt-0.5 break-all">
-                {game.installPath || (game.isInstalled ? 'Managed by official launcher' : `Ready to install via ${game.platform}`)}
+                {game.installPath || 'Managed by official launcher'}
               </DialogDescription>
             </div>
           </div>
@@ -105,6 +108,7 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
 
           {/* Account Profile Association */}
           <div className="p-3.5 rounded-lg bg-background border border-border space-y-2.5">
+            <p className="text-muted-foreground">{getOwnershipLabel(game, accounts)}</p>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold text-foreground flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-primary" />
@@ -120,7 +124,9 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
 
             {associatedAccounts.length === 0 ? (
               <p className="text-muted-foreground italic text-xs">
-                No specific user profile recorded. Active launcher session will be used.
+                {!hasMembership && action === 'Play'
+                  ? 'No verified user profile recorded. Active launcher session can be used.'
+                  : 'No verified user profile recorded. Account ownership is unverified.'}
               </p>
             ) : (
               <div className="space-y-2">
@@ -153,10 +159,10 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
                         size="sm"
                         variant={acc.isActive ? (game.isInstalled ? 'default' : 'secondary') : 'default'}
                         onClick={() => onPlay(game, acc.id)}
-                        disabled={launching}
+                        disabled={launching || action === 'Unavailable'}
                         className="h-7 text-xs font-semibold px-2.5 rounded-lg gap-1"
                       >
-                        {acc.isActive ? (
+                        {action === 'Unavailable' ? <span>Unavailable</span> : !canAutomaticallySelect(game, acc.id) ? <span>{action} as {acc.displayName}</span> : acc.isActive ? (
                           game.isInstalled ? (
                             <>
                               <Play className="w-3 h-3" />
@@ -181,6 +187,15 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
               </div>
             )}
           </div>
+          {preferenceAccounts.length > 0 && (
+            <section className="rounded-lg border border-border bg-background p-3.5 space-y-2.5" aria-label="Launch preference">
+              <p className="font-semibold">Launch preference — not ownership</p>
+              <p className="text-muted-foreground">Choose a stored profile for future launches. This does not verify library membership.</p>
+              <div className="flex flex-wrap gap-2">
+                {preferenceAccounts.map(account => <Button key={account.id} size="sm" variant="outline" disabled={launching} onClick={() => onMapAccount(game.id, account.id)}>Prefer {account.displayName}</Button>)}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Footer Actions */}
@@ -193,10 +208,10 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
             variant="default"
             size="sm"
             onClick={() => onPlay(game)}
-            disabled={launching}
+            disabled={launching || action === 'Unavailable'}
             className="gap-2 font-semibold px-4 text-xs h-9 rounded-lg"
           >
-            {launching ? (
+            {action === 'Unavailable' ? <span>Unavailable</span> : launching ? (
               <>
                 <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                 <span role="status">{game.isInstalled ? 'Launching...' : 'Preparing Install...'}</span>

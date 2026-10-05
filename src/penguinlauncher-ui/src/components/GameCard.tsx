@@ -3,6 +3,7 @@ import { Play, Info, User, Zap, Download, Users } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import type { Game, Platform, GridDensity, Account } from '../types';
+import { canAutomaticallySelect, getGameActionLabel, getInstallationLabel, getOwningAccounts, getOwnershipLabel } from '../lib/library';
 
 interface GameCardProps {
   game: Game;
@@ -31,16 +32,14 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlay, onDetails, onS
     try {
       await onPlay(game);
     } finally {
-      setTimeout(() => setLaunching(false), 2000);
+      setLaunching(false);
     }
   };
 
-  const owningAccounts = accounts.filter(a =>
-    game.associatedAccountIds.some(aid => aid.toLowerCase() === a.id.toLowerCase()) ||
-    (game.associatedAccountIds.length === 0 && game.platform === a.platform)
-  );
+  const owningAccounts = getOwningAccounts(game, accounts);
   const singleOwner = owningAccounts.length === 1 ? owningAccounts[0] : null;
-  const isMismatch = singleOwner && !singleOwner.isActive;
+  const isMismatch = singleOwner && !singleOwner.isActive && canAutomaticallySelect(game, singleOwner.id);
+  const action = getGameActionLabel(game);
   const platformInfo = PLATFORM_BADGES[game.platform];
 
   return (
@@ -73,15 +72,16 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlay, onDetails, onS
           <p className={`mt-1.5 flex min-h-4 items-center gap-1.5 text-[11px] ${isMismatch ? 'text-amber-300' : 'text-muted-foreground'}`} title={owningAccounts.map(a => a.displayName).join(', ')}>
             {owningAccounts.length > 1 ? <Users className="h-3 w-3 shrink-0" /> : isMismatch ? <Zap className="h-3 w-3 shrink-0" /> : <User className="h-3 w-3 shrink-0" />}
             <span className="truncate">
-              {owningAccounts.length > 1 ? `Shared: ${owningAccounts.map(a => a.displayName).join(', ')}` : isMismatch ? `Swaps to ${singleOwner?.displayName}` : singleOwner ? `${singleOwner.displayName} · Active session` : game.isInstalled ? 'Installed' : 'Ready to install'}
+              {getOwnershipLabel(game, accounts)}
             </span>
           </p>
+          <p className="mt-1 text-[11px] text-muted-foreground">{getInstallationLabel(game)}</p>
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 px-4 pb-4">
-        <Button size="sm" variant={game.isInstalled ? 'default' : 'secondary'} onClick={handlePlay} disabled={launching} className="flex-1 gap-1.5">
+        <Button size="sm" variant={game.canPlay ? 'default' : 'secondary'} onClick={handlePlay} disabled={launching || action === 'Unavailable'} className="flex-1 gap-1.5">
           {launching ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" /> : isMismatch ? <Zap className="h-3 w-3" /> : game.isInstalled ? <Play className="h-3 w-3" /> : <Download className="h-3 w-3" />}
-          <span>{launching ? (game.isInstalled ? 'Launching' : 'Preparing') : isMismatch ? (game.isInstalled ? 'Switch & Play' : 'Switch & Install') : game.isInstalled ? 'Play' : 'Install'}</span>
+          <span>{launching ? (game.canPlay ? 'Launching' : 'Preparing') : isMismatch && action !== 'Unavailable' ? `Switch & ${action}` : action}</span>
         </Button>
         <Button size="sm" variant="outline" onClick={e => { e.stopPropagation(); onDetails(game); }} className="gap-1.5">
           <Info className="h-3 w-3" />

@@ -3,6 +3,7 @@ import { Play, Info, User, Zap, Download, Users, CheckCircle2 } from 'lucide-rea
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import type { Game, Platform, Account } from '../types';
+import { canAutomaticallySelect, getGameActionLabel, getInstallationLabel, getOwningAccounts, getOwnershipLabel } from '../lib/library';
 
 interface GameListItemProps {
   game: Game;
@@ -31,16 +32,14 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onPlay, onDeta
     try {
       await onPlay(game);
     } finally {
-      setTimeout(() => setLaunching(false), 2000);
+      setLaunching(false);
     }
   };
 
-  const owningAccounts = accounts.filter(a =>
-    game.associatedAccountIds.some(aid => aid.toLowerCase() === a.id.toLowerCase()) ||
-    (game.associatedAccountIds.length === 0 && game.platform === a.platform)
-  );
+  const owningAccounts = getOwningAccounts(game, accounts);
   const singleOwner = owningAccounts.length === 1 ? owningAccounts[0] : null;
-  const isMismatch = singleOwner && !singleOwner.isActive;
+  const isMismatch = singleOwner && !singleOwner.isActive && canAutomaticallySelect(game, singleOwner.id);
+  const action = getGameActionLabel(game);
   const platformInfo = PLATFORM_BADGES[game.platform];
 
   return (
@@ -68,21 +67,20 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onPlay, onDeta
         <div className="min-w-0 flex-1 basis-36">
           <h4 className="truncate text-sm font-medium text-foreground" title={game.name}>{game.name}</h4>
           <p className="mt-1 truncate text-[11px] text-muted-foreground" title={game.installPath}>
-            {game.installPath || (game.isInstalled ? 'Installed Title' : `Ready to install via ${platformInfo.label} (AppID: ${game.platformGameId})`)}
+            {game.installPath || `AppID: ${game.platformGameId}`}
           </p>
           <Badge variant={platformInfo.variant} className="mt-1.5 text-[10px]">{platformInfo.label}</Badge>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground lg:w-56">
-          {owningAccounts.length > 0 && (
+          {(
             <span className={`flex min-w-0 items-center gap-1.5 ${isMismatch ? 'text-amber-300' : ''}`} title={owningAccounts.map(a => a.displayName).join(', ')}>
               {owningAccounts.length > 1 ? <Users className="h-3 w-3 shrink-0" /> : isMismatch ? <Zap className="h-3 w-3 shrink-0" /> : <User className="h-3 w-3 shrink-0" />}
-              <span className="max-w-36 truncate">{owningAccounts.length > 1 ? `${owningAccounts.length} Accounts` : singleOwner?.displayName}</span>
-              {singleOwner && <span>{singleOwner.isActive ? 'Active' : 'Auto-swaps'}</span>}
+              <span className="max-w-56 truncate" title={getOwnershipLabel(game, accounts)}>{getOwnershipLabel(game, accounts)}</span>
             </span>
           )}
           <span className="flex items-center gap-1.5">
             {game.isInstalled ? <CheckCircle2 className="h-3 w-3" /> : <Download className="h-3 w-3" />}
-            {game.isInstalled ? 'Installed' : 'Ready to Install'}
+            {getInstallationLabel(game)}
           </span>
         </div>
       </div>
@@ -90,9 +88,9 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onPlay, onDeta
         <Button size="sm" variant="outline" onClick={e => { e.stopPropagation(); onDetails(game); }} className="gap-1.5">
           <Info className="h-3.5 w-3.5" />Details
         </Button>
-        <Button size="sm" variant={game.isInstalled ? 'default' : 'secondary'} onClick={handlePlay} disabled={launching} className="gap-1.5">
+        <Button size="sm" variant={game.canPlay ? 'default' : 'secondary'} onClick={handlePlay} disabled={launching || action === 'Unavailable'} className="gap-1.5">
           {launching ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" /> : isMismatch ? <Zap className="h-3 w-3" /> : game.isInstalled ? <Play className="h-3 w-3" /> : <Download className="h-3 w-3" />}
-          <span>{launching ? (game.isInstalled ? 'Launching' : 'Preparing') : isMismatch ? (game.isInstalled ? 'Switch & Play' : 'Switch & Install') : game.isInstalled ? 'Play' : 'Install'}</span>
+          <span>{launching ? (game.canPlay ? 'Launching' : 'Preparing') : isMismatch && action !== 'Unavailable' ? `Switch & ${action}` : action}</span>
         </Button>
       </div>
     </article>

@@ -1,4 +1,4 @@
-import type { Game, Account, LaunchRequest, LaunchResult, PreflightResponse, SystemInfo } from '../types';
+import type { Game, Account, LaunchRequest, LaunchResult, PreflightResponse, SystemInfo, LibraryStatus, LibraryOperation } from '../types';
 import { apiSession } from './session';
 
 const BASE_URL = '/api';
@@ -58,15 +58,22 @@ export async function request<T>(url: string, options?: RequestInit): Promise<T>
 
 export const api = {
   // System
-  getSystemInfo: () =>
-    request<SystemInfo>('/system/info'),
+  getSystemInfo: (signal?: AbortSignal) =>
+    request<SystemInfo>('/system/info', signal ? { signal } : undefined),
 
   // Games
-  getGames: (rescan = false) =>
-    request<Game[]>(`/games?rescan=${rescan}`),
+  getGames: (rescan = false, signal?: AbortSignal) =>
+    request<Game[]>(`/games?rescan=${rescan}`, signal ? { signal } : undefined),
 
-  scanGames: () =>
-    request<Game[]>('/games/scan', { method: 'POST' }),
+  scanGames: (signal?: AbortSignal) =>
+    request<Game[]>('/games/scan', { method: 'POST', ...(signal ? { signal } : {}) }),
+
+  // Passive library reads never discover accounts or capture vendor sessions.
+  getLibraryAccounts: (signal?: AbortSignal) => request<Account[]>('/library/accounts', signal ? { signal } : undefined),
+  getLibraryStatus: (signal?: AbortSignal) => request<LibraryStatus>('/library/status', signal ? { signal } : undefined),
+  syncLibrary: (accountId: string, signal?: AbortSignal) => request<LibraryOperation>(`/library/accounts/${encodeURIComponent(accountId)}/sync`, { method: 'POST', ...(signal ? { signal } : {}) }),
+  getLibraryOperation: (operationId: string, signal?: AbortSignal) => request<LibraryOperation>(`/library/operations/${encodeURIComponent(operationId)}`, signal ? { signal } : undefined),
+  disconnectLibrary: (accountId: string, signal?: AbortSignal) => request<void>(`/library/accounts/${encodeURIComponent(accountId)}/disconnect`, { method: 'POST', ...(signal ? { signal } : {}) }),
 
   // Accounts
   getAccounts: () =>

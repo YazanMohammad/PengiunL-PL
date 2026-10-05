@@ -24,6 +24,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { Account, Platform, Game } from '../types';
+import { ownsGame } from '../lib/library';
 import { api } from '../api/client';
 
 interface AccountsManagerModalProps {
@@ -353,11 +354,7 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
 
                 // Compute games for this specific account
                 const accountGames = games.filter(
-                  (g) =>
-                    g.associatedAccountIds.some(
-                      (aid) => aid.toLowerCase() === account.id.toLowerCase()
-                    ) ||
-                    (g.associatedAccountIds.length === 0 && g.platform === account.platform)
+                  g => g.platform === account.platform && ownsGame(g, account.id)
                 );
 
                 return (

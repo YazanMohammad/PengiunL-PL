@@ -9,6 +9,9 @@ import { AccountSelectorModal } from './AccountSelectorModal';
 import { AccountsManagerModal } from './AccountsManagerModal';
 import { GameDetailsModal } from './GameDetailsModal';
 import { useGames } from '../hooks/useGames';
+import { useLibrarySync } from '../hooks/useLibrarySync';
+import { LibrarySyncStatus } from './LibrarySyncStatus';
+import { ownsGame, canAutomaticallySelect, getGameActionLabel } from '../lib/library';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Gamepad2, AlertCircle, CheckCircle2, Zap, X } from 'lucide-react';
@@ -24,6 +27,7 @@ export const GameLibrary: React.FC = () => {
     rescan,
     refreshAccounts,
     hotSwap,
+    refetch,
   } = useGames();
 
   // Search, filter & view state
@@ -35,6 +39,7 @@ export const GameLibrary: React.FC = () => {
   const [gridDensity, setGridDensity] = useState<GridDensity>('standard');
   const [sortOption, setSortOption] = useState<SortOption>('name-asc');
   const [visibleLimit, setVisibleLimit] = useState(80);
+  const librarySync = useLibrarySync(selectedAccountId === 'All' ? null : selectedAccountId, refetch);
 
   // Modals & Selected elements
   const [conflict, setConflict] = useState<ConflictInfo | null>(null);
@@ -62,7 +67,8 @@ export const GameLibrary: React.FC = () => {
         );
         seen.set(g.id, {
           ...existing,
-          isInstalled: existing.isInstalled || g.isInstalled,
+          // Duplicate transport records never manufacture new action evidence.
+          memberships: [...existing.memberships, ...g.memberships].filter((m, i, all) => all.findIndex(other => other.accountId === m.accountId && other.evidence === m.evidence) === i),
           installPath: existing.installPath || g.installPath,
           launchUri: existing.launchUri || g.launchUri,
           coverImageUrl: existing.coverImageUrl || g.coverImageUrl,
@@ -75,8 +81,8 @@ export const GameLibrary: React.FC = () => {
   }, [games]);
 
   // Overall installed vs uninstalled counters
-  const installedCount = useMemo(() => uniqueGames.filter((g) => g.isInstalled).length, [uniqueGames]);
-  const uninstalledCount = useMemo(() => uniqueGames.filter((g) => !g.isInstalled).length, [uniqueGames]);
+  const installedCount = useMemo(() => uniqueGames.filter((g) => g.installationStatus === 'Installed').length, [uniqueGames]);
+  const uninstalledCount = useMemo(() => uniqueGames.filter((g) => g.installationStatus === 'NotInstalled').length, [uniqueGames]);
 
   // Platform counters
   const platformCounts = useMemo(() => {
@@ -91,10 +97,7 @@ export const GameLibrary: React.FC = () => {
   const accountGameCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const acc of accounts) {
-      counts[acc.id] = uniqueGames.filter((g) =>
-        g.associatedAccountIds.some((aid) => aid.toLowerCase() === acc.id.toLowerCase()) ||
-        (g.associatedAccountIds.length === 0 && g.platform === acc.platform)
-      ).length;
+      counts[acc.id] = uniqueGames.filter(g => g.platform === acc.platform && ownsGame(g, acc.id)).length;
     }
     return counts;
   }, [uniqueGames, accounts]);
@@ -118,16 +121,15 @@ export const GameLibrary: React.FC = () => {
     if (selectedAccountId !== 'All') {
       const targetAcc = accounts.find((a) => a.id.toLowerCase() === selectedAccountId.toLowerCase());
       result = result.filter((g) =>
-        g.associatedAccountIds.some((aid) => aid.toLowerCase() === selectedAccountId.toLowerCase()) ||
-        (targetAcc && g.associatedAccountIds.length === 0 && g.platform === targetAcc.platform)
+        targetAcc && g.platform === targetAcc.platform && ownsGame(g, targetAcc.id)
       );
     }
 
     // Filter by installation state
     if (installationFilter === 'installed') {
-      result = result.filter((g) => g.isInstalled);
+      result = result.filter((g) => g.installationStatus === 'Installed');
     } else if (installationFilter === 'uninstalled') {
-      result = result.filter((g) => !g.isInstalled);
+      result = result.filter((g) => g.installationStatus === 'NotInstalled');
     }
 
     // Filter by search query
@@ -150,7 +152,7 @@ export const GameLibrary: React.FC = () => {
     });
 
     return result;
-  }, [uniqueGames, selectedPlatform, selectedAccountId, installationFilter, searchQuery, sortOption]);
+  }, [uniqueGames, accounts, selectedPlatform, selectedAccountId, installationFilter, searchQuery, sortOption]);
 
   const displayedGames = useMemo(() => filteredGames.slice(0, visibleLimit), [filteredGames, visibleLimit]);
 
@@ -162,10 +164,11 @@ export const GameLibrary: React.FC = () => {
 
   // Play button handler with smart account targeting
   const handlePlay = async (game: Game, explicitAccountId?: string) => {
+    if (getGameActionLabel(game) === 'Unavailable') return;
     // If the game is owned by multiple accounts and no specific account was chosen,
     // show the account choice modal immediately!
     const owningAccounts = accounts.filter((a) =>
-      game.associatedAccountIds.some((aid) => aid.toLowerCase() === a.id.toLowerCase())
+      a.platform === game.platform && canAutomaticallySelect(game, a.id)
     );
 
     if (!explicitAccountId && selectedAccountId === 'All' && owningAccounts.length > 1) {
@@ -262,8 +265,7 @@ export const GameLibrary: React.FC = () => {
   const handleMapAccount = async (gameId: string, accountId: string) => {
     try {
       await api.mapGameToAccount(gameId, accountId);
-      showToast('Account association saved', 'success');
-      rescan();
+      showToast('Launch preference saved - ownership unchanged', 'success');
     } catch {
       showToast('Failed to save association', 'error');
     }
@@ -326,9 +328,10 @@ export const GameLibrary: React.FC = () => {
             </h2>
             <p className="text-xs text-muted-foreground" role="status">
               {filteredGames.length} {filteredGames.length === 1 ? 'game' : 'games'}
-              {installationFilter !== 'all' && ` · ${installationFilter === 'installed' ? 'Installed' : 'Ready to install'}`}
+              {installationFilter !== 'all' && ` · ${installationFilter === 'installed' ? 'Installed' : 'Not installed'}`}
             </p>
           </div>
+          <LibrarySyncStatus state={librarySync} />
           {error && (
             <div role="alert" className="mb-5 flex items-center gap-3 rounded-lg border border-destructive/40 bg-card p-4 text-xs text-destructive-foreground">
               <AlertCircle className="w-4 h-4 shrink-0 text-destructive" />
@@ -354,7 +357,7 @@ export const GameLibrary: React.FC = () => {
                   </div>
                   <p className="text-xs text-muted-foreground mt-0.5">
                     {filteredGames.length} title{filteredGames.length !== 1 ? 's' : ''} owned by this account.{' '}
-                    {!activeSelectedAccount.isActive && (
+                    {!activeSelectedAccount.isActive && filteredGames.some(g => canAutomaticallySelect(g, activeSelectedAccount.id)) && (
                       <span className="text-amber-300 font-medium">
                         Clicking Play will automatically hot-swap into this profile first!
                       </span>
@@ -410,7 +413,7 @@ export const GameLibrary: React.FC = () => {
                 {searchQuery
                   ? `No games matched "${searchQuery}".`
                   : activeSelectedAccount
-                  ? `No games registered for account ${activeSelectedAccount.displayName} under this filter.`
+                  ? `No verified membership for account ${activeSelectedAccount.displayName} under this filter.`
                   : 'No games found for this platform or filter. Click Rescan in the top right to refresh.'}
               </p>
             </div>

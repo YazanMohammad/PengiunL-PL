@@ -33,7 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const statusItems: { key: InstallationFilter; label: string; count: number }[] = [
     { key: 'all', label: 'All', count: totalGames },
     { key: 'installed', label: 'Installed', count: installedCount },
-    { key: 'uninstalled', label: 'Ready', count: uninstalledCount },
+    { key: 'uninstalled', label: 'Not installed', count: uninstalledCount },
   ];
   const rowClass = (selected: boolean) => `flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selected ? 'border-border bg-secondary text-foreground' : 'border-transparent text-muted-foreground hover:bg-secondary/50 hover:text-foreground'}`;
   const countClass = 'shrink-0 text-[10px] tabular-nums text-muted-foreground';

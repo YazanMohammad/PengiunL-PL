@@ -16,6 +16,27 @@ function respond(body: string | null, status = 200) {
 
 describe('API client', () => {
   it.each([
+    ['accounts', () => api.getLibraryAccounts(), '/api/library/accounts', undefined, []],
+    ['status', () => api.getLibraryStatus(), '/api/library/status', undefined, { providers: [], accounts: [], warningCode: null }],
+    ['sync', () => api.syncLibrary('a/b c'), '/api/library/accounts/a%2Fb%20c/sync', 'POST', { id: 'op', accountId: 'a/b c', state: 'pending', startedAt: '2026-10-05T10:00:00Z', finishedAt: null, failureCode: null }],
+    ['operation', () => api.getLibraryOperation('op/a b'), '/api/library/operations/op%2Fa%20b', undefined, { id: 'op/a b', accountId: 'a', state: 'succeeded', startedAt: '2026-10-05T10:00:00Z', finishedAt: '2026-10-05T10:01:00Z', failureCode: null }],
+    ['disconnect', () => api.disconnectLibrary('a/b c'), '/api/library/accounts/a%2Fb%20c/disconnect', 'POST', {}],
+  ] as const)('PathIdsAreEncoded and %s library response uses authenticated request', async (_, call, url, method, value) => {
+    const fetchSpy = respond(JSON.stringify(value));
+    expect(await call()).toEqual(value);
+    expect(fetchSpy.mock.calls[0][0]).toBe(url);
+    expect(fetchSpy.mock.calls[0][1]?.method).toBe(method);
+    expect(new Headers(fetchSpy.mock.calls[0][1]?.headers).get('authorization')).toBe(`Bearer ${TOKEN_A}`);
+  });
+
+  it('library transport forwards abort signal', async () => {
+    const controller = new AbortController();
+    const fetchSpy = respond('{"providers":[],"accounts":[],"warningCode":null}');
+    await api.getLibraryStatus(controller.signal);
+    expect(fetchSpy.mock.calls[0][1]?.signal).toBe(controller.signal);
+  });
+
+  it.each([
     { rescan: undefined, url: '/api/games?rescan=false' },
     { rescan: true, url: '/api/games?rescan=true' },
   ])('requests games with rescan=$rescan', async ({ rescan, url }) => {
@@ -110,7 +131,7 @@ describe('authenticated API request contract', () => {
   });
 
   const account = { id: 'account-a', displayName: 'Alice', platform: 'Steam', platformUserId: 'synthetic-alice', isActive: true, sessionBackupPath: null, lastLogin: null };
-  const game = { id: 'game-a', name: 'Synthetic Game', platform: 'Steam', installPath: '/synthetic', launchUri: null, coverImageUrl: null, backgroundImageUrl: null, associatedAccountIds: [], platformGameId: 'synthetic-game', isInstalled: true };
+  const game = { id: 'game-a', name: 'Synthetic Game', platform: 'Steam', installPath: '/synthetic', launchUri: null, coverImageUrl: null, backgroundImageUrl: null, associatedAccountIds: [], platformGameId: 'synthetic-game', isInstalled: true, installationStatus: 'Installed', memberships: [], canPlay: true, canInstall: false };
   it.each([
     { name: 'getSystemInfo', call: () => api.getSystemInfo(), url: '/api/system/info', method: undefined, body: undefined, value: { os: 'Synthetic', isWindows: true, isLinux: false, machineName: 'synthetic', framework: 'synthetic', architecture: 'X64' } },
     { name: 'getGames', call: () => api.getGames(), url: '/api/games?rescan=false', method: undefined, body: undefined, value: [game] },

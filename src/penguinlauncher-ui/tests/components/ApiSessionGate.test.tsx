@@ -30,6 +30,7 @@ const game: Game = {
   installPath: 'C:/synthetic/game', launchUri: null, coverImageUrl: null,
   backgroundImageUrl: null, associatedAccountIds: ['synthetic-account'],
   platformGameId: 'synthetic-platform-game', isInstalled: true,
+  installationStatus: 'Installed', memberships: [], canPlay: true, canInstall: false,
 };
 const account: Account = {
   id: 'synthetic-account', displayName: 'Synthetic Account', platform: 'Steam',
@@ -160,7 +161,7 @@ it('RealApp_NoRequestsUntilBootstrapThenOnlyAuthenticatedRequests', async () => 
   act(() => session.initialize());
   expect(location.hash).toBe('');
   expect(await screen.findByRole('heading', { name: 'Synthetic Game', level: 3 })).toBeInTheDocument();
-  expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual(['/api/games?rescan=false', '/api/accounts', '/api/system/info']);
+  expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual(['/api/games?rescan=false', '/api/library/accounts', '/api/system/info']);
   for (const [, options] of fetchSpy.mock.calls) {
     expect(new Headers(options?.headers).get('Authorization')).toBe(`Bearer ${TOKEN}`);
     expect(options?.redirect).toBe('error');

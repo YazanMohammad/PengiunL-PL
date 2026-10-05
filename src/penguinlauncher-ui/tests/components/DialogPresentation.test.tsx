@@ -13,7 +13,7 @@ import type { Account, Game } from '../../src/types';
 
 const alice: Account = { id: 'alice', displayName: 'Alice', platform: 'Steam', platformUserId: 'synthetic-a', isActive: true, sessionBackupPath: null, lastLogin: null };
 const bob: Account = { ...alice, id: 'bob', displayName: 'Bob', platformUserId: 'synthetic-b', isActive: false };
-const game: Game = { id: 'game-a', name: 'Synthetic Game', platform: 'Steam', platformGameId: '100', installPath: 'C:/Synthetic/Game', launchUri: 'steam://run/100', coverImageUrl: null, backgroundImageUrl: null, associatedAccountIds: ['alice', 'bob'], isInstalled: true };
+const game: Game = { id: 'game-a', name: 'Synthetic Game', platform: 'Steam', platformGameId: '100', installPath: 'C:/Synthetic/Game', launchUri: 'steam://run/100', coverImageUrl: null, backgroundImageUrl: null, associatedAccountIds: ['alice', 'bob'], isInstalled: true, installationStatus: 'Installed', memberships: ['alice', 'bob'].map(accountId => ({ accountId, evidence: 'AuthenticatedLibrary', observedAt: '2026-10-05T10:00:00Z', isStale: false, canAutoSelect: true })), canPlay: true, canInstall: false };
 const TOKEN = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const response = (data: unknown) => new Response(JSON.stringify(data));
 
@@ -22,6 +22,21 @@ function manager(overrides: Partial<React.ComponentProps<typeof AccountsManagerM
   render(<AccountsManagerModal {...props} />);
   return props;
 }
+
+it('AccountManagerCountsOnlyMembershipEvidence', () => {
+  const inferred: Game = { ...game, id: 'hint', name: 'Inferred hint', associatedAccountIds: ['alice'], memberships: [{ accountId: 'alice', evidence: 'Inferred', observedAt: '2026-10-05T10:00:00Z', isStale: false, canAutoSelect: false }] };
+  const empty: Game = { ...game, id: 'empty', name: 'Unknown ownership', associatedAccountIds: [], memberships: [] };
+  const mapped: Game = { ...game, id: 'mapped', name: 'Launch mapping hint', associatedAccountIds: ['alice'], memberships: [] };
+  const verified: Game = { ...game, memberships: [game.memberships[0]], associatedAccountIds: [] };
+  manager({ games: [inferred, empty, mapped, verified] });
+  expect(screen.getByText('1 game')).toBeInTheDocument();
+  expect(screen.getByText('0 games')).toBeInTheDocument();
+  expect(screen.queryByText('4 games')).not.toBeInTheDocument();
+  expect(screen.queryByTitle('Inferred hint')).not.toBeInTheDocument();
+  expect(screen.queryByTitle('Unknown ownership')).not.toBeInTheDocument();
+  expect(screen.queryByTitle('Launch mapping hint')).not.toBeInTheDocument();
+  expect(screen.getByTitle('Synthetic Game')).toBeInTheDocument();
+});
 
 // Catch translucent/blurred chrome returning to the deliberately flat design.
 function expectFlat(element: HTMLElement, background: string) {
@@ -299,7 +314,7 @@ describe('game details presentation and preserved actions', () => {
 
   it('busy install is announced and all launch actions stay disabled', () => {
     const onPlay = vi.fn();
-    render(<GameDetailsModal game={{ ...game, isInstalled: false }} accounts={[alice, bob]} onClose={vi.fn()} onPlay={onPlay} onMapAccount={vi.fn()} launching />);
+    render(<GameDetailsModal game={{ ...game, isInstalled: false, installationStatus: 'NotInstalled', canPlay: false, canInstall: true }} accounts={[alice, bob]} onClose={vi.fn()} onPlay={onPlay} onMapAccount={vi.fn()} launching />);
     expect(screen.getByRole('status')).toHaveTextContent('Preparing Install...');
     for (const name of ['Install', 'Switch & Install', 'Preparing Install...']) {
       expect(screen.getByRole('button', { name })).toBeDisabled();
@@ -308,14 +323,16 @@ describe('game details presentation and preserved actions', () => {
     expect(onPlay).not.toHaveBeenCalled();
   });
 
-  it('keeps no-profile guidance, installation action and Escape close behavior', () => {
+  it('keeps no-profile guidance, unavailable installation action and Escape close behavior', () => {
     const onClose = vi.fn();
     const onPlay = vi.fn();
-    const unowned = { ...game, isInstalled: false, associatedAccountIds: [] };
+    const unowned: Game = { ...game, isInstalled: false, installationStatus: 'NotInstalled', associatedAccountIds: [], memberships: [], canPlay: false, canInstall: false };
     render(<GameDetailsModal game={unowned} accounts={[]} onClose={onClose} onPlay={onPlay} onMapAccount={vi.fn()} launching={false} />);
-    expect(screen.getByText(/Active launcher session will be used/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Auto-Install Title' }));
-    expect(onPlay).toHaveBeenCalledExactlyOnceWith(unowned);
+    expect(screen.getByText(/Account ownership is unverified/)).toBeInTheDocument();
+    expect(screen.queryByText(/Active launcher session.*used/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Unavailable' }));
+    expect(onPlay).not.toHaveBeenCalled();
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledExactlyOnceWith();
   });
