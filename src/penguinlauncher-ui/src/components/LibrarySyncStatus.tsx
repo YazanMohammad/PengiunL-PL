@@ -10,7 +10,7 @@ const labels: Record<LibrarySource, string> = {
 
 export function LibrarySyncStatus({ state }: { state: ReturnType<typeof useLibrarySync> }) {
   const { status, busy, error, sync, disconnect } = state;
-  const canSync = status?.canSync === true && status.source !== 'disconnected' && status.source !== 'provider_unavailable' && status.source !== 'local_only';
+  const canSync = status?.canSync === true;
   const lastSuccess = status?.lastSuccessAt ? new Date(status.lastSuccessAt) : null;
   return (
     <section aria-label="Account library status" className="mb-5 rounded-lg border border-border bg-card p-4 text-xs">

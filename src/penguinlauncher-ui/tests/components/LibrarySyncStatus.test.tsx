@@ -48,3 +48,14 @@ it('UnconnectedAccountHasNoUsableSync', () => {
   expect(screen.getByRole('button', { name: 'Sync library' })).toBeDisabled();
   expect(screen.queryByRole('button', { name: 'Disconnect library' })).not.toBeInTheDocument();
 });
+
+it('ConnectedLocalOnlyAccountCanStartItsFirstSyncWithoutSuccessTimestamp', () => {
+  const controls = { ...state(), status: { ...status, source: 'local_only' as const, canSync: true, lastSuccessAt: null } };
+  render(<LibrarySyncStatus state={controls} />);
+  expect(screen.getByRole('status')).toHaveTextContent('Local only - ownership unverified');
+  expect(screen.queryByText(/Last successful sync/)).not.toBeInTheDocument();
+  expect(controls.sync).not.toHaveBeenCalled();
+  expect(screen.getByRole('button', { name: 'Sync library' })).toBeEnabled();
+  fireEvent.click(screen.getByRole('button', { name: 'Sync library' }));
+  expect(controls.sync).toHaveBeenCalledOnce();
+});

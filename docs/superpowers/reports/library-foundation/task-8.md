@@ -148,3 +148,27 @@ Remaining limits: providers intentionally empty in production; synthetic tests/p
 
 Commit subject: feat: show account library evidence and offline sync status
 No global git configuration, merge, push, release, or native runtime smoke.
+
+## Fix round 1: connected first sync (review Important)
+
+Base: 8c7d3a15e5243cb03f049404990250a9b7e049e7. Verified review against LibrarySyncCoordinator.cs274–280: connected supported binding can have source local_only and canSync true before any successful sync. The UI wrongly treated source as a connection/capability restriction. LibrarySyncStatus now uses status.canSync exclusively; no hook/backend/provider changes and no passive-sync Minor work.
+
+RED: npm test -- tests/components/LibrarySyncStatus.test.tsx --reporter=dot, UI directory, exit1, 1 failed/11 passed. ConnectedLocalOnlyAccountCanStartItsFirstSyncWithoutSuccessTimestamp received a disabled button at expect(...).toBeEnabled(); fixture has local_only, canSync true, lastSuccessAt null. It also checks no timestamp/no implicit callback and explicit click once.
+GREEN: npm test -- tests/components/LibrarySyncStatus.test.tsx tests/hooks/useLibrarySync.test.tsx --reporter=dot, exit0, 23/23 in2 files.
+Process correction: the first attempted RED command yielded a running session and I edited the guard before waiting for its completion, so that initial run passed. Detected this, restored the original guard, completed the actual failing RED above, then reapplied the minimal correction and verified GREEN. The initial run is not mislabeled as RED evidence.
+
+Verification in this phase, with immediate native exit capture:
+- Root dotnet test PenguinLauncher.sln --configuration Release --verbosity minimal: exit0, 681 passed/0 failed/skipped.
+- UI npm test -- --reporter=dot: exit1, all229 tests/13files passed BUT 1 unhandled ReferenceError window is not defined at GameLibrary.tsx162, its old4500ms toast callback ran after jsdom environment teardown. This is a genuine resource-lifecycle defect, not a green run or dismissed baseline.
+- UI npm run typecheck: exit0.
+- UI npm run build: exit0, 1991 modules, fresh index-pzt6_W7N.js and unchanged index-QBSyK8ab.css.
+- Root dotnet build PenguinLauncher.sln --configuration Release --verbosity minimal: exit0, 0 warnings/errors.
+- Root dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal: native2, 70 unchanged Program.cs WHITESPACE diagnostics, 0 other files.
+- Root dotnet format PenguinLauncher.sln --verify-no-changes --include src/penguinlauncher-ui --verbosity minimal: exit0, no .NET edits/no-op for TS.
+- Working git diff --check: exit0 after independent proven format-only normalization: pzt6_W7N HTML15 raw CR removed, five blank CSS-template lines/10 spaces removed, all non-whitespace JS identical. Actual new code/HTML asset links kept; no old bundle restore.
+
+Controller authorized the newly exposed toast ownership defect as a separate bounded correction: retain4500ms, clear superseded timeout and owned timeout on unmount, deterministic fake-timer tests first. Full fresh matrix will follow both fixes; this phase's suite error is retained in evidence.
+
+Preview fixtures extended only under ignored task-8-preview: first_sync => local_only/canSync true/no lastSuccessAt, then explicit success adds timestamp. Controller Chrome browser gate on pzt6_W7N: local-only had no last-success and enabled Sync; explicit click showed disabled Syncing, then Cached with displayed10/5/2026 1PM and restored Sync; narrow390 cached layout readable without observed horizontal clipping; warning/error read empty. No native effects. Screenshots remain tool-transcript observations, no persisted screenshot path invented. First-sync preview owner session9032 will stop after controller tab closure. Native Photino/vendor support remains unverified.
+
+Separate focused first-sync commit includes only LibrarySyncStatus guard/test, fresh matching production assets, and this evidence. Toast source untouched in this commit; its correction and new matching bundle will be committed separately.
