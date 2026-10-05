@@ -172,3 +172,27 @@ Controller authorized the newly exposed toast ownership defect as a separate bou
 Preview fixtures extended only under ignored task-8-preview: first_sync => local_only/canSync true/no lastSuccessAt, then explicit success adds timestamp. Controller Chrome browser gate on pzt6_W7N: local-only had no last-success and enabled Sync; explicit click showed disabled Syncing, then Cached with displayed10/5/2026 1PM and restored Sync; narrow390 cached layout readable without observed horizontal clipping; warning/error read empty. No native effects. Screenshots remain tool-transcript observations, no persisted screenshot path invented. First-sync preview owner session9032 will stop after controller tab closure. Native Photino/vendor support remains unverified.
 
 Separate focused first-sync commit includes only LibrarySyncStatus guard/test, fresh matching production assets, and this evidence. Toast source untouched in this commit; its correction and new matching bundle will be committed separately.
+
+
+## Fix round 1b: toast resource ownership
+
+Separate first-sync commit: 44cee002f9d2176794162cf5c8cd0099121627e4. Its full-suite exit1 is deliberately retained above, not relabeled green. Controller confirmed the unowned4500ms GameLibrary callback also existed at bda6e53 and authorized this bounded reliability correction, separate from the first-sync guard. No passive-sync Minor, backend race, provider, or session-policy changes.
+
+Root cause: every preparing/success toast scheduled another unowned timeout. An old timeout erased its replacement and callbacks survived component unmount, eventually dispatching into the torn-down jsdom environment. GameLibrary now owns one timeout ref, clears superseded timeouts, clears it on unmount, and resets the ref when the4500ms timeout fires. Existing notification duration/layout preserved.
+
+Strict behavioral RED, completed before production edits: UI npm test -- tests/components/GameLibrary.test.tsx --reporter=dot; exit1, 2 failed/32 passed. ReplacementToastKeepsItsOwn4500MillisecondDuration lost the success toast500ms after replacement because the old deadline fired. UnmountClearsTheOwnedToastTimeout expected0 timers but received2. Tests use real GameLibrary interactions, mock launch/preflight external boundaries, and deterministic fake timers/act, not sleeps.
+GREEN, same command: exit0, 34/34. Replacement remains through the old deadline, disappears4500ms after its own creation, and unmount leaves no owned timer.
+
+Final fresh acceptance matrix AFTER both fixes (each native exit captured immediately; root/UI directories as labeled):
+- UI npm test -- --reporter=dot: exit0, 231/231 tests in13 files, no unhandled errors; duration4.96s.
+- Root dotnet test PenguinLauncher.sln --configuration Release --verbosity minimal: exit0, 681 passed/0 failed/0 skipped.
+- UI npm run typecheck: exit0, both production/test TypeScript checks.
+- UI npm run build: exit0, 1991 modules, NEW index-CrOjOpYu.js, unchanged index-QBSyK8ab.css, matching index.html links.
+- Root dotnet build PenguinLauncher.sln --configuration Release --verbosity minimal: exit0, 0 warnings/errors.
+- Root dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal: native2, exactly70 WHITESPACE diagnostics in unchanged Program.cs, no other files; unchanged documented baseline, not a passing full formatter.
+- Root dotnet format PenguinLauncher.sln --verify-no-changes --include src/penguinlauncher-ui --verbosity minimal: exit0; .NET formatter does not format TS, no-op for these files.
+- Root git diff --check: initial native2 from generated HTML rawCR; final exit0 after proven format-only normalization. New JS five blank CSS-template lines/10 spaces and HTML15 rawCR normalized; all non-whitespace JS/HTML characters verified identical before/after. No old bundle restoration or semantic bundle editing. CSS unchanged. Working and staged git diff --check both exited0 immediately before the focused commit; post-commit tracked status clean and diff check0.
+
+Changed in this separate correction: GameLibrary.tsx timer ownership, two GameLibrary.test.tsx regressions, fresh matching wwwroot JS/index with obsolete JS removed, this durable report and matching ignored local report. Self-review checked replacement deadline, unmount cleanup, unchanged4500ms duration, bounded scope, fresh asset links, and absence of backend/provider/dependency changes.
+
+Controller first-sync browser observations on pzt6_W7N remain the actual gate evidence above, not invented observations of the subsequent CrOjOpYu bundle. Controller explicitly waived an additional timer visual gate because duration/layout are unchanged; deterministic interaction tests cover it. Owned server9032 stopped via Ctrl+C after browser completion; Get-NetTCPConnection -LocalAddress127.0.0.1 -LocalPort5188 -State Listen returned no listener. No native/vendor/data access. Final matching bundle CrOjOpYu generated after timer source change. Independent named-finding review remains controller-owned. Existing70-diagnostic formatter baseline, intentional empty providers, native Photino/vendor unverified status, Task5 deferred race and passive-sync Minor remain limitations/final triage.

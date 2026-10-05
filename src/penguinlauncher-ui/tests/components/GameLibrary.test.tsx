@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameLibrary } from '../../src/components/GameLibrary';
 import { useGames } from '../../src/hooks/useGames';
@@ -28,6 +28,29 @@ beforeEach(() => {
 });
 
 describe('library characterization', () => {
+  it('ReplacementToastKeepsItsOwn4500MillisecondDuration', async () => {
+    vi.useFakeTimers();
+    render(<GameLibrary />);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play' })); });
+    expect(screen.getByText('Successfully launched Alpha!')).toBeInTheDocument();
+    await act(async () => { vi.advanceTimersByTime(4000); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play' })); });
+    await act(async () => { vi.advanceTimersByTime(500); });
+    expect(screen.getByText('Successfully launched Alpha!')).toBeInTheDocument();
+    await act(async () => { vi.advanceTimersByTime(4000); });
+    expect(screen.queryByText('Successfully launched Alpha!')).not.toBeInTheDocument();
+  });
+
+  it('UnmountClearsTheOwnedToastTimeout', async () => {
+    vi.useFakeTimers();
+    const view = render(<GameLibrary />);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play' })); });
+    expect(screen.getByText('Successfully launched Alpha!')).toBeInTheDocument();
+    view.unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    await act(async () => { vi.advanceTimersByTime(5000); });
+  });
+
   it('AccountStatusAndFailedRefreshKeepTitlesAndNavigationUsable', () => {
     vi.mocked(useLibrarySync).mockReturnValue({ status: { accountId: 'alice', source: 'refresh_failed', canSync: false, lastAttemptAt: '2026-10-05T10:00:00Z', lastSuccessAt: '2026-10-04T10:00:00Z', failureCode: 'provider_unavailable' }, operation: null, busy: false, error: 'Refresh failed - showing cached library', sync: vi.fn().mockResolvedValue(undefined), disconnect: vi.fn().mockResolvedValue(undefined), refreshStatus: vi.fn().mockResolvedValue(undefined) });
     render(<GameLibrary />);

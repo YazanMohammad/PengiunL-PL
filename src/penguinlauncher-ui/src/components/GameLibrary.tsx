@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import type { Game, Account, Platform, ConflictInfo, ViewMode, GridDensity, SortOption, InstallationFilter } from '../types';
 import { api } from '../api/client';
 import { TopBar } from './TopBar';
@@ -47,6 +47,11 @@ export const GameLibrary: React.FC = () => {
   const [accountsModalOpen, setAccountsModalOpen] = useState(false);
   const [launchingGameId, setLaunchingGameId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (toastTimer.current !== null) clearTimeout(toastTimer.current);
+  }, []);
 
   // Reset pagination limit when filters change
   useEffect(() => {
@@ -158,8 +163,12 @@ export const GameLibrary: React.FC = () => {
 
   // Toast notifier
   const showToast = (message: string, type: 'success' | 'error' | 'info') => {
+    if (toastTimer.current !== null) clearTimeout(toastTimer.current);
     setToast({ message, type });
-    setTimeout(() => setToast(null), 4500);
+    toastTimer.current = setTimeout(() => {
+      toastTimer.current = null;
+      setToast(null);
+    }, 4500);
   };
 
   // Play button handler with smart account targeting
