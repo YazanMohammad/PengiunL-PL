@@ -1,4 +1,5 @@
 using PenguinLauncher.Services.GameScanner;
+using PenguinLauncher.Services.Library;
 
 namespace PenguinLauncher.Endpoints;
 
@@ -15,6 +16,10 @@ public static class GameEndpoints
                 var games = await scanner.GetGamesAsync(forceRescan: rescan ?? false);
                 return Results.Ok(games);
             }
+            catch (Exception error) when (error is LibraryProjectionException or LibraryStoreException or LegacyStateReadException)
+            {
+                return LibraryEndpoints.Failure(error);
+            }
             catch (Exception ex)
             {
                 return Results.Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
@@ -27,6 +32,10 @@ public static class GameEndpoints
             {
                 var games = await scanner.ScanAllAsync();
                 return Results.Ok(games);
+            }
+            catch (Exception error) when (error is LibraryProjectionException or LibraryStoreException or LegacyStateReadException)
+            {
+                return LibraryEndpoints.Failure(error);
             }
             catch (Exception ex)
             {

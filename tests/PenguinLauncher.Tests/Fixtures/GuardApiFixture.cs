@@ -12,6 +12,7 @@ using PenguinLauncher.Hosting;
 using PenguinLauncher.Services.AccountSwapper;
 using PenguinLauncher.Services.GameScanner;
 using PenguinLauncher.Services.LaunchManager;
+using PenguinLauncher.Services.Library;
 using PenguinLauncher.Services.Storage;
 
 namespace PenguinLauncher.Tests.Fixtures;
@@ -60,6 +61,10 @@ public sealed class GuardApiFixture : IAsyncDisposable
         builder.Services.AddSingleton(accounts);
         builder.Services.AddSingleton(scanner);
         builder.Services.AddSingleton(launcher);
+        // The deletion route now requires library lifecycle services. Guard-only
+        // sentinels preserve the no-I/O contract; admitted deletion is not tested here.
+        builder.Services.AddSingleton<IStoredAccountCatalog>(new StoredAccountCatalog(null!));
+        builder.Services.AddSingleton(new LibrarySyncCoordinator(null!, null!, [], TimeProvider.System));
 
         var app = builder.Build();
         if (boundaryPolicy is not null)

@@ -17,6 +17,10 @@ public static class LibraryServiceRegistration
         services.TryAddSingleton<LibraryMigration>();
         services.TryAddSingleton<IInstallationProbe, InstallationProbe>();
         services.TryAddSingleton<LocalLibraryDiscovery>();
+        // No production online connector is shipped. DI's empty provider
+        // enumeration is intentional; later connectors register their own.
+        services.TryAddSingleton<LibrarySyncCoordinator>();
+        services.AddHostedService(provider => provider.GetRequiredService<LibrarySyncCoordinator>());
         return services;
     }
 }

@@ -133,6 +133,7 @@ public class Program
         // ──────────────────────────────────────────────
         app.MapGameEndpoints();
         app.MapAccountEndpoints();
+            app.MapLibraryEndpoints();
         app.MapLaunchEndpoints();
 
         // System info endpoint

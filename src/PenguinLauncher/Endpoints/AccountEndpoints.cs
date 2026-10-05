@@ -1,5 +1,7 @@
 using PenguinLauncher.Models;
 using PenguinLauncher.Services.AccountSwapper;
+using PenguinLauncher.Models.Library;
+using PenguinLauncher.Services.Library;
 using PenguinLauncher.Services.Storage;
 
 namespace PenguinLauncher.Endpoints;
@@ -123,21 +125,32 @@ public static class AccountEndpoints
             }
         });
 
-        group.MapDelete("/{id}", async (string id, AccountSwapperService swapper) =>
+        group.MapDelete("/{id}", async (string id, AccountSwapperService swapper,
+            IStoredAccountCatalog catalog, LibrarySyncCoordinator coordinator, CancellationToken ct) =>
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(id))
                     return Results.BadRequest(new { error = "Account id is required." });
 
-                var success = await swapper.RemoveAccountAsync(id);
-                return success
-                    ? Results.Ok(new { success = true, message = "Account removed" })
-                    : Results.NotFound(new { error = "Account not found" });
+                if (!(await catalog.ReadAsync(ct)).Any(account => account.Id == id))
+                    return Results.NotFound(new { error = "Account not found" });
+
+                // Durable generation invalidation linearizes before the existing
+                // vendor profile/session removal, even if that removal fails.
+                await coordinator.DisconnectAsync(id, ct);
+                try
+                {
+                    if (await swapper.RemoveAccountAsync(id))
+                        return Results.Ok(new { success = true, message = "Account removed" });
+                }
+                catch (Exception) { /* Refresh remains disabled after removal failure. */ }
+                return Results.Json(new LibraryError("profile_deletion_failed",
+                    "Profile removal failed; library refresh remains disabled."), statusCode: StatusCodes.Status422UnprocessableEntity);
             }
-            catch (Exception ex)
+            catch (Exception error)
             {
-                return Results.Problem(detail: ex.Message, statusCode: StatusCodes.Status500InternalServerError);
+                return LibraryEndpoints.Failure(error);
             }
         });
 
