@@ -17,6 +17,7 @@ public sealed class LocalLibraryDiscovery(IEnumerable<IGameScanner> scanners, II
         var result = await store.UpdateAsync(async (document, ct) =>
         {
             var games = document.Games.ToDictionary(g => g.Key);
+            var publicKeys = document.Games.ToDictionary(g => (g.Key.Platform, g.PublicId), g => g.Key);
             var installations = document.Installations.ToDictionary(i => i.Key);
             var hints = document.Memberships.ToList();
             var observedAt = timeProvider.GetUtcNow();
@@ -27,6 +28,12 @@ public sealed class LocalLibraryDiscovery(IEnumerable<IGameScanner> scanners, II
                 {
                     ct.ThrowIfCancellationRequested();
                     var key = LibraryLegacyIdentity.Key(game);
+                    if (publicKeys.TryGetValue((game.Platform, game.Id), out var establishedKey))
+                    {
+                        if (games.ContainsKey(key) && key != establishedKey) throw new LibraryProjectionException();
+                        // Local metadata can enrich an established card, but cannot rekey its memberships.
+                        key = establishedKey;
+                    }
                     seen.Add(key);
                     games.TryGetValue(key, out var previous);
                     games[key] = new(key, previous?.PublicId ?? game.Id, game.Name,
@@ -36,6 +43,7 @@ public sealed class LocalLibraryDiscovery(IEnumerable<IGameScanner> scanners, II
                     {
                         PlatformGameId = string.IsNullOrEmpty(game.PlatformGameId) ? previous?.PlatformGameId ?? "" : game.PlatformGameId
                     };
+                    publicKeys[(game.Platform, games[key].PublicId)] = key;
                     installations.TryGetValue(key, out var priorInstallation);
                     var path = string.IsNullOrWhiteSpace(game.InstallPath) ? priorInstallation?.InstallPath ?? "" : game.InstallPath;
                     var status = await probe.CheckAsync(path, ct);

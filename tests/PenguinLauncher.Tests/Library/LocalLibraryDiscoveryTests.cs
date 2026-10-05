@@ -11,6 +11,143 @@ namespace PenguinLauncher.Tests.Library;
 
 public class LocalLibraryDiscoveryTests
 {
+    [Theory]
+    [InlineData("", "123", "legacy:steam_123", false)]
+    [InlineData("123", "", "123", false)]
+    [InlineData("", "123", "legacy:steam_123", true)]
+    public async Task MigratedPublicIdentitySurvivesProductMetadataChanges(string oldProductId, string scannedProductId, string expectedKey, bool verifiedMembership)
+    {
+        using var directory = new TemporaryDirectory();
+        var legacyPath = Path.Combine(directory.RootPath, "state.json");
+        var installPath = Path.Combine(directory.RootPath, "install");
+        await new JsonStorageService(directory.RootPath).SaveAsync(new AppState
+        {
+            Accounts = [new("a", "A", Platform.Steam, "subject-a", true), new("b", "B", Platform.Steam, "subject-b", false)],
+            Games = [new("steam_123", "Historical title", Platform.Steam, installPath, "synthetic://launch", "old-cover", null, ["a"])
+            { PlatformGameId = oldProductId }]
+        });
+        var legacyBytes = await File.ReadAllBytesAsync(legacyPath);
+        await using var store = new LibrarySnapshotStore(Path.Combine(directory.RootPath, "library"), new LibraryFileSystem(), TimeProvider.System);
+        var reader = new LegacyStateReader(legacyPath);
+        var migration = new LibraryMigration(reader, store, TimeProvider.System);
+        await migration.EnsureAsync(default);
+        if (verifiedMembership)
+        {
+            await store.UpdateAsync((document, _) => ValueTask.FromResult(document with
+            {
+                Bindings = [new("steam-binding", "a", Platform.Steam, "synthetic", "subject-a", 0, BindingState.Connected)],
+                Memberships = document.Memberships.Add(new(new(Platform.Steam, expectedKey), "a", "steam-binding", "subject-a",
+                    MembershipEvidence.AuthenticatedLibrary, DateTimeOffset.UtcNow, "verified-revision"))
+            }), default);
+        }
+        Assert.Equal(expectedKey, Assert.Single((await store.ReadAsync(default)).Document.Games).Key.ProductId);
+        var scanner = new OutcomeScanner
+        {
+            ScannerPlatform = Platform.Steam,
+            Games = [new("steam_123", "Updated title", Platform.Steam, installPath, "synthetic://launch", null, "new-background", ["b"])
+            { PlatformGameId = scannedProductId }]
+        };
+        var discovery = new LocalLibraryDiscovery([scanner], new FixedProbe(InstallationStatus.Installed), store,
+            migration, new StoredAccountCatalog(reader), new(), TimeProvider.System);
+
+        for (var refresh = 0; refresh < 2; refresh++)
+        {
+            var game = Assert.Single(await discovery.RefreshAsync(default));
+            Assert.Equal("steam_123", game.Id);
+            Assert.Equal("Updated title", game.Name);
+            Assert.Equal("123", game.PlatformGameId);
+            Assert.Equal("old-cover", game.CoverImageUrl);
+            Assert.Equal("new-background", game.BackgroundImageUrl);
+            Assert.True(game.IsInstalled);
+            if (verifiedMembership)
+            {
+                Assert.Equal(["a"], game.AssociatedAccountIds);
+                Assert.Equal(MembershipEvidence.AuthenticatedLibrary, Assert.Single(game.Memberships).Evidence);
+            }
+            else
+            {
+                Assert.Empty(game.AssociatedAccountIds);
+                Assert.Empty(game.Memberships);
+            }
+            var document = (await store.ReadAsync(default)).Document;
+            var fact = Assert.Single(document.Games);
+            Assert.Equal(new GameKey(Platform.Steam, expectedKey), fact.Key);
+            var installation = Assert.Single(document.Installations);
+            Assert.Equal(fact.Key, installation.Key);
+            Assert.Equal(installPath, installation.InstallPath);
+            Assert.Equal(InstallationStatus.Installed, installation.Status);
+            Assert.Equal(["a", "b"], document.Memberships.Where(m => m.Evidence == MembershipEvidence.Inferred).Select(m => m.AppAccountId));
+            Assert.Equal(verifiedMembership ? 3 : 2, document.Memberships.Length);
+            Assert.All(document.Memberships, m => Assert.Equal(fact.Key, m.Key));
+            Assert.Equal(MembershipEvidence.Inferred, document.Memberships.Single(m => m.AppAccountId == "b").Evidence);
+            if (verifiedMembership)
+                Assert.Equal("verified-revision", document.Memberships.Single(m => m.Evidence == MembershipEvidence.AuthenticatedLibrary).SourceRevision);
+            else
+                Assert.Empty(document.Bindings);
+        }
+        Assert.Equal(legacyBytes, await File.ReadAllBytesAsync(legacyPath));
+    }
+
+    [Fact]
+    public async Task EnrichedProductKeyOccupiedByDifferentCardFailsWithoutCommit()
+    {
+        using var directory = new TemporaryDirectory();
+        var legacyPath = Path.Combine(directory.RootPath, "state.json");
+        await new JsonStorageService(directory.RootPath).SaveAsync(new AppState
+        {
+            Accounts = [new("a", "A", Platform.Steam, "subject-a", true)],
+            Games = [new("steam_123", "Legacy card", Platform.Steam, "", null, null, null, ["a"]),
+                new("other-public", "Established card", Platform.Steam, "", null, null, null, []) { PlatformGameId = "123" }]
+        });
+        var root = Path.Combine(directory.RootPath, "library");
+        await using var store = new LibrarySnapshotStore(root, new LibraryFileSystem(), TimeProvider.System);
+        var reader = new LegacyStateReader(legacyPath);
+        var migration = new LibraryMigration(reader, store, TimeProvider.System);
+        await migration.EnsureAsync(default);
+        var bytes = await File.ReadAllBytesAsync(Path.Combine(root, "library-v1.json"));
+        var scanner = new OutcomeScanner
+        {
+            ScannerPlatform = Platform.Steam,
+            Games = [new("steam_123", "Ambiguous replacement", Platform.Steam, "", null, null, null, ["a"]) { PlatformGameId = "123" }]
+        };
+        var discovery = new LocalLibraryDiscovery([scanner], new FixedProbe(InstallationStatus.Unknown), store,
+            migration, new StoredAccountCatalog(reader), new(), TimeProvider.System);
+
+        var error = await Assert.ThrowsAsync<LibraryProjectionException>(() => discovery.RefreshAsync(default));
+
+        Assert.Equal("invalid_identity", error.Error.Code);
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(Path.Combine(root, "library-v1.json")));
+        Assert.All(new LibraryProjectionService().Project((await store.ReadAsync(default)).Document, await new StoredAccountCatalog(reader).ReadAsync(default)),
+            game => Assert.Empty(game.AssociatedAccountIds));
+    }
+
+    [Fact]
+    public async Task PublicIdentityNeverMatchesAcrossPlatforms()
+    {
+        await using var fixture = await Fixture.Create(InstallationStatus.Unknown, LocalScanStates.Partial);
+        fixture.Scanner.ScannerPlatform = Platform.Steam;
+        fixture.Scanner.Games = [new("epic-a", "Same public ID", Platform.Steam, fixture.PathB, null, null, null, []) { PlatformGameId = "123" }];
+        var before = (await fixture.Store.ReadAsync(default)).Document.Revision;
+        var error = await Assert.ThrowsAsync<LibraryStoreException>(() => fixture.Discovery.RefreshAsync(default));
+        Assert.Equal("storage_corrupt", error.Code);
+        var document = (await fixture.Store.ReadAsync(default)).Document;
+        Assert.Equal(before, document.Revision);
+        Assert.Equal(Platform.Epic, Assert.Single(document.Games).Key.Platform);
+        Assert.Equal(["a"], Assert.Single(new LibraryProjectionService().Project(document, await fixture.Catalog.ReadAsync(default))).AssociatedAccountIds);
+    }
+
+    [Fact]
+    public async Task PublicIdentityIsCaseSensitiveAndNeverMatchesByTitle()
+    {
+        await using var fixture = await Fixture.Create(InstallationStatus.Installed, LocalScanStates.Partial);
+        fixture.Scanner.Games = [new("EPIC-A", "A", Platform.Epic, fixture.PathB, null, null, null, [])];
+        var games = await fixture.Discovery.RefreshAsync(default);
+        Assert.Equal(2, games.Length);
+        Assert.Equal(["a"], games.Single(g => g.Id == "epic-a").AssociatedAccountIds);
+        Assert.Empty(games.Single(g => g.Id == "EPIC-A").AssociatedAccountIds);
+        Assert.Equal(2, (await fixture.Store.ReadAsync(default)).Document.Games.Length);
+    }
+
     [Fact]
     public async Task PhysicalProbeDistinguishesExistingAndKnownMissingPaths()
     {

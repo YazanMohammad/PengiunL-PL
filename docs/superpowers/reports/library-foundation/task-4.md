@@ -135,3 +135,69 @@ No unresolved Task4 correctness concern from self-review. Independent review rem
 ILibraryProvider/coordinator do not exist yet (Task5). No invented contract or provider call-counter test is claimed. Task4 verifies zero current account discovery/capture/swap calls and structurally no provider/sync dependency. Controller explicitly assigns fake-provider zero-call assertions for read/scan to Task6 after coordinator exists.
 
 Unavailable/access-denied discovery tests use injected IInstallationProbe returning Unknown. Physical probe tests use only safe existing/missing temporary paths and invalid relative paths. No personal drive/ACL/vendor manipulation occurred. These prove local contract behavior, not live vendor/connector support. Actual HTTP/provider/UI/launch integration belongs to later designated tasks. Baseline165 formatter diagnostics and previously reported dependency advisories remain unchanged.
+
+## Fix round 1: preserve established public identity during product metadata enrichment
+
+Base: 01169f6d405cc2e72a6d5c3e5e3d24c84a1a4763.
+Independent review found that migration's valid Steam publicId steam_123 with missing PlatformGameId becomes key legacy:steam_123, while later scanner metadata123 derives key123. Key-only discovery inserts duplicate publicId and fails the entire valid library transaction. Reverse loss of metadata also splits the established card. An occupied new product key could instead overwrite another card.
+
+Systematic debugging read the selection/merge path, shared legacy identity policy, store transaction/duplicate-public validation, and the actual fixture. Confirmed no scanner/provider rewrite is required. Controller ruling permits exact same-platform public-ID matching while retaining internal key/facts; occupied conflicts fail safely with existing redacted LibraryProjectionException/invalid_identity.
+
+### RED before production correction
+
+Added actual legacy JSON + LibraryMigration fixtures and ran:
+
+    dotnet test tests/PenguinLauncher.Tests --filter "FullyQualifiedName~MigratedPublicIdentitySurvivesProductMetadataChanges|FullyQualifiedName~EnrichedProductKeyOccupiedByDifferentCardFailsWithoutCommit|FullyQualifiedName~PublicIdentityNeverMatchesAcrossPlatforms|FullyQualifiedName~PublicIdentityIsCaseSensitiveAndNeverMatchesByTitle" --verbosity minimal
+
+Exit1: Failed3, Passed2, Skipped0, Total5. Exact failure evidence:
+
+- MigratedPublicIdentitySurvivesProductMetadataChanges(oldProductId:"", scannedProductId:"123", expectedKey:"legacy:steam_123"): PenguinLauncher.Services.Library.LibraryStoreException: Library storage operation failed. Stack reaches LibrarySnapshotStore.Validate line201 and LocalLibraryDiscovery.RefreshAsync line17. Newly derived product key inserts another identical public ID.
+- Reverse row oldProductId:"123", scannedProductId:"", expectedKey:"123": same LibraryStoreException/duplicate public ID failure.
+- EnrichedProductKeyOccupiedByDifferentCardFailsWithoutCommit: Assert.Throws() Failure: No exception was thrown; Expected typeof(LibraryProjectionException). Existing code silently updated the other card instead of rejecting ambiguity.
+
+The two boundary tests already passed before the change and are characterization: identical publicId across different platforms fails atomically rather than merging, and differently cased public IDs with the same title remain separate. No compilation failures are used as RED evidence.
+
+### Minimal implementation and GREEN
+
+LocalLibraryDiscovery now indexes established (Platform, exact PublicId) identities, prefers the established internal key when matching an incoming same-platform public ID, and keeps the index current for newly accepted cards in the same transaction. If the incoming derived key is occupied by a different existing key, it throws the existing redacted invalid_identity exception before durable commit. It does not rekey memberships/installations, match names, fold case, merge platforms, or change provider canonicalization.
+
+Command:
+
+    dotnet test tests/PenguinLauncher.Tests --filter "FullyQualifiedName~LocalLibraryDiscoveryTests|FullyQualifiedName~GameScannerServiceTests|FullyQualifiedName~LibraryMigrationTests|FullyQualifiedName~LibraryProjectionTests|FullyQualifiedName~LibrarySnapshotStoreTests" --verbosity minimal
+
+Initial GREEN175/175. Added a passing characterization row with synthetic pre-existing AuthenticatedLibrary membership on the migrated internal key (not a retroactive RED claim). Final GREEN exit0:
+    Passed! - Failed: 0, Passed: 176, Skipped: 0, Total: 176.
+
+Regression assertions cover two successive refreshes, exactly one card, unchanged public/internal identity, enriched or retained original PlatformGameId, metadata fallbacks, attached installed observation, retained A/B inferred hints, no ownership promotion, existing authenticated A membership retained where seeded, unchanged legacy bytes, and exact committed library byte equality on occupied-key rejection. Cross-platform rejection retains prior eligible membership; title/case separation creates separate cards.
+
+### Fresh full matrix after final code/tests and formatting
+
+| Directory | Command | Exit/result |
+| --- | --- | --- |
+| Worktree root | dotnet test PenguinLauncher.sln --configuration Release --verbosity minimal | 0; 573 passed, 0 failed/skipped |
+| src/penguinlauncher-ui | npm test -- --reporter=dot | 0; 169 passed in9 files |
+| src/penguinlauncher-ui | npm run typecheck | 0; application/test TypeScript projects pass |
+| src/penguinlauncher-ui | npm run build | 0; 1,988 modules; existing bundle filenames |
+| Worktree root | dotnet build PenguinLauncher.sln --configuration Release --verbosity minimal | 0; 0 warnings/errors |
+| Worktree root | dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal | native/tool2; baseline165 WHITESPACE, Program70/LaunchManager95, other kinds0 |
+| Worktree root | git diff --check 01169f6 | 0 after generated drift restoration |
+
+Full formatter native exit captured immediately in $task4FormatExit = $LASTEXITCODE before conversions/counting, then explicitly exited. Program remains in the full diagnostic report; no baseline files reformatted.
+
+Additional changed-file formatter:
+
+    dotnet format PenguinLauncher.sln --verify-no-changes --include src/PenguinLauncher/Services/Library/LocalLibraryDiscovery.cs tests/PenguinLauncher.Tests/Library/LocalLibraryDiscoveryTests.cs --verbosity minimal
+
+Exit0, no output; native exit captured immediately and explicitly exited. Mechanical formatting was restricted to the two changed C# files.
+
+UI build again produced only known CR and whitespace-only CSS-template-string drift. Normalized comparisons of generated index.html and index-B_76knR7.js to HEAD both returned True before restoration. Used apply_patch to restore only proven drift; no substantive artifacts discarded and no generated changes included.
+
+### Changed files/self-review/remaining limits
+
+- src/PenguinLauncher/Services/Library/LocalLibraryDiscovery.cs: eight focused identity-selection/index lines.
+- tests/PenguinLauncher.Tests/Library/LocalLibraryDiscoveryTests.cs: six cases (three metadata-transition/membership rows, occupied-key failure, cross-platform collision, exact-ID/title boundary).
+- This durable report and matching .superpowers task-4-report.md: appended fix evidence.
+
+Self-review inspected actual complete diff. Tuple string comparison is exact/case-sensitive and platform scoped. Identity selection precedes seen/metadata/install/hint mutation, preserving attached key references. Occupied-key error occurs inside the atomic store decision and leaves committed bytes unchanged. New hints remain Inferred; authenticated memberships are retained rather than rewritten/promoted. No migration/store/projection/protocol/provider/DI changes were made for this fix.
+
+Important finding addressed; independent re-review remains controller-owned. No unresolved correctness concern from self-review. The physical inaccessible/unready-drive limitation remains explicit: discovery tests use injected Unknown rather than real drive/ACL faults. No real drives/sessions/ACLs/processes manipulated. Provider counters remain assigned to Task6; no future-provider contract invented.
