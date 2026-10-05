@@ -56,14 +56,16 @@ public sealed class GuardApiFixture : IAsyncDisposable
         var accounts = new AccountSwapperService([swapper], NullLogger<AccountSwapperService>.Instance);
         // Guard requests must reject before game lookup; null dependencies fail before any library I/O.
         var scanner = new GameScannerService(null!, null!, null!, null!, null!);
-        var launcher = new LaunchManagerService(scanner, accounts, storage, NullLogger<LaunchManagerService>.Instance);
+        // Recording effects are a no-I/O sentinel; guards must reject before using them.
+        var catalog = new StoredAccountCatalog(null!);
+        var launcher = new LaunchManagerService(scanner, catalog, storage, new RecordingLaunchEffects(), new LibraryLaunchPolicy(), NullLogger<LaunchManagerService>.Instance);
         builder.Services.AddSingleton(storage);
         builder.Services.AddSingleton(accounts);
         builder.Services.AddSingleton(scanner);
         builder.Services.AddSingleton(launcher);
         // The deletion route now requires library lifecycle services. Guard-only
         // sentinels preserve the no-I/O contract; admitted deletion is not tested here.
-        builder.Services.AddSingleton<IStoredAccountCatalog>(new StoredAccountCatalog(null!));
+        builder.Services.AddSingleton<IStoredAccountCatalog>(catalog);
         builder.Services.AddSingleton(new LibrarySyncCoordinator(null!, null!, [], TimeProvider.System));
 
         var app = builder.Build();

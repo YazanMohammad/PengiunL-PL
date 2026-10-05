@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using PenguinLauncher.Services.LaunchManager;
 
 namespace PenguinLauncher.Services.Library;
 
@@ -14,6 +15,8 @@ public static class LibraryServiceRegistration
         services.TryAddSingleton<ILibrarySnapshotStore>(provider => new LibrarySnapshotStore(Path.Combine(appData, "library"),
             provider.GetRequiredService<ILibraryFileSystem>(), provider.GetRequiredService<TimeProvider>()));
         services.TryAddSingleton<LibraryProjectionService>();
+        services.TryAddSingleton<LibraryLaunchPolicy>();
+        services.TryAddSingleton<ILaunchEffects, LaunchEffects>();
         services.TryAddSingleton<LibraryMigration>();
         services.TryAddSingleton<IInstallationProbe, InstallationProbe>();
         services.TryAddSingleton<LocalLibraryDiscovery>();
