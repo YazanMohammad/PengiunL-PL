@@ -9,6 +9,7 @@ public sealed class ManualLibraryTimeProvider : TimeProvider
     public override DateTimeOffset GetUtcNow() { lock (gate) return now; }
     public override long GetTimestamp() => GetUtcNow().Ticks;
     public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+    public bool HasTimerDueAt(DateTimeOffset time) { lock (gate) return timers.Any(t => t.DueAt == time); }
 
     public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
     {
