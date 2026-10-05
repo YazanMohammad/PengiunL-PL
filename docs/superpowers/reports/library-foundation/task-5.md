@@ -152,3 +152,63 @@ No configured ESLint/E2E command exists. No real vendor support or native sign-i
 Self-review checked lock ordering, lifetime ownership, failures during replacement and health persistence, public/internal identity collisions, terminal result versus physical drain, admission/shutdown exclusion, and generated artifact scope. Background work is registered before execution, has an observed catch boundary, and shutdown awaits its owned tasks. Active ownership is retained during non-cooperative drain, while completed workers remain owned until a subsequent admission discards completed tasks or shutdown awaits them. Provider callbacks are invoked outside locks. Success is published only after the store confirms durable replacement; late cancellation cannot undo that success.
 
 The coordinator is a single 323-line file with the planned responsibility; its size was flagged to the controller before implementation. No unplanned helper service or dependency was introduced. Persistent storage failure necessarily prevents updating durable failure health; in-memory operation/status remain truthful and restart marks the retained active marker interrupted. No unresolved implementation correctness concern from self-review; independent review is the next gate.
+
+## Review fix round 1: publish deadline outcome before health cleanup
+
+Base: 60e35b1e17ed611d2cfc5efea4540f551b06cff4.
+Independent review identified that failure-health UpdateAsync(..., default) was awaited before terminal operation publication. Source inspection confirmed the uncancelled cleanup could block behind the store transaction gate and delay a logically expired operation indefinitely relative to its deadline. The requested correction is valid for both provider-call timeout and pending-work overall timeout.
+
+### RED before correction
+
+Command at worktree root:
+    dotnet test tests/PenguinLauncher.Tests --filter 'FullyQualifiedName~DeadlineIsTerminalBeforeBlockedHealthCleanup' --verbosity minimal
+
+Exit 1; failed 2, passed 0, total 2 (185 ms):
+- ProviderDeadlineIsTerminalBeforeBlockedHealthCleanup: Assert.Equal failure, Expected "failed", Actual "running".
+- QueuedOverallDeadlineIsTerminalBeforeBlockedHealthCleanup: Assert.Equal failure, Expected "failed", Actual "pending".
+
+Both tests use the existing GatedLibraryStore to block the failure-health update before store entry. They wait for that barrier, then inspect the operation without releasing cleanup. Provider-call expiry uses 30 seconds of manual time; queued expiry uses two minutes while two non-cooperative synthetic provider tasks continue owning the physical slots. This is actual behavioral RED, with no production mutation to manufacture failure.
+
+### Correction and covering assertions
+
+Moved failure-health persistence after terminal operation publication in RunAsync's finally block. Failure paths retain active binding ownership while persistence and provider drain finish. Successful commits preserve their existing immediate ownership-release behavior. Slot release and final binding release remain after cleanup and late-task observation.
+
+The two new tests assert:
+- Failed state, exact safe timeout code, and FinishedAt equal the injected deadline before cleanup is released.
+- Repeated same-binding admission returns sync_draining during blocked cleanup.
+- Third work stays pending behind two physical slots, with only two provider calls and cached X membership unchanged.
+- Controlled late provider faults are drained; shutdown waits for owned cleanup/draining.
+- Shutdown cancellation during cleanup does not rewrite the already-terminal timeout result; no extra provider call or snapshot commit occurs.
+
+No fixture extension was required. The queued test waits for prior failure-health writes to finish before arming its next-update barrier, avoiding interference from the first two timed-out workers.
+
+### Focused GREEN
+
+    dotnet test tests/PenguinLauncher.Tests --filter 'FullyQualifiedName~LibrarySyncCoordinatorTests|FullyQualifiedName~LibrarySyncLifecycleTests' --verbosity minimal
+
+Exit 0; passed 47, failed 0, skipped 0 (2 seconds).
+
+### Fresh full matrix after final behavioral edit and scoped formatting
+
+| Directory | Command | Exit/result |
+| --- | --- | --- |
+| Worktree root | dotnet test PenguinLauncher.sln --configuration Release --verbosity minimal | 0; 620 passed, 0 failed/skipped |
+| src/penguinlauncher-ui | npm test -- --reporter=dot | 0; 169 passed in 9 files |
+| src/penguinlauncher-ui | npm run typecheck | 0; application/test projects pass |
+| src/penguinlauncher-ui | npm run build | 0; 1,988 modules; existing artifact names |
+| Worktree root | dotnet build PenguinLauncher.sln --configuration Release --verbosity minimal | 0; 0 warnings/errors |
+| Worktree root | dotnet format PenguinLauncher.sln --verify-no-changes --verbosity minimal | native 2; baseline 165 diagnostics only, Program 70 / LaunchManager 95 |
+| Worktree root | git diff --check | 0 after generated drift restoration |
+
+Changed-file verification:
+    dotnet format PenguinLauncher.sln --verify-no-changes --include src/PenguinLauncher/Services/Library/LibrarySyncCoordinator.cs tests/PenguinLauncher.Tests/Library/LibrarySyncLifecycleTests.cs --verbosity minimal
+
+Exit 0, no output. Mechanical formatting was restricted to these two files. For both full and scoped formatter commands, native LASTEXITCODE was captured immediately into task5FixFormatExit and explicitly exited. Full diagnostics were grouped only after capture; no new file diagnostics appeared.
+
+UI-generated index.html and index-B_76knR7.js each compared normalized-equal to HEAD (True) before restoration. Inspected diff confirmed only the known CR/blank CSS-template-line whitespace drift, restored using apply_patch. No generated artifact changes remain.
+
+### Self-review / scope / remaining concerns
+
+Only LibrarySyncCoordinator.cs and LibrarySyncLifecycleTests.cs changed behavior/tests, plus appended evidence in this durable report and its ignored task-5-report.md counterpart. Reviewed the final diff to confirm single terminal publication, one finished-operation eviction entry, failure-only health cleanup, preserved physical slot/binding exclusion, caught cleanup failures, and observed provider tasks before slot release. No API/DI, provider contract, stored document model, successful-status race, or unrelated cleanup changes.
+
+The previously documented limitation for permanently cancellation-ignoring providers remains: disposal retains ownership and can wait for a contract-violating provider. The review's minor successful-status read/commit race remains explicitly deferred to the controller's final triage, outside this bounded correction. The important deadline-finalization finding is addressed; independent scoped re-review remains the next gate.

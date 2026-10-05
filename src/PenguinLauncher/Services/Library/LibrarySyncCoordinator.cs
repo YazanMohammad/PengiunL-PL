@@ -123,13 +123,6 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
                 _ => "sync_failed"
             };
             state = work.Cancellation.IsCancellationRequested || failure == "binding_changed" ? LibraryOperationStates.Cancelled : LibraryOperationStates.Failed;
-            try
-            {
-                await store.UpdateAsync((d, _) => ValueTask.FromResult(
-                    d.Bindings.Contains(work.Binding) && d.Health.Any(h => h.BindingId == work.Binding.Id && h.ActiveOperationId == work.Operation.Id)
-                        ? SetHealth(d, work.Binding.Id, h => h with { ActiveOperationId = null, LastFailureCode = failure }) : d), default);
-            }
-            catch { /* Failure remains truthful even when health persistence fails. */ }
         }
         finally
         {
@@ -138,7 +131,19 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
                 operations[work.Operation.Id] = work.Operation with { State = state, FinishedAt = clock.GetUtcNow(), FailureCode = failure };
                 finished.Enqueue(work.Operation.Id);
                 while (finished.Count > LibrarySyncPolicy.RetainedFinishedOperations) operations.Remove(finished.Dequeue());
-                if (work.Outstanding is null || work.Outstanding.IsCompleted) active.Remove(work.Binding.Id);
+                if (failure is null && (work.Outstanding is null || work.Outstanding.IsCompleted)) active.Remove(work.Binding.Id);
+            }
+            // Logical completion must not wait for storage cleanup. Keep binding
+            // ownership and the physical slot until cleanup and draining finish.
+            if (failure is not null)
+            {
+                try
+                {
+                    await store.UpdateAsync((d, _) => ValueTask.FromResult(
+                        d.Bindings.Contains(work.Binding) && d.Health.Any(h => h.BindingId == work.Binding.Id && h.ActiveOperationId == work.Operation.Id)
+                            ? SetHealth(d, work.Binding.Id, h => h with { ActiveOperationId = null, LastFailureCode = failure }) : d), default);
+                }
+                catch { /* Failure remains truthful even when health persistence fails. */ }
             }
             // Cancellation-ignoring providers retain physical capacity and binding
             // exclusion until their result/fault has been observed.

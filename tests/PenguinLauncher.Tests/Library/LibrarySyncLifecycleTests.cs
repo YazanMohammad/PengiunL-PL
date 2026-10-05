@@ -9,6 +9,94 @@ public sealed class LibrarySyncLifecycleTests
     private static TaskCompletionSource Signal() => new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     [Fact]
+    public async Task ProviderDeadlineIsTerminalBeforeBlockedHealthCleanup()
+    {
+        await using var f = await SyncFixture.Create();
+        await f.AddAccount("b"); await f.AddAccount("c");
+        var releaseA = Signal(); var releaseB = Signal(); var lateFault = Signal();
+        var atCleanup = Signal(); var releaseCleanup = Signal();
+        f.Provider.Steps.Enqueue(async (_, _, _) =>
+        {
+            await releaseA.Task;
+            lateFault.SetResult();
+            throw new InvalidOperationException("private late provider fault");
+        });
+        f.Provider.Steps.Enqueue(async (_, _, _) => { await releaseB.Task; return SyncFixture.Page([]); });
+        var a = await f.Coordinator.StartSyncAsync("a", default);
+        await SyncFixture.Until(() => f.Provider.Calls.Count == 1);
+        f.Clock.Advance(TimeSpan.FromSeconds(1));
+        await f.Coordinator.StartSyncAsync("b", default);
+        await SyncFixture.Until(() => f.Provider.Calls.Count == 2);
+        var c = await f.Coordinator.StartSyncAsync("c", default);
+        f.GatedStore.BeforeNextUpdate = async () => { atCleanup.SetResult(); await releaseCleanup.Task; };
+        try
+        {
+            f.Clock.Advance(TimeSpan.FromSeconds(29));
+            await atCleanup.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            var terminal = f.Coordinator.GetOperation(a.Id)!;
+            Assert.Equal("failed", terminal.State);
+            Assert.Equal("provider_timeout", terminal.FailureCode);
+            Assert.Equal(a.StartedAt.AddSeconds(30), terminal.FinishedAt);
+            releaseA.SetResult();
+            await lateFault.Task;
+            Assert.Equal("sync_draining", (await Assert.ThrowsAsync<LibraryOperationException>(() => f.Coordinator.StartSyncAsync("a", default))).Code);
+            Assert.Equal("pending", f.Coordinator.GetOperation(c.Id)!.State);
+            Assert.Equal(2, f.Provider.Calls.Count);
+            Assert.Equal("X", Assert.Single((await f.Store.ReadAsync(default)).Document.Memberships).Key.ProductId);
+            var shutdown = f.Coordinator.StopAsync(default);
+            Assert.False(shutdown.IsCompleted);
+            releaseB.SetResult();
+            releaseCleanup.SetResult();
+            await shutdown.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.Equal("provider_timeout", f.Coordinator.GetOperation(a.Id)!.FailureCode);
+            Assert.Equal("cancelled", f.Coordinator.GetOperation(c.Id)!.State);
+            Assert.Equal(2, f.Provider.Calls.Count);
+            Assert.Equal("X", Assert.Single((await f.Store.ReadAsync(default)).Document.Memberships).Key.ProductId);
+        }
+        finally { releaseA.TrySetResult(); releaseB.TrySetResult(); releaseCleanup.TrySetResult(); }
+    }
+
+    [Fact]
+    public async Task QueuedOverallDeadlineIsTerminalBeforeBlockedHealthCleanup()
+    {
+        await using var f = await SyncFixture.Create();
+        await f.AddAccount("b"); await f.AddAccount("c");
+        var releaseProviders = Signal(); var atCleanup = Signal(); var releaseCleanup = Signal();
+        for (var i = 0; i < 2; i++) f.Provider.Steps.Enqueue(async (_, _, _) => { await releaseProviders.Task; throw new InvalidOperationException("private late fault"); });
+        var a = await f.Coordinator.StartSyncAsync("a", default);
+        var b = await f.Coordinator.StartSyncAsync("b", default);
+        await SyncFixture.Until(() => f.Provider.Calls.Count == 2);
+        var c = await f.Coordinator.StartSyncAsync("c", default);
+        try
+        {
+            f.Clock.Advance(TimeSpan.FromSeconds(30));
+            await f.Finished(a.Id); await f.Finished(b.Id);
+            using var cleanupDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+            while ((await f.Store.ReadAsync(cleanupDeadline.Token)).Document.Health.Any(h => h.BindingId != "binding-c" && h.ActiveOperationId is not null))
+                await Task.Yield();
+            f.GatedStore.BeforeNextUpdate = async () => { atCleanup.SetResult(); await releaseCleanup.Task; };
+            f.Clock.Advance(TimeSpan.FromSeconds(90));
+            await atCleanup.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            var terminal = f.Coordinator.GetOperation(c.Id)!;
+            Assert.Equal("failed", terminal.State);
+            Assert.Equal("sync_timeout", terminal.FailureCode);
+            Assert.Equal(c.StartedAt.AddMinutes(2), terminal.FinishedAt);
+            Assert.Equal("sync_draining", (await Assert.ThrowsAsync<LibraryOperationException>(() => f.Coordinator.StartSyncAsync("c", default))).Code);
+            Assert.Equal(2, f.Provider.Calls.Count);
+            Assert.Equal("X", Assert.Single((await f.Store.ReadAsync(default)).Document.Memberships).Key.ProductId);
+            var shutdown = f.Coordinator.StopAsync(default);
+            Assert.False(shutdown.IsCompleted);
+            releaseProviders.SetResult();
+            releaseCleanup.SetResult();
+            await shutdown.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.Equal("sync_timeout", f.Coordinator.GetOperation(c.Id)!.FailureCode);
+            Assert.Equal(2, f.Provider.Calls.Count);
+            Assert.Equal("X", Assert.Single((await f.Store.ReadAsync(default)).Document.Memberships).Key.ProductId);
+        }
+        finally { releaseProviders.TrySetResult(); releaseCleanup.TrySetResult(); }
+    }
+
+    [Fact]
     public async Task DisconnectCancelsOnlyAfterGenerationIsDurable()
     {
         await using var f = await SyncFixture.Create();
