@@ -352,8 +352,11 @@ CSS 26.01 kB, JS 355.69 kB, and native exit 0.
 
 Only observed generated CR characters and whitespace-only blank lines were
 normalized. The normalization was a mechanical formatting command: remove CR,
-then replace multiline ^[ \t]+$ with empty. JS affected blank license-comment
-lines; HTML affected generated line endings. CSS was not rewritten or
+then replace multiline ^[ \t]+$ with empty. JS affected five blank lines inside
+generated CSS templates between complete rules (B6kHDY5V lines 277/281/285/289/293,
+two spaces each, ten total); HTML affected generated line endings. This corrects
+the prior license-comment description per the independent scoped re-review on
+2026-10-06. CSS was not rewritten or
 collapsed, preserving rule boundaries. No old HEAD bundle was restored.
 
 After F1/F2, rebuilt normalized HTML and CrOjOpYu JS compared equal to current

@@ -6,6 +6,8 @@ A desktop game-library and account-profile manager built with .NET, Photino, and
 
 > **Experimental prerelease.** Account switching can stop launcher processes and modify their session/configuration files. Security, persistence, and recovery improvements remain unfinished. Back up your data, save running work, and use test profiles before relying on account operations. This is not a production-ready or independently security-certified application.
 
+> **UNRELEASED source branch:** `feature/library-foundation` adds the account-library foundation described below. The published `v0.1.0` Windows package predates these changes and does not include them. This branch has not been merged, pushed, packaged, or released. [Foundation verification and limits](docs/superpowers/reports/2026-10-05-library-foundation.md) records completion on 2026-10-06.
+
 ## Contents
 
 - [Features](#features)
@@ -28,10 +30,10 @@ A desktop game-library and account-profile manager built with .NET, Photino, and
 - Search by title, platform game ID, or installation path.
 - Filters for platform, account, and installation status.
 - Name/platform sorting, grid density controls, and incremental loading for large libraries.
-- Persistent Play/Install and Details actions; game details include platform, installation, and associated-account information.
+- Play/Install actions when installation and action evidence permit them; details distinguish account membership from local installation.
 - Platform-specific game discovery and manual rescanning.
 - Account discovery, capture, manual profiles, display-name aliases, switching, logout, and removal where supported by a platform adapter.
-- Account selection and launch preflight when multiple profiles are associated with a game.
+- Evidence-based account filtering/counts, cached library status, explicit sync/tracking controls, and membership-aware launch preflight in the unreleased foundation.
 - A loopback-only API authenticated with a per-process session credential.
 
 Penguin Launcher does not replace the vendor launchers, grant ownership of games, bypass login/MFA, or guarantee that every title or account can be detected. The Install action hands off to the vendor client; this app is not a standalone download/install engine.
@@ -49,6 +51,8 @@ These are adapters present in the source, **not a certification of every vendor 
 | Linux native | `.desktop` discovery | No dedicated swapper | Source functionality; no Linux download is supplied for this release. |
 
 The `v0.1.0` download targets **Windows x64 only**. Other operating systems and architectures are not release-validated. Vendor updates, custom installation paths, and differing account configurations can affect discovery and switching.
+
+These local discovery/session adapters are separate from account-library connectors. The unreleased foundation registers **no production online provider** and ships no vendor Connect/sign-in flow. Epic, EA, Steam, and Riot account-library support requires separate connector design, implementation, and live validation.
 
 ## Download and install
 
@@ -82,9 +86,13 @@ The Windows package is self-contained for .NET: users do not need a separate .NE
 
 ### Library
 
-Launch the native app and allow discovery to finish. Use **Rescan** after installing games or changing client/account configuration. Search and the sidebar filters narrow the library; display settings change sorting and density. Choose grid/list view from the toolbar, and use Load More/Show All when offered.
+In the unreleased source foundation, opening the library reads the saved library and stored profiles passively; it does not capture a session or start online sync. Use **Rescan** explicitly to inspect local installations after installing games or changing client configuration. Search and the sidebar filters narrow the library; display settings change sorting and density. Choose grid/list view from the toolbar, and use Load More/Show All when offered.
 
-Click a card/row or **Details** to inspect a game. **Play** uses the existing platform launch workflow. For a title associated with multiple accounts, choose the intended account when prompted. Selecting an account filter can also influence the launch target; check it before playing. **Install** hands off to the platform client and may require its own login or confirmation.
+Account filters and counts use eligible authenticated-library or validated local-cache membership only. Scanner associations, active sessions, and launch preferences are inferred hints rather than ownership proof, so account counts can intentionally be lower or empty. A known installed game can remain playable independently of verified ownership. Installation **Unknown** appears only in All and permits neither Play nor Install; it is not counted as Installed or Not installed.
+
+Cached membership survives offline startup and failed refresh. Disconnected cached membership remains visible and can be explicitly selected where valid, but cannot automatically choose or swap an account. Status distinguishes local-only, cached, syncing, refresh failed, disconnected, and provider unavailable, with last successful sync when available. **Sync library** starts supported connected work explicitly; **Track sync** explicitly resumes observation of an existing operation. Busy work disables the owned action. Current production providers are empty, so the source does not offer a usable vendor login or online refresh.
+
+Click a card/row or **Details** to inspect a game. **Play** uses the existing platform launch workflow. For a title with multiple eligible members, choose the intended account when prompted. Selecting an account filter can also influence the launch target; check it before playing. A same-platform launch preference for an unverified installed title does not establish ownership. A verified entry requires eligible membership for its selected account. **Install** requires known NotInstalled status, eligible membership, and a validated action; it hands off to the platform client and may require its own login or confirmation.
 
 **Both Play and Install can automatically switch vendor sessions before launching**, including when there is only one associated account and no account-choice prompt. This can forcibly stop clients or running games and modify session files. Apply the backup/save-work precautions below before these actions too.
 
@@ -111,9 +119,15 @@ On Windows, application state is stored in:
 %APPDATA%\PenguinLauncher\state.json
 %APPDATA%\PenguinLauncher\steam_app_names.json
 %APPDATA%\PenguinLauncher\backups\<platform>\<account-id>\...
+%APPDATA%\PenguinLauncher\library\library-v1.json
+%APPDATA%\PenguinLauncher\library\library-v1.backup.json
 ```
 
-State includes discovered games, account records, mappings, and scan information; `steam_app_names.json` caches Steam title names. Riot/Epic/EA adapters can copy sensitive session/configuration material into backups; Steam uses its own account configuration rather than the same explicit session-backup mechanism. The app can also read/write vendor-managed files outside its state directory.
+Legacy state includes account records, mappings, and earlier game/scan information; `steam_app_names.json` caches Steam title names. The unreleased foundation keeps metadata, installation observations, membership, bindings, and sync health in the separate versioned library file. Migration retains legacy associations as Inferred and does not write projected games back to `state.json`. New serialized library records contain no credential/token/session payload or raw provider response.
+
+Only the new library store uses locked, staged, flushed, atomic replacement and last-valid backup recovery. A missing/corrupt primary can recover a valid `library-v1.backup.json` without rewriting files during the read. Both corrupt files fail closed; a detected newer schema fails closed rather than falling back or being overwritten. Keep independent copies before investigating errors. These guarantees do not make legacy state/profile writes or sensitive session backups transactional, encrypted, or secure, and do not certify power-loss recovery on every filesystem.
+
+Riot/Epic/EA adapters can copy sensitive session/configuration material into backups; Steam uses its own account configuration rather than the same explicit session-backup mechanism. The app can also read/write vendor-managed files outside its state directory.
 
 Backups are **not encrypted by this application**. Protect them like credentials: do not commit them, upload them with bug reports, or share them. Close the app and vendor clients before making an independent backup. Deleting the extracted app folder does not delete profile data or undo vendor-file modifications.
 
@@ -165,7 +179,7 @@ For hot-reload UI development, use the [authenticated local API development guid
 | --- | --- |
 | Normal startup | Native desktop window with a new per-process session credential. |
 | `--server-only` | Headless backend; requires `PENGUIN_SESSION_TOKEN`. |
-| `--scan-only` | Scan diagnostic mode with no HTTP listener; takes precedence over server-only. **It still scans real clients and can write state/session backups.** |
+| `--scan-only` | In the unreleased foundation, explicit local discovery with passive stored-profile reads and no HTTP listener; takes precedence over server-only. **It still scans real files and writes the new library cache**, but this path does not capture/swap sessions or authenticate/sync a provider. |
 | `PENGUIN_SESSION_TOKEN` | Headless credential: canonical unpadded base64url encoding of 32 random bytes; do not reuse/publish it. |
 | `DOTNET_ENVIRONMENT` / `ASPNETCORE_ENVIRONMENT` | Hosting environment; native developer tools are enabled only in Development. |
 | `PENGUIN_DEV_ORIGIN` | One exact loopback HTTP origin with an explicit non-5100 port, accepted only for server-only Development. |
@@ -191,9 +205,9 @@ try {
 finally { Pop-Location }
 ```
 
-Commands are listed individually; a later passing command does not cancel an earlier failure. Current suites use xUnit/TestServer for backend contracts/boundaries and Vitest/Testing Library/jsdom for client/UI behavior. The recorded baseline has 355 backend and 169 frontend tests. There is no dedicated native end-to-end runner or ESLint command configured.
+Commands are listed individually; a later passing command does not cancel an earlier failure. Current suites use xUnit/TestServer for backend contracts/boundaries and Vitest/Testing Library/jsdom for client/UI behavior. The library-foundation final matrix on 2026-10-06 passed **701 backend tests and 236 frontend tests across 13 files**, plus typecheck, UI build, and Release build (zero build warnings/errors). Its starting baseline was 355 backend/169 frontend. [Exact commands, acceptance mapping, and artifact proof](docs/superpowers/reports/library-foundation/final-verification.md). There is no dedicated native end-to-end runner or ESLint command configured.
 
-Tests intentionally avoid real launcher mutations. Passing tests do not certify real vendor session operations, native focus/reload, every screen reader, or package operation on another machine. Existing verification records disclose **165 formatter whitespace diagnostics** and **nine npm audit advisory entries**; these have not been fixed by documentation/packaging. Counts may change as advisory databases evolve.
+Tests intentionally avoid real launcher mutations. Passing tests do not certify real vendor session operations, native focus/reload, every screen reader, or package operation on another machine. The final full formatter exits **2 with 70 unchanged Program.cs whitespace diagnostics**. The earlier 165 included 95 LaunchManager diagnostics removed by the approved launch extraction; this was not an unrelated formatting cleanup. **Nine npm advisory entries** (3 moderate, 6 high) are the dated foundation baseline, not a fresh final audit or remediation; advisory databases can change.
 
 ## Architecture
 
@@ -203,10 +217,13 @@ src/PenguinLauncher/                .NET desktop host and local backend
   Hosting/                         Loopback host and API session boundary
   Endpoints/                       Games, accounts, launch/preflight HTTP routes
   Models/                          State, game, account, platform contracts
+  Models/Library/                   Identity, installation, membership, binding/status records
   Services/GameScanner/            Platform discovery and Steam metadata
   Services/AccountSwapper/         Platform-specific profile/session operations
   Services/LaunchManager/          Account targeting and game launch orchestration
   Services/Storage/                JSON state persistence
+  Services/Library/                Passive catalog/migration, atomic cache, local discovery,
+                                   pure projection, sync coordination, launch policy
   Helpers/                         VDF, registry, and OS process helpers
   wwwroot/                         Generated React production assets
 src/penguinlauncher-ui/             React/TypeScript/Vite/Tailwind frontend
@@ -219,9 +236,9 @@ docs/                              API guide, specs, review/verification records
 PenguinLauncher.sln                Backend/application test solution
 ```
 
-Photino opens the locally served React app. The authenticated UI requests games/accounts/system information; discovery merges platform scanner results into JSON state. Account operations route through platform swappers, while launch preflight/launch route through the launch manager and vendor clients. Persistence is currently file-based, not a transactional database.
+Photino opens the locally served React app. In the foundation, legacy metadata migrates as inferred hints; explicit local discovery adds installation observations, while separately registered future providers can publish complete membership snapshots. The pure projection combines metadata, local installation facts, membership/binding health, and passive stored profiles into existing game DTOs. Games/preflight/launch use that projection. Account operations still route through platform swappers; launch effects preserve the existing vendor workflows. Persistence remains file-based, with atomic transactions scoped to the new library store.
 
-API groups are `/api/games`, `/api/accounts`, and `/api/launch`, with authenticated health/system endpoints. The source endpoint handlers and model records define the contracts; there is no generated OpenAPI specification. Do not assume these prerelease interfaces are stable public APIs.
+API groups are `/api/games`, `/api/accounts`, `/api/launch`, and the new authenticated `/api/library`: `GET /status`, passive `GET /accounts`, explicit `POST /accounts/{accountId}/sync`, `GET /operations/{operationId}`, and `POST /accounts/{accountId}/disconnect`. Operations are in-memory and expire on restart/eviction; cached games/health persist. No Connect endpoint ships. The source endpoint handlers and model records define the contracts; there is no generated OpenAPI specification. Do not assume these prerelease interfaces are stable public APIs.
 
 ## Build a Windows package
 
@@ -250,7 +267,7 @@ ZIP that directory's contents, compute SHA-256, and test a freshly extracted cop
 | Missing games | Verify the appropriate vendor client is installed/configured, then Rescan. Custom paths and vendor changes may not be detected. Associations are not authoritative ownership checks. |
 | Switching/capture fails | Confirm the intended platform/profile, save work, close games, and check vendor login/session state. Reauthentication may be needed. Do not repeatedly manipulate important sessions without backups. |
 | Missing artwork/title metadata | Check connectivity and vendor services. Some images/metadata are remote and may be unavailable. |
-| Invalid/corrupt saved state | Close the app, copy the state directory to a separate safe location, and inspect a redacted copy. Automatic repair/transactional recovery is not implemented; do not delete the only copy. |
+| Invalid/corrupt saved state | Close the app and copy the state directory safely before inspection. The unreleased new library store can read its valid backup; corrupt/newer unsupported library data fails closed. Legacy state/session recovery remains unfinished; do not delete the only copy. |
 
 For reports, include version, OS, platform, reproduction steps, and a redacted error message. Do not include bearer tokens, session files, full backups, private account identifiers, or screenshots exposing credentials.
 
@@ -258,7 +275,7 @@ For reports, include version, OS, platform, reproduction steps, and a redacted e
 
 The current release adds documentation/download packaging around the implemented test infrastructure, authenticated local API boundary, and dark UI. It does **not** complete the approved hardening roadmap.
 
-Important remaining work includes account-ID/backup-path containment, atomic persistence, serialized recoverable session operations, mapping integrity, safer command launch, Steam configuration/deletion semantics, exception redaction, ownership semantics, metadata refresh propagation, dependency advisories, and host lifecycle/release reproducibility. Session operations may lose data or affect the wrong files if supplied unsafe identifiers or run under unexpected conditions. Prefer isolated/test accounts; do not treat the prerelease as a trusted credential vault.
+The unreleased foundation implements evidence-based ownership semantics and atomic persistence only for its new library cache. Important remaining work includes real account-library connectors, account-ID/backup-path containment, legacy transactional persistence, serialized recoverable session operations, mapping integrity, safer command launch, Steam configuration/deletion semantics, unrelated exception redaction, metadata refresh propagation, dependency advisories, and host lifecycle/release reproducibility. Session operations may lose data or affect the wrong files if supplied unsafe identifiers or run under unexpected conditions. Prefer isolated/test accounts; do not treat the prerelease as a trusted credential vault.
 
 See [roadmap tracking](docs/superpowers/roadmap-status.md), [API boundary evidence](docs/superpowers/reports/2026-10-03-api-caller-boundary.md), and [UI verification/limits](docs/superpowers/reports/2026-10-04-minimal-dark-ui.md). Those are dated engineering records, not a guarantee that every check still passes on every machine.
 
