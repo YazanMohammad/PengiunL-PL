@@ -9,6 +9,32 @@ public sealed class LibrarySyncLifecycleTests
     private static TaskCompletionSource Signal() => new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     [Fact]
+    public async Task StatusReadCrossingSuccessfulCompletionUsesCommittedHealth()
+    {
+        await using var f = await SyncFixture.Create();
+        var entered = Signal(); var providerRelease = Signal();
+        var readCaptured = Signal(); var readRelease = Signal();
+        f.Provider.Steps.Enqueue(async (_, _, ct) => { entered.SetResult(); await providerRelease.Task.WaitAsync(ct); return SyncFixture.Page([SyncFixture.Game("Y")]); });
+        var op = await f.Coordinator.StartSyncAsync("a", default);
+        await entered.Task;
+        f.GatedStore.AfterNextRead = async () => { readCaptured.SetResult(); await readRelease.Task; };
+        var pendingStatus = f.Coordinator.GetStatusAsync(default);
+        await readCaptured.Task;
+        try
+        {
+            f.Clock.Advance(TimeSpan.FromSeconds(1));
+            providerRelease.SetResult();
+            Assert.Equal("succeeded", (await f.Finished(op.Id)).State);
+            readRelease.SetResult();
+            var status = Assert.Single((await pendingStatus).Accounts);
+            Assert.Equal("cached", status.Source);
+            Assert.Null(status.FailureCode);
+            Assert.Equal(new DateTimeOffset(2026, 1, 1, 0, 0, 1, TimeSpan.Zero), status.LastSuccessAt);
+        }
+        finally { providerRelease.TrySetResult(); readRelease.TrySetResult(); }
+    }
+
+    [Fact]
     public async Task MixedCaseProfileBindingAndMembershipSyncAndStatusAgree()
     {
         await using var f = await SyncFixture.Create();

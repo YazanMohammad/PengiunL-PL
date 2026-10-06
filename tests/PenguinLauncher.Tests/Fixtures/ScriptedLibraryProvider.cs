@@ -33,7 +33,14 @@ public sealed class SyntheticAccountCatalog : IStoredAccountCatalog
 public sealed class GatedLibraryStore(ILibrarySnapshotStore inner) : ILibrarySnapshotStore
 {
     public Func<Task>? BeforeNextUpdate;
-    public Task<LibraryStoreRead> ReadAsync(CancellationToken cancellationToken) => inner.ReadAsync(cancellationToken);
+    public Func<Task>? AfterNextRead;
+    public async Task<LibraryStoreRead> ReadAsync(CancellationToken cancellationToken)
+    {
+        var read = await inner.ReadAsync(cancellationToken);
+        var after = Interlocked.Exchange(ref AfterNextRead, null);
+        if (after is not null) await after();
+        return read;
+    }
     public async Task<LibraryStoreRead> UpdateAsync(Func<LibraryDocument, CancellationToken, ValueTask<LibraryDocument>> update, CancellationToken cancellationToken)
     {
         var before = Interlocked.Exchange(ref BeforeNextUpdate, null);

@@ -276,7 +276,8 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
     {
         var accounts = await catalog.ReadAsync(ct);
         var read = await store.ReadAsync(ct);
-        var statuses = accounts.Select(account =>
+        var statuses = ImmutableArray.CreateBuilder<LibraryAccountStatus>();
+        foreach (var account in accounts)
         {
             var binding = read.Document.Bindings.FirstOrDefault(b => string.Equals(b.AppAccountId, account.Id, StringComparison.OrdinalIgnoreCase) && b.Platform == account.Platform && b.State == BindingState.Connected)
                 ?? read.Document.Bindings.FirstOrDefault(b => string.Equals(b.AppAccountId, account.Id, StringComparison.OrdinalIgnoreCase) && b.Platform == account.Platform);
@@ -284,7 +285,11 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
             if (health?.ActiveOperationId is not null)
             {
                 var operation = GetOperation(health.ActiveOperationId);
-                if (operation is null || operation.FinishedAt is not null)
+                if (operation?.State == LibraryOperationStates.Succeeded)
+                    // Success is published only after durable health commit. A
+                    // crossed read needs one fresh snapshot, outside the gate.
+                    health = (await store.ReadAsync(ct)).Document.Health.FirstOrDefault(h => h.BindingId == binding?.Id);
+                else if (operation is null || operation.FinishedAt is not null)
                     health = health with { ActiveOperationId = null, LastFailureCode = operation?.FailureCode ?? "sync_interrupted" };
             }
             var canSync = binding?.State == BindingState.Connected && FindProvider(binding) is not null;
@@ -293,9 +298,9 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
                 : health?.LastFailureCode is not null ? LibrarySources.RefreshFailed
                 : binding is not null && !canSync ? LibrarySources.ProviderUnavailable
                 : health?.LastSuccessAt is not null ? LibrarySources.Cached : LibrarySources.LocalOnly;
-            return new LibraryAccountStatus(account.Id, source, canSync, health?.LastAttemptAt, health?.LastSuccessAt, health?.LastFailureCode);
-        }).ToImmutableArray();
-        return new(providers.Select(p => p.Capabilities).ToImmutableArray(), statuses, read.WarningCode);
+            statuses.Add(new LibraryAccountStatus(account.Id, source, canSync, health?.LastAttemptAt, health?.LastSuccessAt, health?.LastFailureCode));
+        }
+        return new(providers.Select(p => p.Capabilities).ToImmutableArray(), statuses.ToImmutable(), read.WarningCode);
     }
 
     public async Task StartAsync(CancellationToken cancellationToken)
