@@ -97,7 +97,7 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
                 foreach (var game in games)
                 {
                     if (merged.TryGetValue(game.Key, out var old) && old.PublicId != game.PublicId) throw new LibraryOperationException("product_conflict");
-                    merged[game.Key] = game;
+                    merged[game.Key] = old is null ? game : ReconcileGame(old, game);
                 }
                 if (merged.Values.Select(g => g.PublicId).Distinct(StringComparer.Ordinal).Count() != merged.Count) throw new LibraryOperationException("product_conflict");
                 var now = clock.GetUtcNow();
@@ -228,6 +228,22 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
         Health = d.Health.Where(h => h.BindingId != bindingId).Append(update(d.Health.FirstOrDefault(h => h.BindingId == bindingId)
             ?? new LibraryHealth(bindingId, null, null, null, null))).ToImmutableArray()
     };
+
+    private static LibraryGame ReconcileGame(LibraryGame previous, LibraryGame incoming)
+    {
+        // Action validation belongs to its URI; a sparse or untrusted action
+        // cannot erase an established validated action or inherit its trust.
+        var preserveAction = string.IsNullOrWhiteSpace(incoming.LaunchUri)
+            || (!incoming.InstallActionValidated && previous.InstallActionValidated && !string.IsNullOrWhiteSpace(previous.LaunchUri));
+        return incoming with
+        {
+            CoverImageUrl = string.IsNullOrWhiteSpace(incoming.CoverImageUrl) ? previous.CoverImageUrl : incoming.CoverImageUrl,
+            BackgroundImageUrl = string.IsNullOrWhiteSpace(incoming.BackgroundImageUrl) ? previous.BackgroundImageUrl : incoming.BackgroundImageUrl,
+            PlatformGameId = string.IsNullOrWhiteSpace(incoming.PlatformGameId) ? previous.PlatformGameId : incoming.PlatformGameId,
+            LaunchUri = preserveAction ? previous.LaunchUri : incoming.LaunchUri,
+            InstallActionValidated = preserveAction ? previous.InstallActionValidated : incoming.InstallActionValidated
+        };
+    }
 
     private ILibraryProvider? FindProvider(LibraryBinding binding) => providers.FirstOrDefault(p =>
         p.Capabilities.SupportsSync && p.Capabilities.ProviderId == binding.ProviderId && p.Capabilities.Platform == binding.Platform);
