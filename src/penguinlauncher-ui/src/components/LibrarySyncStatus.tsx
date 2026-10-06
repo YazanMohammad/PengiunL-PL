@@ -22,7 +22,7 @@ export function LibrarySyncStatus({ state }: { state: ReturnType<typeof useLibra
           {status?.source === 'local_only' && <p className="text-muted-foreground">Local discovery does not verify account ownership.</p>}
         </div>
         {status && <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" disabled={busy || !canSync} onClick={() => { void sync(); }}>{busy ? 'Syncing' : 'Sync library'}</Button>
+          <Button size="sm" variant="outline" disabled={busy || !canSync} onClick={() => { void sync(); }}>{busy ? 'Syncing' : status.source === 'syncing' && canSync ? 'Track sync' : 'Sync library'}</Button>
           {(canSync || status.source === 'syncing') && <Button size="sm" variant="ghost" disabled={busy} onClick={() => { void disconnect(); }}>Disconnect library</Button>}
         </div>}
       </div>

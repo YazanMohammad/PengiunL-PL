@@ -1,9 +1,10 @@
 import React from 'react';
-import { act, renderHook } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { api } from '../../src/api/client';
 import { apiSession } from '../../src/api/session';
 import { useLibrarySync } from '../../src/hooks/useLibrarySync';
+import { LibrarySyncStatus } from '../../src/components/LibrarySyncStatus';
 import type { LibraryAccountStatus, LibraryOperation } from '../../src/types';
 
 const connected: LibraryAccountStatus = { accountId: 'alice', source: 'cached', canSync: true, lastAttemptAt: null, lastSuccessAt: '2026-10-05T10:00:00Z', failureCode: null };
@@ -23,6 +24,26 @@ const mount = async (onCommitted = vi.fn().mockResolvedValue(undefined)) => {
   await act(async () => {});
   return { ...hook, onCommitted };
 };
+
+it('PassiveRunningStatusExplicitlyTracksExistingSyncAndRefreshesOnSuccess', async () => {
+  vi.mocked(api.getLibraryStatus).mockResolvedValue({ providers: [{ providerId: 'synthetic', platform: 'Steam', supportsSync: true }], accounts: [{ ...connected, source: 'syncing' }], warningCode: null });
+  vi.mocked(api.syncLibrary).mockResolvedValue({ ...operation, state: 'running' });
+  vi.mocked(api.getLibraryOperation).mockResolvedValue({ ...operation, state: 'succeeded', finishedAt: '2026-10-05T10:00:01Z' });
+  const onCommitted = vi.fn().mockResolvedValue(undefined);
+  function View() { return <LibrarySyncStatus state={useLibrarySync('alice', onCommitted)} />; }
+  render(<View />);
+  await act(async () => {});
+  expect(screen.getByRole('status')).toHaveTextContent('Syncing');
+  expect(screen.getByRole('button', { name: 'Track sync' })).toBeEnabled();
+  expect(api.syncLibrary).not.toHaveBeenCalled();
+  expect(api.getLibraryOperation).not.toHaveBeenCalled();
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Track sync' })); });
+  expect(api.syncLibrary).toHaveBeenCalledExactlyOnceWith('alice', expect.any(AbortSignal));
+  expect(screen.getByRole('button', { name: 'Syncing' })).toBeDisabled();
+  await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+  expect(api.getLibraryOperation).toHaveBeenCalledExactlyOnceWith('op', expect.any(AbortSignal));
+  expect(onCommitted).toHaveBeenCalledOnce();
+});
 
 it('SyncPollsUntilSuccessThenRefreshesOnce', async () => {
   vi.mocked(api.getLibraryOperation).mockResolvedValueOnce({ ...operation, state: 'running' }).mockResolvedValueOnce({ ...operation, state: 'succeeded' });
