@@ -37,9 +37,9 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
         {
             if (stopped) throw new LibraryOperationException("coordinator_stopped");
             var accounts = await catalog.ReadAsync(ct);
-            var account = accounts.FirstOrDefault(a => a.Id == accountId) ?? throw new LibraryOperationException("account_not_found");
+            var account = accounts.FirstOrDefault(a => string.Equals(a.Id, accountId, StringComparison.OrdinalIgnoreCase)) ?? throw new LibraryOperationException("account_not_found");
             var d = (await store.ReadAsync(ct)).Document;
-            var binding = d.Bindings.FirstOrDefault(b => b.AppAccountId == account.Id && b.Platform == account.Platform && b.State == BindingState.Connected);
+            var binding = d.Bindings.FirstOrDefault(b => string.Equals(b.AppAccountId, account.Id, StringComparison.OrdinalIgnoreCase) && b.Platform == account.Platform && b.State == BindingState.Connected);
             var provider = binding is null ? null : FindProvider(binding);
             if (binding is not null && provider is null) throw new LibraryOperationException("provider_unavailable");
             if (binding is null)
@@ -220,7 +220,7 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
     {
         var accounts = await catalog.ReadAsync(ct);
         if (binding.State != BindingState.Connected || !d.Bindings.Contains(binding)
-            || !accounts.Any(a => a.Id == binding.AppAccountId && a.Platform == binding.Platform)) throw new LibraryOperationException("binding_changed");
+            || !accounts.Any(a => string.Equals(a.Id, binding.AppAccountId, StringComparison.OrdinalIgnoreCase) && a.Platform == binding.Platform)) throw new LibraryOperationException("binding_changed");
     }
 
     private static LibraryDocument SetHealth(LibraryDocument d, string bindingId, Func<LibraryHealth, LibraryHealth> update) => d with
@@ -238,10 +238,10 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
         await administration.WaitAsync(ct);
         try
         {
-            if (!(await catalog.ReadAsync(ct)).Any(a => a.Id == accountId)) throw new LibraryOperationException("account_not_found");
+            if (!(await catalog.ReadAsync(ct)).Any(a => string.Equals(a.Id, accountId, StringComparison.OrdinalIgnoreCase))) throw new LibraryOperationException("account_not_found");
             await store.UpdateAsync((d, _) =>
             {
-                var ids = d.Bindings.Where(b => b.AppAccountId == accountId && b.State != BindingState.Disconnected).Select(b => b.Id).ToHashSet();
+                var ids = d.Bindings.Where(b => string.Equals(b.AppAccountId, accountId, StringComparison.OrdinalIgnoreCase) && b.State != BindingState.Disconnected).Select(b => b.Id).ToHashSet();
                 return ValueTask.FromResult(ids.Count == 0 ? d : d with
                 {
                     Bindings = d.Bindings.Select(b => ids.Contains(b.Id) ? b with { State = BindingState.Disconnected, Generation = checked(b.Generation + 1) } : b).ToImmutableArray(),
@@ -250,7 +250,7 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
             }, ct);
             // Cancellation follows successful durable invalidation, even if the
             // requesting client cancelled immediately after replacement.
-            lock (gate) cancelled = active.Values.Where(w => w.Binding.AppAccountId == accountId).ToArray();
+            lock (gate) cancelled = active.Values.Where(w => string.Equals(w.Binding.AppAccountId, accountId, StringComparison.OrdinalIgnoreCase)).ToArray();
         }
         finally { administration.Release(); }
         foreach (var work in cancelled) Cancel(work);
@@ -262,8 +262,8 @@ public sealed class LibrarySyncCoordinator(ILibrarySnapshotStore store, IStoredA
         var read = await store.ReadAsync(ct);
         var statuses = accounts.Select(account =>
         {
-            var binding = read.Document.Bindings.FirstOrDefault(b => b.AppAccountId == account.Id && b.Platform == account.Platform && b.State == BindingState.Connected)
-                ?? read.Document.Bindings.FirstOrDefault(b => b.AppAccountId == account.Id && b.Platform == account.Platform);
+            var binding = read.Document.Bindings.FirstOrDefault(b => string.Equals(b.AppAccountId, account.Id, StringComparison.OrdinalIgnoreCase) && b.Platform == account.Platform && b.State == BindingState.Connected)
+                ?? read.Document.Bindings.FirstOrDefault(b => string.Equals(b.AppAccountId, account.Id, StringComparison.OrdinalIgnoreCase) && b.Platform == account.Platform);
             var health = read.Document.Health.FirstOrDefault(h => h.BindingId == binding?.Id);
             if (health?.ActiveOperationId is not null)
             {

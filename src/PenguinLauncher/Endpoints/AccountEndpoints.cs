@@ -133,15 +133,16 @@ public static class AccountEndpoints
                 if (string.IsNullOrWhiteSpace(id))
                     return Results.BadRequest(new { error = "Account id is required." });
 
-                if (!(await catalog.ReadAsync(ct)).Any(account => account.Id == id))
+                var account = (await catalog.ReadAsync(ct)).FirstOrDefault(account => string.Equals(account.Id, id, StringComparison.OrdinalIgnoreCase));
+                if (account is null)
                     return Results.NotFound(new { error = "Account not found" });
 
                 // Durable generation invalidation linearizes before the existing
                 // vendor profile/session removal, even if that removal fails.
-                await coordinator.DisconnectAsync(id, ct);
+                await coordinator.DisconnectAsync(account.Id, ct);
                 try
                 {
-                    if (await swapper.RemoveAccountAsync(id))
+                    if (await swapper.RemoveAccountAsync(account.Id))
                         return Results.Ok(new { success = true, message = "Account removed" });
                 }
                 catch (Exception) { /* Refresh remains disabled after removal failure. */ }

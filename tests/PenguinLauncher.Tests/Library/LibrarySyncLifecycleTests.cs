@@ -9,6 +9,75 @@ public sealed class LibrarySyncLifecycleTests
     private static TaskCompletionSource Signal() => new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     [Fact]
+    public async Task MixedCaseProfileBindingAndMembershipSyncAndStatusAgree()
+    {
+        await using var f = await SyncFixture.Create();
+        await f.Store.UpdateAsync((d, _) => ValueTask.FromResult(d with
+        {
+            Bindings = [d.Bindings[0] with { AppAccountId = "A" }],
+            Memberships = [d.Memberships[0] with { AppAccountId = "A" }]
+        }), default);
+        var status = Assert.Single((await f.Coordinator.GetStatusAsync(default)).Accounts);
+        Assert.Equal("cached", status.Source);
+        Assert.True(status.CanSync);
+        f.Provider.Page(SyncFixture.Page([SyncFixture.Game("Y")]));
+        var op = await f.Coordinator.StartSyncAsync("A", default);
+        Assert.Equal("a", op.AccountId);
+        Assert.Equal("succeeded", (await f.Finished(op.Id)).State);
+        Assert.Equal("a", new LibraryProjectionService().Project((await f.Store.ReadAsync(default)).Document, f.Catalog.Accounts).Single(g => g.Id == "public-Y").AssociatedAccountIds.Single());
+    }
+
+    [Fact]
+    public async Task MixedCaseDisconnectDurablyInvalidatesAndCancelsButRetainsDisplay()
+    {
+        await using var f = await SyncFixture.Create();
+        var entered = Signal(); var release = Signal();
+        CancellationToken providerToken = default;
+        f.Provider.Steps.Enqueue(async (_, _, ct) => { providerToken = ct; entered.SetResult(); await release.Task; return SyncFixture.Page([]); });
+        var op = await f.Coordinator.StartSyncAsync("a", default);
+        await entered.Task;
+        try
+        {
+            await f.Coordinator.DisconnectAsync("A", default);
+            Assert.True(providerToken.IsCancellationRequested);
+            await using var fresh = new LibrarySnapshotStore(f.Directory.RootPath, new LibraryFileSystem(), f.Clock);
+            var d = (await fresh.ReadAsync(default)).Document;
+            Assert.Equal(1, Assert.Single(d.Bindings).Generation);
+            Assert.Equal(BindingState.Disconnected, Assert.Single(d.Bindings).State);
+            var game = Assert.Single(new LibraryProjectionService().Project(d, f.Catalog.Accounts));
+            Assert.Equal("a", Assert.Single(game.Memberships).AccountId);
+            Assert.False(Assert.Single(game.Memberships).CanAutoSelect);
+            Assert.Equal("disconnected", Assert.Single((await f.Coordinator.GetStatusAsync(default)).Accounts).Source);
+        }
+        finally { release.TrySetResult(); }
+        Assert.Equal("cancelled", (await f.Finished(op.Id)).State);
+    }
+
+    [Theory]
+    [InlineData("casing", "succeeded")]
+    [InlineData("delete", "cancelled")]
+    [InlineData("platform", "cancelled")]
+    public async Task CommitTreatsProfileCasingAsSameIdentityButRejectsDeletionOrPlatformChange(string change, string expected)
+    {
+        await using var f = await SyncFixture.Create();
+        var atCommit = Signal(); var release = Signal();
+        f.Provider.Steps.Enqueue((_, _, _) =>
+        {
+            f.GatedStore.BeforeNextUpdate = async () => { atCommit.SetResult(); await release.Task; };
+            return Task.FromResult(SyncFixture.Page([SyncFixture.Game("Y")]));
+        });
+        var op = await f.Coordinator.StartSyncAsync("a", default);
+        await atCommit.Task;
+        f.Catalog.Accounts = change == "delete" ? [] : [f.Catalog.Accounts[0] with
+        {
+            Id = "A", Platform = change == "platform" ? PenguinLauncher.Models.Platform.Steam : PenguinLauncher.Models.Platform.Epic
+        }];
+        release.SetResult();
+        Assert.Equal(expected, (await f.Finished(op.Id)).State);
+        if (change != "casing") await f.AssertLastGood();
+    }
+
+    [Fact]
     public async Task ProviderDeadlineIsTerminalBeforeBlockedHealthCleanup()
     {
         await using var f = await SyncFixture.Create();

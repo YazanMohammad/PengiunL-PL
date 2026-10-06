@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -10,10 +11,17 @@ namespace PenguinLauncher.Tests.Endpoints;
 
 public class LibraryAccountDeletionTests
 {
-    [Fact]
-    public async Task DeletionInvalidatesBeforeProfileRemoval()
+    [Theory]
+    [InlineData("a", "a")]
+    [InlineData("A", "A")]
+    public async Task DeletionInvalidatesBeforeProfileRemoval(string routeId, string bindingAccountId)
     {
         await using var f = await LibraryApiFixture.CreateAsync();
+        await f.Store.UpdateAsync((d, _) => ValueTask.FromResult(d with
+        {
+            Bindings = d.Bindings.Select(b => b with { AppAccountId = bindingAccountId }).ToImmutableArray(),
+            Memberships = d.Memberships.Select(m => m with { AppAccountId = bindingAccountId }).ToImmutableArray()
+        }), default);
         var pageEntered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var finalPage = new TaskCompletionSource<LibraryPage>(TaskCreationOptions.RunContinuationsAsynchronously);
         var removeEntered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -26,7 +34,7 @@ public class LibraryAccountDeletionTests
             Assert.Equal(HttpStatusCode.Accepted, sync.StatusCode);
             var id = (await sync.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetString()!;
             await pageEntered.Task.WaitAsync(TimeSpan.FromSeconds(10));
-            var deletion = f.Client.DeleteAsync("/api/accounts/a");
+            var deletion = f.Client.DeleteAsync($"/api/accounts/{routeId}");
             await removeEntered.Task.WaitAsync(TimeSpan.FromSeconds(10));
             var document = (await f.Store.ReadAsync(default)).Document;
             Assert.All(document.Bindings, b => Assert.Equal(BindingState.Disconnected, b.State));
