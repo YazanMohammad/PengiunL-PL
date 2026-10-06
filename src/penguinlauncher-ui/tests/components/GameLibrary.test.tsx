@@ -1,3 +1,4 @@
+import React from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameLibrary } from '../../src/components/GameLibrary';
@@ -28,6 +29,34 @@ beforeEach(() => {
 });
 
 describe('library characterization', () => {
+  it.each([
+    ['direct', 'resolve'], ['direct', 'reject'], ['conflict', 'resolve'], ['conflict', 'reject'],
+  ])('UnmountedPending%sLaunch%sHasNoToastTimerOrAccountRefresh', async (path, outcome) => {
+    vi.useFakeTimers();
+    let resolve!: (result: Awaited<ReturnType<typeof api.launch>>) => void;
+    let reject!: (error: Error) => void;
+    const pending = new Promise<Awaited<ReturnType<typeof api.launch>>>((done, fail) => { resolve = done; reject = fail; });
+    vi.mocked(api.launch).mockReturnValue(pending);
+    if (path === 'conflict') state.games = [{ ...alpha, memberships: [membership('alice'), membership('bob')], associatedAccountIds: ['alice', 'bob'] }];
+    const view = render(<React.StrictMode><GameLibrary /></React.StrictMode>);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Play' })); });
+    if (path === 'conflict') await act(async () => {
+      fireEvent.click(within(screen.getByRole('dialog', { name: 'Account Conflict Resolution' })).getByRole('button', { name: 'Switch & Play' }));
+    });
+    expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: path === 'conflict' ? 'bob' : undefined });
+    view.unmount();
+    // Drain the real dialog's focus-restoration timers before observing the
+    // separate pending launch continuation.
+    await act(async () => { await vi.runOnlyPendingTimersAsync(); });
+    expect(vi.getTimerCount()).toBe(0);
+    await act(async () => {
+      if (outcome === 'resolve') resolve({ success: true, message: 'Synthetic launch', accountSwapped: false });
+      else reject(new Error('Synthetic late failure'));
+    });
+    expect(state.refreshAccounts).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('ReplacementToastKeepsItsOwn4500MillisecondDuration', async () => {
     vi.useFakeTimers();
     render(<GameLibrary />);

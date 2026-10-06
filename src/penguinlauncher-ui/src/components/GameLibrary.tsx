@@ -48,9 +48,15 @@ export const GameLibrary: React.FC = () => {
   const [launchingGameId, setLaunchingGameId] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mounted = useRef(false);
 
-  useEffect(() => () => {
-    if (toastTimer.current !== null) clearTimeout(toastTimer.current);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (toastTimer.current !== null) clearTimeout(toastTimer.current);
+      toastTimer.current = null;
+    };
   }, []);
 
   // Reset pagination limit when filters change
@@ -163,6 +169,7 @@ export const GameLibrary: React.FC = () => {
 
   // Toast notifier
   const showToast = (message: string, type: 'success' | 'error' | 'info') => {
+    if (!mounted.current) return;
     if (toastTimer.current !== null) clearTimeout(toastTimer.current);
     setToast({ message, type });
     toastTimer.current = setTimeout(() => {
@@ -204,7 +211,7 @@ export const GameLibrary: React.FC = () => {
       if (!targetAccountId) {
         const preflight = await api.preflight(game.id);
         if (preflight.hasConflict && preflight.conflict) {
-          setConflict(preflight.conflict);
+          if (mounted.current) setConflict(preflight.conflict);
           return;
         }
       }
@@ -215,6 +222,7 @@ export const GameLibrary: React.FC = () => {
         accountId: targetAccountId,
       });
 
+      if (!mounted.current) return;
       if (result.success) {
         showToast(
           `Successfully launched ${game.name}${result.accountSwapped ? ' (profile hot-swapped)' : ''}!`,
@@ -227,7 +235,7 @@ export const GameLibrary: React.FC = () => {
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Error executing launch', 'error');
     } finally {
-      setLaunchingGameId(null);
+      if (mounted.current) setLaunchingGameId(null);
     }
   };
 
@@ -246,6 +254,7 @@ export const GameLibrary: React.FC = () => {
         accountId: account.id,
       });
 
+      if (!mounted.current) return;
       if (result.success) {
         showToast(`Booted ${targetConflict.gameName} as ${account.displayName}!`, 'success');
         refreshAccounts();
@@ -255,7 +264,7 @@ export const GameLibrary: React.FC = () => {
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Launch error', 'error');
     } finally {
-      setLaunchingGameId(null);
+      if (mounted.current) setLaunchingGameId(null);
     }
   };
 
