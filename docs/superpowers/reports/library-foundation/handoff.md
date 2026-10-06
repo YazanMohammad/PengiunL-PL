@@ -51,6 +51,12 @@ report; all eight acceptance groups and exact tests remain in final-verification
 Only this plan's agent-owned ignored scratch workspace may be removed after
 durable evidence is checked; other plans/worktrees/user files remain untouched.
 
+Cleanup outcome: all14 durable ruling strings were compared exactly in order
+with the ledger, and the literal target/reparse-point/ignore checks passed.
+The attempted cleanup was rejected by execution policy before execution.
+No alternate deletion path was tried. Its48 agent-created scratch files remain
+ignored in place; no user/worktree/other-plan data was removed.
+
 Production providers are empty: this is the approved foundation, not full real
 EA/Epic/Steam/Riot account-library support. Native Photino/vendor/session/game
 startup, physical drive/ACL/power-loss and package smoke remain unverified.
