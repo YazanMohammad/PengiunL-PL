@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using PenguinLauncher.Models;
 using PenguinLauncher.Models.Library;
 using PenguinLauncher.Services.Library;
@@ -160,6 +161,7 @@ public sealed class LibrarySnapshotStoreTests
         yield return [valid with { Games = [Game, Game] }];
         yield return [valid with { Games = [Game with { PublicId = "" }] }];
         yield return [valid with { Games = [Game with { Name = null! }] }];
+        yield return [valid with { Games = [Game with { PlatformGameId = null! }] }];
         yield return [valid with { Games = [Game with { Key = new(Platform.Epic, "") }] }];
         yield return [valid with { Games = [Game, Game with { Key = new(Platform.Epic, "Other") }] }];
         yield return [valid with { Games = [Game with { Key = new((Platform)99, "A") }] }];
@@ -442,5 +444,38 @@ public sealed class LibrarySnapshotStoreTests
         Assert.Equal(title, fact.Name);
         Assert.Equal("public-a", fact.PublicId);
         Assert.Equal("Product-A", fact.Key.ProductId);
+    }
+
+    [Fact]
+    public async Task NullPlatformMetadataInPrimaryRecoversValidBackupWithoutChangingFiles()
+    {
+        using var directory = new TemporaryDirectory();
+        await Seed(directory, "library-v1.json", LibraryDocument.Empty with { Revision = 9, Games = [Game with { PlatformGameId = null! }] });
+        await Seed(directory, "library-v1.backup.json", LibraryDocument.Empty with { Revision = 7, Games = [Game with { PlatformGameId = "valid-platform" }] });
+        var primary = await File.ReadAllBytesAsync(Path.Combine(directory.RootPath, "library-v1.json"));
+        var backup = await File.ReadAllBytesAsync(Path.Combine(directory.RootPath, "library-v1.backup.json"));
+        await using var store = Create(directory);
+        var read = await store.ReadAsync(default);
+        Assert.Equal("recovered_backup", read.WarningCode);
+        Assert.Equal(7, read.Document.Revision);
+        Assert.Equal("valid-platform", Assert.Single(read.Document.Games).PlatformGameId);
+        Assert.Equal(primary, await File.ReadAllBytesAsync(Path.Combine(directory.RootPath, "library-v1.json")));
+        Assert.Equal(backup, await File.ReadAllBytesAsync(Path.Combine(directory.RootPath, "library-v1.backup.json")));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task AbsentOrEmptyPlatformMetadataRemainsCompatibleThroughUpdate(bool absent)
+    {
+        using var directory = new TemporaryDirectory();
+        var json = JsonNode.Parse(JsonSerializer.Serialize(LibraryDocument.Empty with { Games = [Game] }))!;
+        if (absent) json["Games"]![0]!.AsObject().Remove("PlatformGameId");
+        await File.WriteAllTextAsync(Path.Combine(directory.RootPath, "library-v1.json"), json.ToJsonString());
+        await using var store = Create(directory);
+        Assert.Equal("", Assert.Single((await store.ReadAsync(default)).Document.Games).PlatformGameId);
+        await Change(store);
+        await using var fresh = Create(directory);
+        Assert.Equal("", Assert.Single((await fresh.ReadAsync(default)).Document.Games).PlatformGameId);
     }
 }
