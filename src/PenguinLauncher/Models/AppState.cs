@@ -9,4 +9,6 @@ public class AppState
     public List<Account> Accounts { get; set; } = new();
     public Dictionary<string, string> GameAccountMappings { get; set; } = new(); // GameId -> AccountId
     public DateTime LastScan { get; set; } = DateTime.MinValue;
+    public int LibraryOwnershipVersion { get; set; }
+
 }

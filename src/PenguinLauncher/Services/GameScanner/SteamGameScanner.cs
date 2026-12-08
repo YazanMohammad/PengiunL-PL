@@ -43,13 +43,30 @@ public class SteamGameScanner : IGameScanner
         "228990",
     };
 
-    private readonly SteamMetadataService _metadataService;
+    private readonly SteamMetadataService? _metadataService;
     private readonly ILogger<SteamGameScanner> _logger;
+    private readonly string? _steamRoot;
+    private readonly bool _resolveMetadata = true;
 
     public SteamGameScanner(SteamMetadataService metadataService, ILogger<SteamGameScanner> logger)
     {
         _metadataService = metadataService;
         _logger = logger;
+    }
+
+    // Explicit factory keeps the production DI constructor unchanged. No registry,
+    // default Steam paths, persistent metadata cache or network are used by this seam.
+    public static SteamGameScanner ForSteamRoot(string steamRoot, ILogger<SteamGameScanner> logger)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(steamRoot);
+        return new SteamGameScanner(Path.GetFullPath(steamRoot), logger);
+    }
+
+    private SteamGameScanner(string steamRoot, ILogger<SteamGameScanner> logger)
+    {
+        _steamRoot = steamRoot;
+        _logger = logger;
+        _resolveMetadata = false;
     }
 
     private static bool IsIgnoredAppId(string appId)
@@ -68,16 +85,15 @@ public class SteamGameScanner : IGameScanner
         var steamPath = GetSteamInstallPath();
         if (steamPath == null) return gamesDict.Values.ToList();
 
-        // 1. Discover known accounts, cryptographically signed apptickets, and hidden collections
-        var knownAccounts = GetKnownAccounts();
-        var allKnownSteamAccountIds = knownAccounts.Select(a => a.Id).ToList();
+        // 1. Read local ticket keys and per-account hidden collections. These are
+        // association hints, not cryptographic or server entitlement verification.
         var accountTickets = GetAccountAppTickets(steamPath);
         var accountHiddenApps = GetAccountHiddenApps(steamPath);
 
-        // 2. Discover uninstalled / owned games from user account history with strict ownership filtering
+        // 2. Collect local per-account library evidence for both installed and missing titles.
         var ownershipMap = GetAppOwnershipMap(steamPath, accountTickets, accountHiddenApps);
 
-        // 3. Scan installed games from manifests with verified license & LastOwner checking
+        // 3. Scan installed manifests and combine LastOwner with local account evidence.
         var libraryFolders = GetLibraryFolders(steamPath);
         var installedAppIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
@@ -91,7 +107,7 @@ public class SteamGameScanner : IGameScanner
             {
                 try
                 {
-                    var game = ParseAppManifest(manifest, steamAppsDir, accountTickets, accountHiddenApps, allKnownSteamAccountIds);
+                    var game = ParseAppManifest(manifest, steamAppsDir, ownershipMap, accountHiddenApps);
                     if (game != null)
                     {
                         if (gamesDict.TryGetValue(game.Id, out var existing))
@@ -108,7 +124,7 @@ public class SteamGameScanner : IGameScanner
                         if (!string.IsNullOrEmpty(game.PlatformGameId))
                         {
                             installedAppIds.Add(game.PlatformGameId);
-                            _metadataService.CacheName(game.PlatformGameId, game.Name);
+                            _metadataService?.CacheName(game.PlatformGameId, game.Name);
                         }
                     }
                 }
@@ -127,7 +143,7 @@ public class SteamGameScanner : IGameScanner
             if (IsIgnoredAppId(appId)) continue;
             var gameId = $"steam_{appId}";
 
-            // If the game is already installed, DO NOT overwrite its verified owners with unverified history!
+            // Installed manifests already include the same per-account library evidence.
             if (installedAppIds.Contains(appId) || gamesDict.ContainsKey(gameId))
             {
                 continue;
@@ -135,7 +151,7 @@ public class SteamGameScanner : IGameScanner
 
             if (accounts.Count == 0) continue;
 
-            var title = _metadataService.GetName(appId);
+            var title = _metadataService?.GetName(appId) ?? $"Steam App {appId}";
             if (title == $"Steam App {appId}")
             {
                 missingNames.Add(appId);
@@ -163,7 +179,7 @@ public class SteamGameScanner : IGameScanner
         }
 
         // 5. Resolve missing titles in background without blocking UI
-        if (missingNames.Count > 0)
+        if (_resolveMetadata && _metadataService != null && missingNames.Count > 0)
         {
             _ = Task.Run(async () =>
             {
@@ -182,8 +198,8 @@ public class SteamGameScanner : IGameScanner
     }
 
     /// <summary>
-    /// Parses signed AppTickets from userdata/<accountId>/config/localconfig.vdf.
-    /// AppTickets are cryptographically signed by Valve servers, proving genuine license ownership.
+    /// Reads immediate appticket AppID keys from account-local configuration.
+    /// Payloads and signatures are not validated; keys are only local association hints.
     /// </summary>
     private Dictionary<string, HashSet<string>> GetAccountAppTickets(string steamPath)
     {
@@ -206,36 +222,15 @@ public class SteamGameScanner : IGameScanner
 
             try
             {
-                var content = File.ReadAllText(localConfigPath);
-                var idx = content.IndexOf("\"apptickets\"", StringComparison.OrdinalIgnoreCase);
-                if (idx >= 0)
-                {
-                    var open = content.IndexOf('{', idx);
-                    if (open >= 0)
-                    {
-                        int depth = 1;
-                        int pos = open + 1;
-                        while (pos < content.Length && depth > 0)
-                        {
-                            if (content[pos] == '{') depth++;
-                            else if (content[pos] == '}') depth--;
-                            pos++;
-                        }
+                var config = SteamLocalConfigReader.Parse(File.ReadAllText(localConfigPath))["UserLocalConfigStore"];
+                var tickets = config?["apptickets"];
+                if (tickets == null) continue;
 
-                        if (pos > open)
-                        {
-                            var section = content.Substring(open, pos - open);
-                            var matches = System.Text.RegularExpressions.Regex.Matches(section, @"""(?<id>\d+)""\s*""");
-                            foreach (System.Text.RegularExpressions.Match m in matches)
-                            {
-                                var id = m.Groups["id"].Value;
-                                if (!IsIgnoredAppId(id))
-                                {
-                                    set.Add(id);
-                                }
-                            }
-                        }
-                    }
+                foreach (var (appId, ticket) in tickets.Children)
+                {
+                    // Only immediate ticket keys are hints. We neither decode nor
+                    // validate the payload, and nested telemetry is not a ticket.
+                    if (ticket.Value != null && IsLocalAppId(appId)) set.Add(appId);
                 }
             }
             catch (Exception ex)
@@ -286,8 +281,8 @@ public class SteamGameScanner : IGameScanner
                             var parts = arrayStr.Split(',');
                             foreach (var p in parts)
                             {
-                                var clean = p.Trim();
-                                if (!string.IsNullOrEmpty(clean))
+                                var clean = p.Trim().Trim('"');
+                                if (IsLocalAppId(clean))
                                 {
                                     set.Add(clean);
                                 }
@@ -306,8 +301,8 @@ public class SteamGameScanner : IGameScanner
     }
 
     /// <summary>
-    /// Scans userdata/<accountId>/config/localconfig.vdf to map AppIDs to owning SteamID64s.
-    /// Filters out hidden games and ensures cross-account conflict resolution for uninstalled games.
+    /// Maps local app history and ticket keys to associated SteamID64s.
+    /// Hidden filtering is per-account, without discarding other accounts' shared evidence.
     /// </summary>
     private Dictionary<string, HashSet<string>> GetAppOwnershipMap(
         string steamPath,
@@ -341,25 +336,13 @@ public class SteamGameScanner : IGameScanner
             }
         }
 
-        // Cross-account conflict resolution for uninstalled games:
-        // If an uninstalled game appears on multiple accounts, verify whether only one actually holds a valid AppTicket.
-        foreach (var (appId, accounts) in map)
+        // A ticket key on one account does not invalidate another account's history:
+        // local history may reflect shared access, and ticket payloads are not verified.
+        // Include ticket-only titles even when this account has no apps history.
+        foreach (var (accountId, tickets) in accountTickets)
         {
-            if (accounts.Count > 1)
-            {
-                var ticketHolders = accounts.Where(acc =>
-                    accountTickets.TryGetValue(acc, out var t) && t.Contains(appId)
-                ).ToList();
-
-                if (ticketHolders.Count > 0 && ticketHolders.Count < accounts.Count)
-                {
-                    accounts.Clear();
-                    foreach (var holder in ticketHolders)
-                    {
-                        accounts.Add(holder);
-                    }
-                }
-            }
+            accountHiddenApps.TryGetValue(accountId, out var hiddenSet);
+            foreach (var appId in tickets) AddAccountEvidence(appId, accountId, map, hiddenSet);
         }
 
         return map;
@@ -371,46 +354,36 @@ public class SteamGameScanner : IGameScanner
         Dictionary<string, HashSet<string>> map,
         HashSet<string>? hiddenSet)
     {
-        var appsIndex = content.IndexOf("\"apps\"", StringComparison.OrdinalIgnoreCase);
-        while (appsIndex >= 0)
+        var config = SteamLocalConfigReader.Parse(content)["UserLocalConfigStore"];
+        var apps = config?["Software"]?["Valve"]?["Steam"]?["apps"];
+        if (apps == null) return;
+
+        // Only immediate app objects count. Numeric telemetry keys and nested
+        // sections named "apps" are not separate library entries.
+        foreach (var (appId, app) in apps.Children)
         {
-            var openBrace = content.IndexOf('{', appsIndex);
-            if (openBrace >= 0)
-            {
-                int depth = 1;
-                int cur = openBrace + 1;
-                while (cur < content.Length && depth > 0)
-                {
-                    if (content[cur] == '{') depth++;
-                    else if (content[cur] == '}') depth--;
-                    cur++;
-                }
-
-                if (cur > openBrace)
-                {
-                    var appsSection = content.Substring(openBrace, cur - openBrace);
-                    var matches = System.Text.RegularExpressions.Regex.Matches(appsSection, @"""(?<id>\d{2,8})""\s*\{");
-                    foreach (System.Text.RegularExpressions.Match match in matches)
-                    {
-                        var appId = match.Groups["id"].Value;
-                        if (IsIgnoredAppId(appId)) continue;
-                        if (hiddenSet != null && hiddenSet.Contains(appId)) continue;
-
-                        if (!map.TryGetValue(appId, out var accounts))
-                        {
-                            accounts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                            map[appId] = accounts;
-                        }
-                        accounts.Add(accountId);
-                    }
-                }
-                appsIndex = content.IndexOf("\"apps\"", cur, StringComparison.OrdinalIgnoreCase);
-            }
-            else
-            {
-                break;
-            }
+            if (app.Value != null || !IsLocalAppId(appId)) continue;
+            AddAccountEvidence(appId, accountId, map, hiddenSet);
         }
+    }
+
+    private static bool IsLocalAppId(string appId) =>
+        appId.Length >= 2 && appId.All(c => c is >= '0' and <= '9') &&
+        uint.TryParse(appId, out var value) && value > 0 && !IsIgnoredAppId(appId);
+
+    private static void AddAccountEvidence(
+        string appId,
+        string accountId,
+        Dictionary<string, HashSet<string>> map,
+        HashSet<string>? hiddenSet)
+    {
+        if (hiddenSet?.Contains(appId) == true) return;
+        if (!map.TryGetValue(appId, out var accounts))
+        {
+            accounts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            map[appId] = accounts;
+        }
+        accounts.Add(accountId);
     }
 
     /// <summary>
@@ -419,6 +392,11 @@ public class SteamGameScanner : IGameScanner
     /// </summary>
     private string? GetSteamInstallPath()
     {
+        if (_steamRoot != null)
+        {
+            return Directory.Exists(_steamRoot) ? _steamRoot : null;
+        }
+
         if (OperatingSystem.IsWindows())
         {
             var path = RegistryHelper.GetValue(SteamRegistryPath, "InstallPath")
@@ -508,17 +486,14 @@ public class SteamGameScanner : IGameScanner
 
     /// <summary>
     /// Parses an appmanifest_*.acf file to extract game information.
-    /// Strictly verifies actual account ownership:
-    ///   - Primary Owner: LastOwner in the manifest (the account that downloaded/installed it).
-    ///   - Co-Owners: Accounts with a cryptographically signed AppTicket from Valve for this AppId.
-    /// Unverified accounts with residual telemetry in localconfig are excluded.
+    /// Combines manifest LastOwner with local per-account library evidence.
+    /// These associations can include shared access; no license verification is performed.
     /// </summary>
     private Game? ParseAppManifest(
         string manifestPath,
         string steamAppsDir,
-        Dictionary<string, HashSet<string>> accountTickets,
-        Dictionary<string, HashSet<string>> accountHiddenApps,
-        List<string> allKnownSteamAccountIds)
+        Dictionary<string, HashSet<string>> ownershipMap,
+        Dictionary<string, HashSet<string>> accountHiddenApps)
     {
         var vdf = VdfParser.ParseFile(manifestPath);
         var appState = vdf["AppState"];
@@ -542,10 +517,11 @@ public class SteamGameScanner : IGameScanner
         var coverUrl = $"https://cdn.cloudflare.steamstatic.com/steam/apps/{appId}/header.jpg";
         var heroUrl = $"https://cdn.cloudflare.steamstatic.com/steam/apps/{appId}/library_hero.jpg";
 
-        // Discover true owning accounts
-        var associatedAccounts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var associatedAccounts = ownershipMap.TryGetValue(appId, out var accounts)
+            ? new HashSet<string>(accounts, StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        // 1. LastOwner in appmanifest (The primary account that installed/owns the game)
+        // LastOwner is a local installation hint, not an exclusive owner or a license.
         var lastOwner = appState["LastOwner"]?.Value;
         if (!string.IsNullOrEmpty(lastOwner) && lastOwner != "0")
         {
@@ -556,29 +532,8 @@ public class SteamGameScanner : IGameScanner
                 associatedAccounts.Add(primaryOwnerId);
             }
         }
-
-        // 2. Additional verified owners on this computer:
-        // An account ONLY co-owns an installed game if it has a signed AppTicket for this AppId!
-        foreach (var accId in allKnownSteamAccountIds)
-        {
-            if (associatedAccounts.Contains(accId)) continue;
-
-            if (accountTickets.TryGetValue(accId, out var tickets) && tickets.Contains(appId))
-            {
-                if (accountHiddenApps.TryGetValue(accId, out var hidden) && hidden.Contains(appId))
-                {
-                    continue;
-                }
-                associatedAccounts.Add(accId);
-            }
-        }
-
-        // Fallback: If no account matched (e.g. fresh install with LastOwner = 0), assign active account or first known
-        if (associatedAccounts.Count == 0 && allKnownSteamAccountIds.Count > 0)
-        {
-            var mostRecent = allKnownSteamAccountIds.FirstOrDefault();
-            if (mostRecent != null) associatedAccounts.Add(mostRecent);
-        }
+        // No local account evidence means unknown, not the first logged-in account.
+        // Keeping this empty also prevents hidden associations from being reintroduced.
 
         return new Game(
             Id: $"steam_{appId}",

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="005c45e9-b80f-4732-afe7-2171a990edab" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:26:04" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:26:04.3882486+03:00" queuing="2026-10-22T00:26:04.3882487+03:00" start="2026-10-22T00:26:03.8233546+03:00" finish="2026-10-22T00:26:04.3915852+03:00" />
+  <TestSettings name="default" id="c2ad5195-0b9e-4544-a415-ab6bbe16b543">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_26_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="44fd189e-e677-4656-af0f-4350e71814ce" testId="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb" testName="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0032686" startTime="2026-10-22T00:26:04.2917564+03:00" endTime="2026-10-22T00:26:04.3059179+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44fd189e-e677-4656-af0f-4350e71814ce">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.Client(String name, HttpClient http) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\PlatformLibraryClientTests.cs:line 31&#xD;
+   at PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\PlatformLibraryClientTests.cs:line 40&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb">
+      <Execution id="44fd189e-e677-4656-af0f-4350e71814ce" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests" name="SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb" executionId="44fd189e-e677-4656-af0f-4350e71814ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.13]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.15]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.18]       Assert.NotNull() Failure: Value is null&#xD;
+[xUnit.net 00:00:00.18]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.18]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\PlatformLibraryClientTests.cs(31,0): at PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.Client(String name, HttpClient http)&#xD;
+[xUnit.net 00:00:00.18]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\PlatformLibraryClientTests.cs(40,0): at PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary()&#xD;
+[xUnit.net 00:00:00.18]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.19]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:26:04.3077587+03:00">
+        <Text>[xUnit.net 00:00:00.18]     PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1,6 +1,8 @@
 using PenguinLauncher.Models;
 using PenguinLauncher.Services.AccountSwapper;
 using PenguinLauncher.Services.Storage;
+using PenguinLauncher.Services.LibrarySync;
+using Microsoft.AspNetCore.Mvc;
 
 namespace PenguinLauncher.Endpoints;
 
@@ -123,14 +125,14 @@ public static class AccountEndpoints
             }
         });
 
-        group.MapDelete("/{id}", async (string id, AccountSwapperService swapper) =>
+        group.MapDelete("/{id}", async (string id, AccountSwapperService swapper, [FromServices] LibrarySyncService libraries, CancellationToken cancellationToken) =>
         {
             try
             {
                 if (string.IsNullOrWhiteSpace(id))
                     return Results.BadRequest(new { error = "Account id is required." });
 
-                var success = await swapper.RemoveAccountAsync(id);
+                var success = await libraries.RemoveProfileAsync(id, () => swapper.RemoveAccountAsync(id), cancellationToken);
                 return success
                     ? Results.Ok(new { success = true, message = "Account removed" })
                     : Results.NotFound(new { error = "Account not found" });

@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "security_concerns": [],
+  "logic_errors": [
+    {
+      "file": "src/penguinlauncher-ui/src/components/LibrarySyncDialog.tsx:153-165",
+      "issue": "Expired EA authorization has no nondestructive renewal workflow. After successfully linking EA, let its short-lived token expire and click Sync. The failure preserves the snapshot, but the dialog still reports linked and only offers Sync or Unlink. The credential form appears only when unlinked. Reauthorizing therefore requires deleting the last successful library first, leaving the user without that data if replacement authorization fails.",
+      "fix": "Offer replacement authorization while linked and submit it through the existing link endpoint. Preserve the current binding and snapshot until replacement authorization and the complete fetch succeed."
+    },
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs:UpdateAsync, lines 59 and 82-85; src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs:SaveAsync, lines 55-57",
+      "issue": "Every successful sync creates a new generation file containing the entire library and credentials, but previous generations are never removed until unlink or profile deletion. Repeatedly syncing an unchanged account grows disk usage indefinitely and retains every superseded credential bundle. Failed publication also leaves staged generations behind.",
+      "fix": "After atomically publishing a successful binding, remove obsolete generation files while retaining the currently published snapshot. Safely clean abandoned staged files during recovery under the mutation lock, preserving the last successful generation if publication fails."
+    }
+  ],
+  "suggestions": [
+    "Add synthetic coverage for replacing expired EA authorization without unlinking, including replacement failure preserving the previous snapshot.",
+    "Add lifecycle coverage verifying repeated syncs and interrupted publication leave bounded generation storage."
+  ],
+  "summary": "Two concrete lifecycle problems remain: expired EA authorization requires destructive unlinking in the UI, and sync generations accumulate indefinitely. This text-only review does not certify live vendor compatibility."
+}

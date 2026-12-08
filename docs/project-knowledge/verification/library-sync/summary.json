@@ -1,0 +1,343 @@
+{
+  "verified_at_utc": "2026-10-21T23:17:06.524081+00:00",
+  "status": "implementation-present-review-followups-pending",
+  "backend_tests": {
+    "total": 449,
+    "executed": 449,
+    "passed": 449,
+    "failed": 0,
+    "error": 0,
+    "timeout": 0,
+    "aborted": 0,
+    "inconclusive": 0,
+    "passedButRunAborted": 0,
+    "notRunnable": 0,
+    "notExecuted": 0,
+    "disconnected": 0,
+    "warning": 0,
+    "completed": 0,
+    "inProgress": 0,
+    "pending": 0
+  },
+  "frontend_tests_passed": 230,
+  "final_commands": [
+    {
+      "command": [
+        "dotnet",
+        "build",
+        "PenguinLauncher.sln",
+        "-c",
+        "Release",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "exit_code": 0,
+      "log": "backend-build-completed.log"
+    },
+    {
+      "command": [
+        "dotnet",
+        "format",
+        "PenguinLauncher.sln",
+        "--verify-no-changes",
+        "--no-restore",
+        "--verbosity",
+        "minimal"
+      ],
+      "exit_code": 2,
+      "log": "format-final.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "independent_review": {
+    "passed": false,
+    "security_concerns": [],
+    "logic_errors": [
+      {
+        "file": "src/penguinlauncher-ui/src/components/LibrarySyncDialog.tsx:153-165",
+        "issue": "Expired EA authorization has no nondestructive renewal workflow. After successfully linking EA, let its short-lived token expire and click Sync. The failure preserves the snapshot, but the dialog still reports linked and only offers Sync or Unlink. The credential form appears only when unlinked. Reauthorizing therefore requires deleting the last successful library first, leaving the user without that data if replacement authorization fails.",
+        "fix": "Offer replacement authorization while linked and submit it through the existing link endpoint. Preserve the current binding and snapshot until replacement authorization and the complete fetch succeed."
+      },
+      {
+        "file": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs:UpdateAsync, lines 59 and 82-85; src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs:SaveAsync, lines 55-57",
+        "issue": "Every successful sync creates a new generation file containing the entire library and credentials, but previous generations are never removed until unlink or profile deletion. Repeatedly syncing an unchanged account grows disk usage indefinitely and retains every superseded credential bundle. Failed publication also leaves staged generations behind.",
+        "fix": "After atomically publishing a successful binding, remove obsolete generation files while retaining the currently published snapshot. Safely clean abandoned staged files during recovery under the mutation lock, preserving the last successful generation if publication fails."
+      }
+    ],
+    "suggestions": [
+      "Add synthetic coverage for replacing expired EA authorization without unlinking, including replacement failure preserving the previous snapshot.",
+      "Add lifecycle coverage verifying repeated syncs and interrupted publication leave bounded generation storage."
+    ],
+    "summary": "Two concrete lifecycle problems remain: expired EA authorization requires destructive unlinking in the UI, and sync generations accumulate indefinitely. This text-only review does not certify live vendor compatibility."
+  },
+  "remaining": [
+    "Nondestructive replacement authorization form while linked, particularly expired EA tokens",
+    "Bounded encrypted-generation pruning/recovery"
+  ],
+  "approval_for_additional_fix_pass": "timed_out_without_answer",
+  "source_scope": "Current modified/untracked project source and test files relative to HEAD; includes prior ownership/chooser fixes. Not all files were first edited in this continuation.",
+  "sources": [
+    {
+      "path": "src/PenguinLauncher/Endpoints/AccountEndpoints.cs",
+      "bytes": 10630,
+      "sha256": "20d8f26b38ff6bad2551fbfe210145989de4d04d5c1baa2a6048a3e736de7509"
+    },
+    {
+      "path": "src/PenguinLauncher/Endpoints/LibraryEndpoints.cs",
+      "bytes": 2146,
+      "sha256": "934bd36c2b82150be60188a86675c3b3186328bab51c98f6c31e7148d53c7dcb"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/AppState.cs",
+      "bytes": 517,
+      "sha256": "194e3da9940b3bfb07c50a5266d6fbfc6df39648c23539a9d77a24fec9721a39"
+    },
+    {
+      "path": "src/PenguinLauncher/Program.cs",
+      "bytes": 10326,
+      "sha256": "cb583bf1269e9d201d5f24be05c089222576e4faed6072202cb102bdf8213bab"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/GameScannerService.cs",
+      "bytes": 5988,
+      "sha256": "240519d8bb2212224415ab708e7f5361cabb0e6a95c515aa588d3f6656f95b92"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/SteamGameScanner.cs",
+      "bytes": 23783,
+      "sha256": "c1dbf1572191e82b0dfdf27d2ca11f17cc2f2c73b1d3f507d2a739c3d7ce162b"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/SteamLocalConfigReader.cs",
+      "bytes": 4121,
+      "sha256": "f566add5d8bd824c91000488c73afb0d02b1b5d3773c95426f7b5e88752188c2"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LaunchManager/LaunchManagerService.cs",
+      "bytes": 8924,
+      "sha256": "dc4f8b9695885736dd0fceb1fb4bf602bdfa17652b65d9b31705251052c9bfa2"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/EaLibraryClient.cs",
+      "bytes": 7717,
+      "sha256": "1aaa32e5bca14b4f3426179c2630b95c20772eaf3080b3e4b82a5447d594d06c"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/EpicLibraryClient.cs",
+      "bytes": 7733,
+      "sha256": "abb39bcb631528757ef227d5f6149c2d328a4fcca977bd54dbb7258dfd5b4c49"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/LibraryContracts.cs",
+      "bytes": 1523,
+      "sha256": "c521424fd0b6a9f2f024d25f9b6d58077584bfcb92171e7331ca8773424c0e7d"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/LibraryHttp.cs",
+      "bytes": 3230,
+      "sha256": "775b95d968c126fef780379894cb27af7efb6d43f8d2a0bc62c9b717b27e0e57"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs",
+      "bytes": 6546,
+      "sha256": "29b226a0b3f167c279395659fd483fde870a66c49475071ed7132d7bd3d5c753"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs",
+      "bytes": 10217,
+      "sha256": "074900e6c044932d6cfdb643080b9b0b7efc2e1545588ea47e6284c6c1cca2b3"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncServices.cs",
+      "bytes": 1418,
+      "sha256": "8adc5e43a65d6859243497ec6ea7e2a2b94275653014fd925d710a9830c1a6ac"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LibrarySync/SteamLibraryClient.cs",
+      "bytes": 3682,
+      "sha256": "f4772024c54ad3b9202c2da38c4dac6f2a7e05b1f342485aa5f5efea830d6b76"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/Storage/JsonStorageService.cs",
+      "bytes": 2088,
+      "sha256": "12c0757c76549e9b77d9c34609950cc7315b814f31453cbaeb90920709eeb067"
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/index.html",
+      "bytes": 714,
+      "sha256": "1ca5682517b42379db79e6640a16901ef41195e9493b2cf4cb79cdd7f01767d0"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/api/client.ts",
+      "bytes": 5042,
+      "sha256": "8b80e20c7bdbb45130f23b09ecdd19fa73a8d1a7dc01ba8c0c74a323b8e26cd5"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/api/libraryChanges.ts",
+      "bytes": 698,
+      "sha256": "e8b10ff5601c768c4bedfb7c070e82fc94e1f0bbe175a9b16f75c3f9564eadd3"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/AccountSelectorModal.tsx",
+      "bytes": 4747,
+      "sha256": "41621558c8bf6efd22799c763cd87f97f07ad2a30b81956a2eed1ac80a304130"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/AccountsManagerModal.tsx",
+      "bytes": 37592,
+      "sha256": "785b5e4e8cd7e46b383b52e840f457cf46d19223d83d6a83b8a28378d8f81203"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameCard.tsx",
+      "bytes": 4708,
+      "sha256": "f9311c0f749694e252bbc3a13b7e180dcbb9407ebb3654950af10dc7868c9bfb"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameDetailsModal.tsx",
+      "bytes": 9555,
+      "sha256": "d2ad17c85125be5c355013a8a34a8a2a71b243cd501393595dcca7f5807bc012"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameLibrary.tsx",
+      "bytes": 24285,
+      "sha256": "ad26f013a60d13fcd2ab656f71532ede13947761c712a297e1ba7b0320a18faf"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameListItem.tsx",
+      "bytes": 5292,
+      "sha256": "1575a44ab347a8b3dab2b2a0dc911aa0082e83efe7bca86b8ef2bc389c89061c"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/LibrarySyncDialog.tsx",
+      "bytes": 8691,
+      "sha256": "19760439df8e0e4e92675802b8beb06ff80cd43607258ca907ba451dbf64eb3a"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/lib/gameAccounts.ts",
+      "bytes": 1177,
+      "sha256": "7ae8e8b0e9c35f1ec10bbe7e99d958dce4135ab18fda989d88ecaf8210c90793"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/api/client.test.ts",
+      "bytes": 15014,
+      "sha256": "fb2965dec870f0ce9344ebccd08b55690c626560383294c0bba132962d306ed5"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/api/libraryChanges.test.ts",
+      "bytes": 1728,
+      "sha256": "a2957ce6d74efb07fe840b18b1c091b7a3a6792d6a9804c2659757ec6e7ebe1d"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/DialogPresentation.test.tsx",
+      "bytes": 23402,
+      "sha256": "0cb076e278c9294e589cdbd6f2fd50052288c8e950bcd61a4a878e2fdd9c2dbf"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/GameLibrary.test.tsx",
+      "bytes": 25091,
+      "sha256": "80deaeb7d5534e8ca71dd448c3231c49b92d0018bff4fea58ef3ebba4f819846"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/LibraryControls.test.tsx",
+      "bytes": 8180,
+      "sha256": "4d191ebbb20a71239d964295a7587dfbec9be2f3c3f02e8fd26341b69e3add40"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/LibrarySyncDialog.test.tsx",
+      "bytes": 17441,
+      "sha256": "c6243f71b96c8ed90fa5a6f1938940868531b982bc47e19a71f591b1748317c8"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/lib/gameAccounts.test.ts",
+      "bytes": 2178,
+      "sha256": "d71701002b271b9cbf8d75f6509e2fbb1a9b24e6194bd30b7b0cd1a180b8a4e3"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/GuardApiFixture.cs",
+      "bytes": 4291,
+      "sha256": "c158df346df06b552f0ef3494cd879b515191ae58cf5dfff57e765927f1e29d2"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/LibraryFixtures.cs",
+      "bytes": 1888,
+      "sha256": "55e4aa03b71648d0141b5a1881bbbf58da913b5b9e63fec1065bd17d058ff2dc"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/GameScanner/ProfileLibraryTests.cs",
+      "bytes": 7779,
+      "sha256": "a5b51f9523e1c6916d5d8e440427822d8f4d49a80eae37e74db6fc3b241cf714"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/GameScanner/SteamGameScannerTests.cs",
+      "bytes": 12886,
+      "sha256": "ad6804d7170d5bfeabb9f52c2a200d873ee38e3aeaff33a69e2899278a6bc5f3"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LaunchManager/ProfileLaunchTests.cs",
+      "bytes": 9382,
+      "sha256": "a9d2415300503327d615809b3090e25efb358758bc21ce26b69519a5830fad82"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryIntegrationTests.cs",
+      "bytes": 6017,
+      "sha256": "720a405e56da9c29ee8fd9a800ccf2235f0aae6ec4316ab3a9eb72307d559124"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryLifecycleTests.cs",
+      "bytes": 9680,
+      "sha256": "658df59424d4bf19a612a0f6db294acb0332d3ab04e9d51c40c3de2b1d03203c"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/LibrarySecurityTests.cs",
+      "bytes": 9698,
+      "sha256": "d050e839899f21711e7b67a09a8dba9e1ab1ece767270c32c1e3e0d1fb1c170e"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryStoreTests.cs",
+      "bytes": 3356,
+      "sha256": "34a18e9275a99497308152df3e22d7da49ded1bfed734a8c5936dd351af40f44"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/LibrarySyncServiceTests.cs",
+      "bytes": 3319,
+      "sha256": "030af3f0e521bc7bff2b95a3672a961fc74248a2e587d54ba94a29a7a762ba92"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/LibrarySync/PlatformLibraryClientTests.cs",
+      "bytes": 5390,
+      "sha256": "57d01ba832a9d3a131e5b39daf270ab92318c406e59ca2b5b296f2c2a7945e21"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Storage/IsolatedStorageTests.cs",
+      "bytes": 1116,
+      "sha256": "8d7ce2898c17ca2179d508aaf7a9931d330368849454a6581056068598efd6fa"
+    }
+  ],
+  "built_assets": [
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-DenmZ7AM.js",
+      "bytes": 355976,
+      "sha256": "c2661cded8a7e12a8f6112c809c5606e47e9c22c08684bd7635541f01e72a160"
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-kL17gkwO.css",
+      "bytes": 26002,
+      "sha256": "1b38dc51b74a3afa588b73a02b046c43016a76761d72961954442797ee0126c0"
+    }
+  ],
+  "not_tested": [
+    "real vendor accounts or sessions",
+    "native Photino/external-link interaction",
+    "real platform launch/logout/switch",
+    "cross-process vendor-operation serialization"
+  ]
+}

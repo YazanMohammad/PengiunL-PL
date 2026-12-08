@@ -1,0 +1,12 @@
+{
+  "captured_date": "2026-10-14",
+  "scope": "isolated-snapshot restore",
+  "Photino.NET": "3.2.3",
+  "Photino.Native": "3.2.3",
+  "YamlDotNet": "16.3.0",
+  "tools": {
+    "dotnet_sdk": "10.0.401",
+    "node": "24.20.0",
+    "npm": "11.19.0"
+  }
+}

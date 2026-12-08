@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4fe97c3a-bab0-4ab8-a0fd-7d095b93e66d" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 06:49:07" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T06:49:07.6640486+03:00" queuing="2026-10-22T06:49:07.6640487+03:00" start="2026-10-22T06:49:06.8940040+03:00" finish="2026-10-22T06:49:07.6676716+03:00" />
+  <TestSettings name="default" id="9b84e68e-2cac-474b-afba-9abcb567c29b">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_06_49_07" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="08ae6889-4fa2-41bf-9a31-bb1a6a294e81" testId="8980a4f4-eddf-bec9-5036-a2e2e0fcb304" testName="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: True)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0998523" startTime="2026-10-22T06:49:07.4533541+03:00" endTime="2026-10-22T06:49:07.5652405+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08ae6889-4fa2-41bf-9a31-bb1a6a294e81">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(Boolean throws) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs:line 60&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="64aa2270-3841-4f54-99fd-80aa62a77159" testId="5d672fb8-16e5-b824-13d0-e8908a374d72" testName="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: False)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0203337" startTime="2026-10-22T06:49:07.5735523+03:00" endTime="2026-10-22T06:49:07.5862902+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="64aa2270-3841-4f54-99fd-80aa62a77159">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(Boolean throws) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs:line 60&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: False)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="5d672fb8-16e5-b824-13d0-e8908a374d72">
+      <Execution id="64aa2270-3841-4f54-99fd-80aa62a77159" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests" name="FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: True)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="8980a4f4-eddf-bec9-5036-a2e2e0fcb304">
+      <Execution id="08ae6889-4fa2-41bf-9a31-bb1a6a294e81" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests" name="FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8980a4f4-eddf-bec9-5036-a2e2e0fcb304" executionId="08ae6889-4fa2-41bf-9a31-bb1a6a294e81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d672fb8-16e5-b824-13d0-e8908a374d72" executionId="64aa2270-3841-4f54-99fd-80aa62a77159" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.28]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:00.28]       Expected: False&#xD;
+[xUnit.net 00:00:00.28]       Actual:   True&#xD;
+[xUnit.net 00:00:00.28]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.29]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs(60,0): at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(Boolean throws)&#xD;
+[xUnit.net 00:00:00.29]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.30]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:00.30]       Expected: False&#xD;
+[xUnit.net 00:00:00.30]       Actual:   True&#xD;
+[xUnit.net 00:00:00.30]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.30]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs(60,0): at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(Boolean throws)&#xD;
+[xUnit.net 00:00:00.30]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.31]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:49:07.5668850+03:00">
+        <Text>[xUnit.net 00:00:00.28]     PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:49:07.5864854+03:00">
+        <Text>[xUnit.net 00:00:00.30]     PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.FailedRemovalCannotRestoreABindingAcrossIdentityRoundTrip(throws: False) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

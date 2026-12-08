@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "security_concerns": [],
+  "logic_errors": [
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/EpicLibraryClient.cs: FetchLibraryAsync, lines 97–100",
+      "issue": "A missing nextCursor is treated as successful pagination completion. For example, a response containing records and responseMetadata:{} is accepted and persisted as a complete snapshot, potentially replacing the previous library with a truncated inventory. EA explicitly rejects a missing pagination field; Epic does not.",
+      "fix": "Require the nextCursor property to exist, accepting an explicit null as completion and a validated string as continuation. Reject missing or malformed pagination metadata without replacing the saved snapshot."
+    },
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs: UpdateAsync, lines 82–88",
+      "issue": "The binding and protected snapshot are committed separately. When relinking an existing profile, terminate the process after SetBindingAsync writes the new link ID but before SaveAsync replaces the snapshot. On restart, Bound rejects the last successful snapshot because its link ID differs, so the previously working library and authorization become inaccessible. The catch-based rollback cannot handle process termination.",
+      "fix": "Use a recoverable transaction or generation-based commit scheme that keeps the previous binding and snapshot usable until the new pair is committed. Add a restart test for interruption between the two writes."
+    },
+    {
+      "file": "src/penguinlauncher-ui/src/components/LibrarySyncDialog.tsx: mutate, lines 104–113; src/penguinlauncher-ui/src/components/AccountsManagerModal.tsx: refreshLibrary",
+      "issue": "Closing the dialog suppresses the only game refresh after a successful mutation. Start a link, sync, or unlink, close the dialog before the response arrives, and let the server operation succeed. current() returns false and onRefresh is skipped. Reopening loads library status but never refreshes the game list, leaving removed ownership or newly synced games stale in the surrounding UI.",
+      "fix": "Track successful mutations through a session-scoped library revision or cache invalidation mechanism independent of the dialog's open state. Reconcile games when the current session next displays the library, while continuing to gate dialog updates and callbacks across account and session changes."
+    }
+  ],
+  "suggestions": [
+    "Add synthetic regression tests for missing Epic pagination metadata, interrupted binding/snapshot commits, and mutation completion after dialog closure."
+  ],
+  "summary": "Three concrete correctness failures remain: incomplete Epic pagination can be committed, interrupted relinking can hide the last successful library, and closing the dialog can leave ownership displays stale. This text-only review does not certify live vendor compatibility."
+}

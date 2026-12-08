@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "security_concerns": [
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs: ApplyAsync, lines 106–123",
+      "issue": "Unlinking can restore ownership that an authenticated snapshot had disproved. Reproduce by mapping an installed game to profile A through /api/accounts/map, then syncing A with a snapshot excluding that game. ApplyAsync correctly removes A while the snapshot exists. Unlink A and request games again: saved is null, so line 121 preserves the cached/manual association and A becomes an owner again. LaunchManagerService then accepts A as an owning account.",
+      "fix": "Persist ownership provenance and an explicit unlinked state. Clear or invalidate weaker associations when authenticated ownership supersedes them, and ensure unlink cannot reactivate those associations."
+    },
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs: RemoveProfileAsync, lines 97–99; src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs: DeleteAsync, lines 66–69",
+      "issue": "Profile deletion can leave its saved authorization behind. If cancellation occurs after remove() succeeds but before DeleteAsync checks the token, credential deletion throws after the profile has already been removed. Recreating the same profile ID and platform identity makes the old credential and snapshot usable again because Bound has no profile incarnation identifier.",
+      "fix": "Once profile removal succeeds, complete credential cleanup independently of request cancellation. Bind protected records to a unique profile incarnation so recreating a deterministic account ID cannot recover credentials from a deleted profile."
+    }
+  ],
+  "logic_errors": [
+    {
+      "file": "src/PenguinLauncher/Services/LibrarySync/SteamLibraryClient.cs: FetchLibraryAsync, lines 39–50",
+      "issue": "The Steam completeness check accepts duplicate app IDs and saves a smaller snapshot as successful. A response with game_count=2 and two records for the same app passes line 39, then dictionary assignment collapses it to one game. This can replace the last successful snapshot with incomplete data.",
+      "fix": "Reject duplicate app IDs and verify the final unique entry count equals game_count before returning the snapshot."
+    }
+  ],
+  "suggestions": [
+    "Add synthetic regression cases for ownership restoration after unlink, cancellation immediately after successful profile removal, and duplicate Steam app IDs."
+  ],
+  "summary": "Three concrete issues remain: unlink can revive disproved ownership, canceled profile deletion can retain reusable credentials, and duplicate Steam records can overwrite a complete snapshot with incomplete data. Review was limited to the embedded source; live vendor compatibility is not certified."
+}

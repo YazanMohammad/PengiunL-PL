@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="2efa28c2-25af-45af-9046-1b8504ef4257" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 10:36:44" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T10:36:44.4820671+03:00" queuing="2026-10-22T10:36:44.4820672+03:00" start="2026-10-22T10:36:43.8068687+03:00" finish="2026-10-22T10:36:44.4851718+03:00" />
+  <TestSettings name="default" id="0905727b-9e92-4787-a43b-1f7e45ffad95">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_10_36_44" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="50fe0ffe-08c7-4f09-b516-0067c597fa2a" testId="9be84183-398f-e513-0de2-e30fb4d3fd75" testName="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: True)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0747411" startTime="2026-10-22T10:36:44.3167579+03:00" endTime="2026-10-22T10:36:44.4028358+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50fe0ffe-08c7-4f09-b516-0067c597fa2a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(Boolean hasBinding) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs:line 162&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f567f1a6-c306-4b8b-b836-77c7a79f236a" testId="0189c5f2-779e-255b-e294-5b01141036ca" testName="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: False)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0084753" startTime="2026-10-22T10:36:44.4108672+03:00" endTime="2026-10-22T10:36:44.4120489+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f567f1a6-c306-4b8b-b836-77c7a79f236a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(Boolean hasBinding) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs:line 162&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: True)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="9be84183-398f-e513-0de2-e30fb4d3fd75">
+      <Execution id="50fe0ffe-08c7-4f09-b516-0067c597fa2a" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests" name="InitialObservationRevokesProfilesAbsentAfterRestart" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: False)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="0189c5f2-779e-255b-e294-5b01141036ca">
+      <Execution id="f567f1a6-c306-4b8b-b836-77c7a79f236a" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests" name="InitialObservationRevokesProfilesAbsentAfterRestart" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9be84183-398f-e513-0de2-e30fb4d3fd75" executionId="50fe0ffe-08c7-4f09-b516-0067c597fa2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0189c5f2-779e-255b-e294-5b01141036ca" executionId="f567f1a6-c306-4b8b-b836-77c7a79f236a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.12]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.24]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:00.24]       Expected: False&#xD;
+[xUnit.net 00:00:00.24]       Actual:   True&#xD;
+[xUnit.net 00:00:00.24]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.24]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs(162,0): at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(Boolean hasBinding)&#xD;
+[xUnit.net 00:00:00.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.25]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:00.25]       Expected: False&#xD;
+[xUnit.net 00:00:00.25]       Actual:   True&#xD;
+[xUnit.net 00:00:00.25]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.25]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryTransactionTests.cs(162,0): at PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(Boolean hasBinding)&#xD;
+[xUnit.net 00:00:00.25]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.25]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T10:36:44.4043058+03:00">
+        <Text>[xUnit.net 00:00:00.24]     PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T10:36:44.4122029+03:00">
+        <Text>[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.LibrarySync.LibraryTransactionTests.InitialObservationRevokesProfilesAbsentAfterRestart(hasBinding: False) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

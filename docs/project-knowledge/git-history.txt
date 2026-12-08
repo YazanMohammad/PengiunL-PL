@@ -1,0 +1,40 @@
+c0c2de3 2026-10-05T00:16:05+03:00 docs: clarify automatic switching and immediate logout risks
+910e396 2026-10-05T00:12:16+03:00 docs: add full project README and initial prerelease notes
+a2a6245 2026-10-04T16:49:30+03:00 docs: record dark UI acceptance and fresh verification limits
+d8cce0d 2026-10-04T16:31:17+03:00 build(ui): regenerate assets for dialog review fixes
+a3984d0 2026-10-04T16:31:16+03:00 test(ui): characterize approved dark palette tokens
+8249b16 2026-10-04T16:31:14+03:00 fix(ui): restore controlled dialog focus and scope form errors
+064f297 2026-10-04T16:04:53+03:00 build(ui): regenerate flat dialog launcher assets
+b7b87d0 2026-10-04T16:04:46+03:00 feat(ui): unify flat dark dialogs and accessible account forms
+b7849a2 2026-10-04T07:49:06+03:00 fix(ui): open details from all list row metadata
+aee2d00 2026-10-04T07:42:01+03:00 style(ui): present an artwork-led accessible game library
+e79350d 2026-10-04T07:39:50+03:00 style(ui): establish flat dark theme and restrained controls
+144854b 2026-10-04T07:24:38+03:00 docs: define approved minimal dark UI redesign
+0c6261e 2026-10-04T06:48:39+03:00 docs: accept API boundary with final verification and explicit gaps
+19c21a7 2026-10-04T06:36:41+03:00 docs: record consolidated final fix verification
+a7a8c1b 2026-10-04T06:34:24+03:00 test: prove listener reload isolation without delays
+000f0b0 2026-10-04T06:34:05+03:00 fix: restore headless host disposal ownership
+a21dcc1 2026-10-04T06:33:09+03:00 fix: preserve development CORS through exception handling
+33a7ae7 2026-10-04T01:53:14+03:00 docs: accept reviewed managed host integration
+91245ba 2026-10-04T01:47:43+03:00 feat: integrate authenticated native and headless hosts
+af9bb06 2026-10-04T01:24:29+03:00 docs: accept reviewed authenticated UI gate
+698ee42 2026-10-04T01:20:16+03:00 feat: gate launcher UI on authenticated session
+49adc26 2026-10-04T01:07:32+03:00 docs: accept reviewed client session capability
+9d99d8f 2026-10-04T01:03:22+03:00 feat: authenticate client requests with session capability
+ac663b4 2026-10-03T21:49:42+03:00 docs: accept reviewed HTTP boundary and fallback fix
+1b2aa69 2026-10-03T21:47:22+03:00 test: preserve JSON fallback for dotted API paths
+860257f 2026-10-03T21:40:03+03:00 feat: enforce authenticated local API requests
+b9e1a1b 2026-10-03T21:23:16+03:00 docs: accept reviewed API credential policy
+7279e46 2026-10-03T21:17:22+03:00 feat: define immutable local API session policy
+0c35b62 2026-10-03T21:05:00+03:00 docs: record API boundary implementation approval
+dbe3e90 2026-10-03T20:59:23+03:00 docs: plan authenticated API boundary implementation
+65f4ba2 2026-10-03T20:39:46+03:00 docs: specify authenticated local API boundary
+2e8f83d 2026-10-03T20:11:10+03:00 docs: record cleanup limitation and next design stage
+0759aa2 2026-10-03T20:04:59+03:00 docs: finalize test infrastructure verification and acceptance
+1a5270b 2026-10-03T15:43:33+03:00 docs: record test infrastructure execution and review evidence
+06f1ca0 2026-10-03T15:35:28+03:00 test: characterize frontend requests and account selection
+64360c5 2026-10-03T15:20:26+03:00 test: cover account and launch request guards safely
+4ba808b 2026-10-03T15:08:52+03:00 test: characterize backend parser and JSON contracts
+b56a7d5 2026-10-03T14:55:32+03:00 docs: plan approved test infrastructure design
+daafa50 2026-10-03T14:43:47+03:00 docs: propose test infrastructure design and classify roadmap
+3c1f2c3 2026-10-03T14:38:31+03:00 chore: record existing project baseline for roadmap work

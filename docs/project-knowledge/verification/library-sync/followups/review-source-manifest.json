@@ -1,0 +1,144 @@
+[
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/LibraryContracts.cs",
+    "bytes": 1523,
+    "sha256": "c521424fd0b6a9f2f024d25f9b6d58077584bfcb92171e7331ca8773424c0e7d"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs",
+    "bytes": 10017,
+    "sha256": "845408904363e475f035cd87b4504f47b635d91bedfbc642451c75f448affed4"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs",
+    "bytes": 17247,
+    "sha256": "dea7fcd189cea6945dfa3a897ade1fdce7e48235e4b0d3040a191d4551359ad4"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/LibrarySyncServices.cs",
+    "bytes": 1418,
+    "sha256": "8adc5e43a65d6859243497ec6ea7e2a2b94275653014fd925d710a9830c1a6ac"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/LibraryHttp.cs",
+    "bytes": 3230,
+    "sha256": "775b95d968c126fef780379894cb27af7efb6d43f8d2a0bc62c9b717b27e0e57"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/SteamLibraryClient.cs",
+    "bytes": 3682,
+    "sha256": "f4772024c54ad3b9202c2da38c4dac6f2a7e05b1f342485aa5f5efea830d6b76"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/EpicLibraryClient.cs",
+    "bytes": 7733,
+    "sha256": "abb39bcb631528757ef227d5f6149c2d328a4fcca977bd54dbb7258dfd5b4c49"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LibrarySync/EaLibraryClient.cs",
+    "bytes": 7717,
+    "sha256": "1aaa32e5bca14b4f3426179c2630b95c20772eaf3080b3e4b82a5447d594d06c"
+  },
+  {
+    "path": "src/PenguinLauncher/Endpoints/LibraryEndpoints.cs",
+    "bytes": 2146,
+    "sha256": "934bd36c2b82150be60188a86675c3b3186328bab51c98f6c31e7148d53c7dcb"
+  },
+  {
+    "path": "src/PenguinLauncher/Endpoints/AccountEndpoints.cs",
+    "bytes": 10630,
+    "sha256": "20d8f26b38ff6bad2551fbfe210145989de4d04d5c1baa2a6048a3e736de7509"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/GameScanner/GameScannerService.cs",
+    "bytes": 5988,
+    "sha256": "240519d8bb2212224415ab708e7f5361cabb0e6a95c515aa588d3f6656f95b92"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/Storage/JsonStorageService.cs",
+    "bytes": 6619,
+    "sha256": "57bf736bccaccded1c25a2a59eefb3ce730237ff5099120a4611e06286d1dfe4"
+  },
+  {
+    "path": "src/PenguinLauncher/Services/LaunchManager/LaunchManagerService.cs",
+    "bytes": 8924,
+    "sha256": "dc4f8b9695885736dd0fceb1fb4bf602bdfa17652b65d9b31705251052c9bfa2"
+  },
+  {
+    "path": "src/PenguinLauncher/Program.cs",
+    "bytes": 10326,
+    "sha256": "cb583bf1269e9d201d5f24be05c089222576e4faed6072202cb102bdf8213bab"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/components/LibrarySyncDialog.tsx",
+    "bytes": 9153,
+    "sha256": "696b64eca6167b0228d9b3a743d8af611d22f0e12370068bbb9171125e649887"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/api/client.ts",
+    "bytes": 5042,
+    "sha256": "8b80e20c7bdbb45130f23b09ecdd19fa73a8d1a7dc01ba8c0c74a323b8e26cd5"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/api/libraryChanges.ts",
+    "bytes": 698,
+    "sha256": "e8b10ff5601c768c4bedfb7c070e82fc94e1f0bbe175a9b16f75c3f9564eadd3"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/api/session.ts",
+    "bytes": 3625,
+    "sha256": "5f281df2941976c79a42f7dcf9f3d0865bd6aebd6e017611a009f582220ed773"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/lib/gameAccounts.ts",
+    "bytes": 1177,
+    "sha256": "7ae8e8b0e9c35f1ec10bbe7e99d958dce4135ab18fda989d88ecaf8210c90793"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryLifecycleTests.cs",
+    "bytes": 34019,
+    "sha256": "0243f5269d65d7f250ae570b5052b6065aafa82173c1b900ff6f3951eff2e423"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryStoreTests.cs",
+    "bytes": 3356,
+    "sha256": "34a18e9275a99497308152df3e22d7da49ded1bfed734a8c5936dd351af40f44"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibrarySecurityTests.cs",
+    "bytes": 9698,
+    "sha256": "d050e839899f21711e7b67a09a8dba9e1ab1ece767270c32c1e3e0d1fb1c170e"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibrarySyncServiceTests.cs",
+    "bytes": 3443,
+    "sha256": "6bdf7b525d0b0166f910eb51c59429d8c2b7047b828e6c6e536b3ac346688550"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryTransactionTests.cs",
+    "bytes": 20676,
+    "sha256": "a8af71cb3a5715cd64e99490fb2c7c198cbbd297b269ce4d395a43993b5cccdb"
+  },
+  {
+    "path": "tests/PenguinLauncher.Tests/LibrarySync/LibraryIntegrationTests.cs",
+    "bytes": 6017,
+    "sha256": "720a405e56da9c29ee8fd9a800ccf2235f0aae6ec4316ab3a9eb72307d559124"
+  },
+  {
+    "path": "src/penguinlauncher-ui/tests/components/LibrarySyncDialog.test.tsx",
+    "bytes": 24329,
+    "sha256": "95581cf4babfc2628d37be083c67f656c37fd343f0de62c0a1e5cf403aa3e568"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/components/AccountsManagerModal.tsx",
+    "bytes": 37592,
+    "sha256": "785b5e4e8cd7e46b383b52e840f457cf46d19223d83d6a83b8a28378d8f81203",
+    "review_form": "integration diff"
+  },
+  {
+    "path": "src/penguinlauncher-ui/src/components/GameLibrary.tsx",
+    "bytes": 24285,
+    "sha256": "ad26f013a60d13fcd2ab656f71532ede13947761c712a297e1ba7b0320a18faf",
+    "review_form": "integration diff"
+  }
+]

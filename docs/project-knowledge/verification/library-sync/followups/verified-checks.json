@@ -1,0 +1,88 @@
+[
+  {
+    "command": [
+      "dotnet",
+      "build",
+      "PenguinLauncher.sln",
+      "-c",
+      "Release",
+      "--no-restore",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+    "started_at_utc": "2026-10-22T08:03:58.701501+00:00",
+    "duration_seconds": 1.547,
+    "exit_code": 0,
+    "log": "backend-build-verified.log"
+  },
+  {
+    "command": [
+      "dotnet",
+      "format",
+      "PenguinLauncher.sln",
+      "--no-restore",
+      "--verify-no-changes",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+    "started_at_utc": "2026-10-22T08:04:00.248589+00:00",
+    "duration_seconds": 5.592,
+    "exit_code": 2,
+    "log": "format-verified.log"
+  },
+  {
+    "command": [
+      "dotnet",
+      "format",
+      "PenguinLauncher.sln",
+      "--no-restore",
+      "--verify-no-changes",
+      "--include",
+      "src/PenguinLauncher/Services/LibrarySync/LibraryStore.cs",
+      "src/PenguinLauncher/Services/Storage/JsonStorageService.cs",
+      "tests/PenguinLauncher.Tests/LibrarySync/LibraryTransactionTests.cs",
+      "src/PenguinLauncher/Services/LibrarySync/LibrarySyncService.cs",
+      "tests/PenguinLauncher.Tests/LibrarySync/LibraryLifecycleTests.cs",
+      "tests/PenguinLauncher.Tests/LibrarySync/LibrarySyncServiceTests.cs",
+      "src/PenguinLauncher/Endpoints/LibraryEndpoints.cs",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+    "started_at_utc": "2026-10-22T08:04:05.841439+00:00",
+    "duration_seconds": 5.278,
+    "exit_code": 0,
+    "log": "format-library-verified.log"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "cwd": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+    "started_at_utc": "2026-10-22T08:04:11.119280+00:00",
+    "duration_seconds": 0.035,
+    "exit_code": 0,
+    "log": "diff-verified.log"
+  },
+  {
+    "command": [
+      "dotnet",
+      "list",
+      "PenguinLauncher.sln",
+      "package",
+      "--vulnerable",
+      "--include-transitive",
+      "--format",
+      "json"
+    ],
+    "cwd": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+    "started_at_utc": "2026-10-22T08:04:11.154395+00:00",
+    "duration_seconds": 1.2,
+    "exit_code": 0,
+    "log": "nuget-audit-verified.json"
+  }
+]

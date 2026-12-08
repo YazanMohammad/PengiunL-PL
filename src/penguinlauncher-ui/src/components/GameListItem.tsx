@@ -3,6 +3,7 @@ import { Play, Info, User, Zap, Download, Users, CheckCircle2 } from 'lucide-rea
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import type { Game, Platform, Account } from '../types';
+import { createAccountIndex, getGameAccounts } from '../lib/gameAccounts';
 
 interface GameListItemProps {
   game: Game;
@@ -31,14 +32,11 @@ export const GameListItem: React.FC<GameListItemProps> = ({ game, onPlay, onDeta
     try {
       await onPlay(game);
     } finally {
-      setTimeout(() => setLaunching(false), 2000);
+      setLaunching(false);
     }
   };
 
-  const owningAccounts = accounts.filter(a =>
-    game.associatedAccountIds.some(aid => aid.toLowerCase() === a.id.toLowerCase()) ||
-    (game.associatedAccountIds.length === 0 && game.platform === a.platform)
-  );
+  const owningAccounts = getGameAccounts(game, createAccountIndex(accounts));
   const singleOwner = owningAccounts.length === 1 ? owningAccounts[0] : null;
   const isMismatch = singleOwner && !singleOwner.isActive;
   const platformInfo = PLATFORM_BADGES[game.platform];

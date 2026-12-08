@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="81139621-d966-45cc-8af0-16eabcea6ddb" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 11:00:27" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T11:00:27.5055654+03:00" queuing="2026-10-22T11:00:27.5055655+03:00" start="2026-10-22T11:00:26.4520593+03:00" finish="2026-10-22T11:00:27.5089195+03:00" />
+  <TestSettings name="default" id="407488f2-3f48-40e8-99b6-e5603b107ced">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_11_00_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="36b12ef1-c58f-405a-bcb2-95b8e25a5e74" testId="52c5eb00-dcb4-41b4-7d56-1bfa975e300f" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: False)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0196868" startTime="2026-10-22T11:00:27.4200878+03:00" endTime="2026-10-22T11:00:27.4328664+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="36b12ef1-c58f-405a-bcb2-95b8e25a5e74">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = True, LastSyncedAtUtc = 10/22/2026 8:00:27 AM +00:00, GameCount = 2 }&#xD;
+Actual:   LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = False, LastSyncedAtUtc = , GameCount = 0 }</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(Boolean pauseBinding) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 478&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8d4fb16d-f1b3-4004-8112-e8b9bb35404a" testId="5f739fb1-b069-2a1b-1f97-b4f43a565b53" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: True)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.1420525" startTime="2026-10-22T11:00:27.2602901+03:00" endTime="2026-10-22T11:00:27.4125163+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d4fb16d-f1b3-4004-8112-e8b9bb35404a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = True, LastSyncedAtUtc = 10/22/2026 8:00:27 AM +00:00, GameCount = 2 }&#xD;
+Actual:   LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = False, LastSyncedAtUtc = , GameCount = 0 }</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(Boolean pauseBinding) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 478&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: True)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="5f739fb1-b069-2a1b-1f97-b4f43a565b53">
+      <Execution id="8d4fb16d-f1b3-4004-8112-e8b9bb35404a" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="StatusOverlappingPublishedReplacementRetriesMixedRead" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: False)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="52c5eb00-dcb4-41b4-7d56-1bfa975e300f">
+      <Execution id="36b12ef1-c58f-405a-bcb2-95b8e25a5e74" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="StatusOverlappingPublishedReplacementRetriesMixedRead" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="52c5eb00-dcb4-41b4-7d56-1bfa975e300f" executionId="36b12ef1-c58f-405a-bcb2-95b8e25a5e74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f739fb1-b069-2a1b-1f97-b4f43a565b53" executionId="8d4fb16d-f1b3-4004-8112-e8b9bb35404a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.27]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.29]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.45]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.45]       Expected: LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = True, LastSyncedAtUtc = 10/22/2026 8:00:27 AM +00:00, GameCount = 2 }&#xD;
+[xUnit.net 00:00:00.45]       Actual:   LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = False, LastSyncedAtUtc = , GameCount = 0 }&#xD;
+[xUnit.net 00:00:00.45]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.45]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(478,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(Boolean pauseBinding)&#xD;
+[xUnit.net 00:00:00.45]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.47]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.47]       Expected: LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = True, LastSyncedAtUtc = 10/22/2026 8:00:27 AM +00:00, GameCount = 2 }&#xD;
+[xUnit.net 00:00:00.47]       Actual:   LibraryStatus { AccountId = steam_a, Platform = Steam, IsLinked = False, LastSyncedAtUtc = , GameCount = 0 }&#xD;
+[xUnit.net 00:00:00.47]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.47]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(478,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(Boolean pauseBinding)&#xD;
+[xUnit.net 00:00:00.47]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.48]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T11:00:27.4140806+03:00">
+        <Text>[xUnit.net 00:00:00.45]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: True) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T11:00:27.4330360+03:00">
+        <Text>[xUnit.net 00:00:00.47]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.StatusOverlappingPublishedReplacementRetriesMixedRead(pauseBinding: False) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

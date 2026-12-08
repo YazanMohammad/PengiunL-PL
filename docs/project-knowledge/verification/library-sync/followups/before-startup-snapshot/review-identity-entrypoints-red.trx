@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="01d30282-7eae-4339-8f2b-5593c5bfd2c0" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 06:06:16" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T06:06:16.5273557+03:00" queuing="2026-10-22T06:06:16.5273559+03:00" start="2026-10-22T06:06:15.6784653+03:00" finish="2026-10-22T06:06:16.5306206+03:00" />
+  <TestSettings name="default" id="761c5c87-1cb1-4f6a-8732-7db0567fe0e4">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_06_06_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5b7b32b6-5b41-4541-b389-7b5b4fc07abd" testId="19a63f19-ca18-b9eb-d1e4-a3a757cd185d" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0188513" startTime="2026-10-22T06:06:16.4344630+03:00" endTime="2026-10-22T06:06:16.4534991+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b7b32b6-5b41-4541-b389-7b5b4fc07abd">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.False() Failure&#xD;
+Expected: False&#xD;
+Actual:   True</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 400&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a0fc0158-8bbd-446c-bc04-7bc6648c73ae" testId="52b44b5d-0212-768b-93e3-90181960ba26" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;status&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0229592" startTime="2026-10-22T06:06:16.4139519+03:00" endTime="2026-10-22T06:06:16.4335617+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0fc0158-8bbd-446c-bc04-7bc6648c73ae" />
+    <UnitTestResult executionId="960ec26e-b454-4d64-92ef-9c26a3a7bd36" testId="a32dd472-59bf-0714-af31-c08cab12affb" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;unsupported-platform&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0234529" startTime="2026-10-22T06:06:16.3417815+03:00" endTime="2026-10-22T06:06:16.3651002+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="960ec26e-b454-4d64-92ef-9c26a3a7bd36" />
+    <UnitTestResult executionId="e7b14342-fa9d-4360-9698-fd37a1cbf393" testId="d71228d3-9a3c-548f-6d58-d741ff32d5fa" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;overlay&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0210575" startTime="2026-10-22T06:06:16.3250461+03:00" endTime="2026-10-22T06:06:16.3414140+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7b14342-fa9d-4360-9698-fd37a1cbf393" />
+    <UnitTestResult executionId="5bf47533-515c-42a8-b68b-1dbe40cf10fc" testId="352cfca3-516a-1f33-f38c-a0f6066ba3bf" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;sync&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0222639" startTime="2026-10-22T06:06:16.3651697+03:00" endTime="2026-10-22T06:06:16.3875908+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5bf47533-515c-42a8-b68b-1dbe40cf10fc" />
+    <UnitTestResult executionId="1fd010ca-445b-46aa-a5ee-b8f8f63acfb8" testId="3edb40ba-5f3a-7174-0641-00465d313ae4" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;replacement-failure&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0937210" startTime="2026-10-22T06:06:16.2195632+03:00" endTime="2026-10-22T06:06:16.3195449+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1fd010ca-445b-46aa-a5ee-b8f8f63acfb8" />
+    <UnitTestResult executionId="e0000e85-c1f9-4da5-924e-87522ec6fd2b" testId="4968d4bd-c4b9-fb09-673d-da4328b20c7b" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;link-info&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0169452" startTime="2026-10-22T06:06:16.3876556+03:00" endTime="2026-10-22T06:06:16.4109589+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0000e85-c1f9-4da5-924e-87522ec6fd2b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Null() Failure: Value is not null&#xD;
+Expected: null&#xD;
+Actual:   "38b93d62f2c742bf9212948a756178ff"</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(String observation) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 375&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;status&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="52b44b5d-0212-768b-93e3-90181960ba26">
+      <Execution id="a0fc0158-8bbd-446c-bc04-7bc6648c73ae" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;sync&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="352cfca3-516a-1f33-f38c-a0f6066ba3bf">
+      <Execution id="5bf47533-515c-42a8-b68b-1dbe40cf10fc" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;replacement-failure&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="3edb40ba-5f3a-7174-0641-00465d313ae4">
+      <Execution id="1fd010ca-445b-46aa-a5ee-b8f8f63acfb8" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;unsupported-platform&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="a32dd472-59bf-0714-af31-c08cab12affb">
+      <Execution id="960ec26e-b454-4d64-92ef-9c26a3a7bd36" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;overlay&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="d71228d3-9a3c-548f-6d58-d741ff32d5fa">
+      <Execution id="e7b14342-fa9d-4360-9698-fd37a1cbf393" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: &quot;link-info&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="4968d4bd-c4b9-fb09-673d-da4328b20c7b">
+      <Execution id="e0000e85-c1f9-4da5-924e-87522ec6fd2b" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityChangeCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="19a63f19-ca18-b9eb-d1e4-a3a757cd185d">
+      <Execution id="5b7b32b6-5b41-4541-b389-7b5b4fc07abd" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="19a63f19-ca18-b9eb-d1e4-a3a757cd185d" executionId="5b7b32b6-5b41-4541-b389-7b5b4fc07abd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52b44b5d-0212-768b-93e3-90181960ba26" executionId="a0fc0158-8bbd-446c-bc04-7bc6648c73ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a32dd472-59bf-0714-af31-c08cab12affb" executionId="960ec26e-b454-4d64-92ef-9c26a3a7bd36" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d71228d3-9a3c-548f-6d58-d741ff32d5fa" executionId="e7b14342-fa9d-4360-9698-fd37a1cbf393" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="352cfca3-516a-1f33-f38c-a0f6066ba3bf" executionId="5bf47533-515c-42a8-b68b-1dbe40cf10fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3edb40ba-5f3a-7174-0641-00465d313ae4" executionId="1fd010ca-445b-46aa-a5ee-b8f8f63acfb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4968d4bd-c4b9-fb09-673d-da4328b20c7b" executionId="e0000e85-c1f9-4da5-924e-87522ec6fd2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="5" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.37]       Assert.Null() Failure: Value is not null&#xD;
+[xUnit.net 00:00:00.37]       Expected: null&#xD;
+[xUnit.net 00:00:00.37]       Actual:   "38b93d62f2c742bf9212948a756178ff"&#xD;
+[xUnit.net 00:00:00.37]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.37]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(375,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(String observation)&#xD;
+[xUnit.net 00:00:00.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.41]       Assert.False() Failure&#xD;
+[xUnit.net 00:00:00.41]       Expected: False&#xD;
+[xUnit.net 00:00:00.41]       Actual:   True&#xD;
+[xUnit.net 00:00:00.41]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.41]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(400,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay()&#xD;
+[xUnit.net 00:00:00.41]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.41]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:06:16.4126253+03:00">
+        <Text>[xUnit.net 00:00:00.37]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityChangeCannotBeUndoneByStaleStateReplay(observation: "link-info") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:06:16.4537574+03:00">
+        <Text>[xUnit.net 00:00:00.41]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.IdentityChangeObservedDuringFetchCannotBeUndoneByStaleStateReplay [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

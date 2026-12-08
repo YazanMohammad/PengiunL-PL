@@ -112,6 +112,11 @@ describe('authenticated API request contract', () => {
   const account = { id: 'account-a', displayName: 'Alice', platform: 'Steam', platformUserId: 'synthetic-alice', isActive: true, sessionBackupPath: null, lastLogin: null };
   const game = { id: 'game-a', name: 'Synthetic Game', platform: 'Steam', installPath: '/synthetic', launchUri: null, coverImageUrl: null, backgroundImageUrl: null, associatedAccountIds: [], platformGameId: 'synthetic-game', isInstalled: true };
   it.each([
+    { name: 'getLibraryStatuses', call: () => api.getLibraryStatuses(), url: '/api/libraries/status', method: undefined, body: undefined, value: [{ accountId: 'account-a', platform: 'Steam', isLinked: false, lastSyncedAtUtc: null, gameCount: 0 }] },
+    { name: 'getLibraryLinkInfo', call: () => api.getLibraryLinkInfo('account /a'), url: '/api/libraries/account%20%2Fa/link-info', method: undefined, body: undefined, value: { authorizationUrl: null, credentialLabel: 'API key', instructions: 'Use your key.' } },
+    { name: 'linkLibrary', call: () => api.linkLibrary('account /a', 'synthetic-secret'), url: '/api/libraries/account%20%2Fa/link', method: 'POST', body: '{"credential":"synthetic-secret"}', value: {} },
+    { name: 'syncLibrary', call: () => api.syncLibrary('account /a'), url: '/api/libraries/account%20%2Fa/sync', method: 'POST', body: undefined, value: {} },
+    { name: 'unlinkLibrary', call: () => api.unlinkLibrary('account /a'), url: '/api/libraries/account%20%2Fa/link', method: 'DELETE', body: undefined, value: {} },
     { name: 'getSystemInfo', call: () => api.getSystemInfo(), url: '/api/system/info', method: undefined, body: undefined, value: { os: 'Synthetic', isWindows: true, isLinux: false, machineName: 'synthetic', framework: 'synthetic', architecture: 'X64' } },
     { name: 'getGames', call: () => api.getGames(), url: '/api/games?rescan=false', method: undefined, body: undefined, value: [game] },
     { name: 'scanGames', call: () => api.scanGames(), url: '/api/games/scan', method: 'POST', body: undefined, value: [game] },
@@ -170,6 +175,25 @@ function deferred<T>() {
 }
 
 describe('request session generations', () => {
+  it.each([
+    () => api.getLibraryStatuses(),
+    () => api.getLibraryLinkInfo('account-a'),
+    () => api.linkLibrary('account-a', 'synthetic-secret'),
+    () => api.syncLibrary('account-a'),
+    () => api.unlinkLibrary('account-a'),
+  ])('library requests use the secret-free 401 gate without decoding or retry', async call => {
+    const response = new Response('{"error":"synthetic-secret"}', { status: 401 });
+    const decode = vi.spyOn(response, 'json');
+    const read = vi.spyOn(response, 'text');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response);
+    await expect(call()).rejects.toThrow('Authentication required.');
+    expect(decode).not.toHaveBeenCalled();
+    expect(read).not.toHaveBeenCalled();
+    expect(apiSession.getCredential()).toBeNull();
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    await expect(call()).rejects.toThrow('Authentication required.');
+    expect(fetchSpy).toHaveBeenCalledOnce();
+  });
   it('401 clears the session and owned key, notifies once, never retries, and rejects concurrent success', async () => {
     const pending = deferred<Response>();
     const denied = deferred<Response>();

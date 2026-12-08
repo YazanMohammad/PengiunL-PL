@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useId } from 'react';
+import React, { useState, useMemo, useId, useEffect, useSyncExternalStore } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -24,7 +24,11 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { Account, Platform, Game } from '../types';
-import { api } from '../api/client';
+import { api, type LibraryStatus } from '../api/client';
+import { apiSession } from '../api/session';
+import { libraryChanges } from '../api/libraryChanges';
+import { LibrarySyncDialog } from './LibrarySyncDialog';
+import { createAccountIndex, getGameAccounts } from '../lib/gameAccounts';
 
 interface AccountsManagerModalProps {
   open: boolean;
@@ -33,6 +37,7 @@ interface AccountsManagerModalProps {
   games?: Game[];
   onSwapAccount: (account: Account) => Promise<void>;
   onRefresh: () => void;
+  onLibraryRefresh?: () => void;
   swappingAccountId: string | null;
   onViewAccountGames?: (accountId: string) => void;
 }
@@ -44,6 +49,7 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
   games = [],
   onSwapAccount,
   onRefresh,
+  onLibraryRefresh,
   swappingAccountId,
   onViewAccountGames,
 }) => {
@@ -51,6 +57,36 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
   const [activeTab, setActiveTab] = useState<Platform | 'All'>('All');
   const [statusMessage, setStatusMessage] = useState<{ text: string; isError?: boolean; action?: string } | null>(null);
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const session = useSyncExternalStore(apiSession.subscribe, apiSession.getSnapshot);
+  const externalLibraryRevision = useSyncExternalStore(libraryChanges.subscribe, libraryChanges.getSnapshot);
+  const [libraryStatuses, setLibraryStatuses] = useState<LibraryStatus[]>([]);
+  const [libraryLoading, setLibraryLoading] = useState(true);
+  const [libraryError, setLibraryError] = useState(false);
+  const [libraryRevision, setLibraryRevision] = useState(0);
+  const [libraryAccountId, setLibraryAccountId] = useState<string | null>(null);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  const libraryAccount = accounts.find(account => account.id === libraryAccountId);
+
+  useEffect(() => {
+    if (!open || !session.connected || !accounts.some(account => ['Steam', 'Epic', 'EA'].includes(account.platform))) return;
+    let active = true;
+    const current = () => active && apiSession.getSnapshot().generation === session.generation;
+    setLibraryLoading(true);
+    setLibraryError(false);
+    api.getLibraryStatuses().then(statuses => {
+      if (current()) setLibraryStatuses(statuses);
+    }).catch(() => {
+      if (current()) setLibraryError(true);
+    }).finally(() => {
+      if (current()) setLibraryLoading(false);
+    });
+    return () => { active = false; };
+  }, [open, accounts, session, libraryRevision, externalLibraryRevision]);
+
+  const refreshLibrary = () => {
+    (onLibraryRefresh ?? onRefresh)();
+    setLibraryRevision(value => value + 1);
+  };
 
   // Sub-dialogs state
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -89,6 +125,20 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
     if (activeTab === 'All') return accounts;
     return accounts.filter((a) => a.platform === activeTab);
   }, [accounts, activeTab]);
+
+  // Resolve ownership once, rather than scanning every game for each row.
+  const gamesByAccount = useMemo(() => {
+    const index = createAccountIndex(accounts);
+    const ownedGames = new Map<Account, Game[]>();
+    for (const game of games) {
+      for (const owner of getGameAccounts(game, index)) {
+        const library = ownedGames.get(owner);
+        if (library) library.push(game);
+        else ownedGames.set(owner, [game]);
+      }
+    }
+    return ownedGames;
+  }, [games, accounts]);
 
   // Handle Add Account
   const handleAddSubmit = async (e: React.FormEvent) => {
@@ -334,6 +384,10 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
           </div>
 
           {/* Accounts List Container with Clean Fluid Scroll */}
+          {libraryError && <div role="alert" className="text-sm text-red-300">
+            Unable to load library status. Please try again.
+            <Button variant="ghost" size="sm" onClick={() => setLibraryRevision(value => value + 1)}>Retry library status</Button>
+          </div>}
           <div className="flex-1 min-h-0 space-y-2.5 my-3 overflow-y-auto pr-1.5 shrink-0 sm:shrink">
             {displayedAccounts.length === 0 ? (
               <div className="p-8 text-center border border-dashed border-border rounded-lg bg-background">
@@ -351,14 +405,7 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
               displayedAccounts.map((account) => {
                 const isSwapping = swappingAccountId === account.id;
 
-                // Compute games for this specific account
-                const accountGames = games.filter(
-                  (g) =>
-                    g.associatedAccountIds.some(
-                      (aid) => aid.toLowerCase() === account.id.toLowerCase()
-                    ) ||
-                    (g.associatedAccountIds.length === 0 && g.platform === account.platform)
-                );
+                const accountGames = gamesByAccount.get(account) ?? [];
 
                 return (
                   <div
@@ -435,7 +482,17 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
+                      {['Steam', 'Epic', 'EA'].includes(account.platform) && <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-8 text-xs rounded-lg"
+                        disabled={libraryLoading || libraryError || !session.connected || busyAction !== null || isSwapping}
+                        aria-label={`${libraryStatuses.some(status => status.accountId === account.id && status.isLinked) ? 'Sync' : 'Link'} library for ${account.displayName}`}
+                        onClick={() => { setLibraryAccountId(account.id); setLibraryOpen(true); }}
+                      >
+                        {libraryStatuses.some(status => status.accountId === account.id && status.isLinked) ? 'Sync library' : 'Link library'}
+                      </Button>}
                       {/* Rename Button */}
                       <Button
                         size="sm"
@@ -513,6 +570,13 @@ export const AccountsManagerModal: React.FC<AccountsManagerModalProps> = ({
           </div>
         </DialogContent>
       </Dialog>
+
+      {libraryAccount && <LibrarySyncDialog
+        account={libraryAccount}
+        open={open && libraryOpen}
+        onOpenChange={setLibraryOpen}
+        onRefresh={refreshLibrary}
+      />}
 
       {/* ───────────────────────────────────────────────────────────── */}
       {/* 1. Add Profile Dialog */}

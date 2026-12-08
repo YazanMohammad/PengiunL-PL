@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bed4a77b-4a02-4a9e-9d91-807d3bd7a4c8" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:34:18" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:34:18.3576118+03:00" queuing="2026-10-22T00:34:18.3576119+03:00" start="2026-10-22T00:34:17.6022941+03:00" finish="2026-10-22T00:34:18.3610877+03:00" />
+  <TestSettings name="default" id="1e82cf95-56fa-4ca0-b78f-5b94d5fd238c">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_34_18" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c9564eb2-36b9-4b5a-808e-00a39ab7dc88" testId="481c44a9-4a1d-3311-6a11-a4e542527008" testName="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0158819" startTime="2026-10-22T00:34:18.2733861+03:00" endTime="2026-10-22T00:34:18.2803653+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9564eb2-36b9-4b5a-808e-00a39ab7dc88">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs:line 35&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9006a415-98c1-44ec-95af-11e375e1682d" testId="246d8ce4-3024-4072-6adb-d20b15f02354" testName="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus" computerName="DESKTOP-GE9SQF9" duration="00:00:00.1851054" startTime="2026-10-22T00:34:18.0660713+03:00" endTime="2026-10-22T00:34:18.2631195+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9006a415-98c1-44ec-95af-11e375e1682d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs:line 60&#xD;
+   at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs:line 71&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="481c44a9-4a1d-3311-6a11-a4e542527008">
+      <Execution id="c9564eb2-36b9-4b5a-808e-00a39ab7dc88" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests" name="CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="246d8ce4-3024-4072-6adb-d20b15f02354">
+      <Execution id="9006a415-98c1-44ec-95af-11e375e1682d" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests" name="RealLibraryRoutesLinkAndReturnOnlyPublicStatus" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="481c44a9-4a1d-3311-6a11-a4e542527008" executionId="c9564eb2-36b9-4b5a-808e-00a39ab7dc88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="246d8ce4-3024-4072-6adb-d20b15f02354" executionId="9006a415-98c1-44ec-95af-11e375e1682d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.13]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.15]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.36]       Assert.NotNull() Failure: Value is null&#xD;
+[xUnit.net 00:00:00.36]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.36]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs(60,0): at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus()&#xD;
+[xUnit.net 00:00:00.36]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs(71,0): at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus()&#xD;
+[xUnit.net 00:00:00.36]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.38]       Assert.NotNull() Failure: Value is null&#xD;
+[xUnit.net 00:00:00.38]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.38]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryIntegrationTests.cs(35,0): at PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles()&#xD;
+[xUnit.net 00:00:00.38]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.38]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:34:18.2648141+03:00">
+        <Text>[xUnit.net 00:00:00.36]     PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.RealLibraryRoutesLinkAndReturnOnlyPublicStatus [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:34:18.2805226+03:00">
+        <Text>[xUnit.net 00:00:00.38]     PenguinLauncher.Tests.LibrarySync.LibraryIntegrationTests.CachedGameReadsOverlayLinkedLibraryWithoutScanningVendorFiles [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

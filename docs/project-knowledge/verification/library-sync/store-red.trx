@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ad8f7208-a1f4-45f3-828f-ce6143e2e93d" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:23:51" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:23:51.7247042+03:00" queuing="2026-10-22T00:23:51.7247043+03:00" start="2026-10-22T00:23:50.6592406+03:00" finish="2026-10-22T00:23:51.7292977+03:00" />
+  <TestSettings name="default" id="56df8f80-0f80-4766-90e5-ad332e72075a">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_23_51" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="bd0f5d8d-50b9-425e-b778-d1f537cbb356" testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" testName="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0744528" startTime="2026-10-22T00:23:51.5481963+03:00" endTime="2026-10-22T00:23:51.6329555+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bd0f5d8d-50b9-425e-b778-d1f537cbb356">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.NotNull() Failure: Value is null</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryStoreTests.cs:line 16&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd">
+      <Execution id="bd0f5d8d-50b9-425e-b778-d1f537cbb356" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests" name="CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" executionId="bd0f5d8d-50b9-425e-b778-d1f537cbb356" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.30]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.38]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.39]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.49]       Assert.NotNull() Failure: Value is null&#xD;
+[xUnit.net 00:00:00.49]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.49]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryStoreTests.cs(16,0): at PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets()&#xD;
+[xUnit.net 00:00:00.49]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.50]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:23:51.6348639+03:00">
+        <Text>[xUnit.net 00:00:00.49]     PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

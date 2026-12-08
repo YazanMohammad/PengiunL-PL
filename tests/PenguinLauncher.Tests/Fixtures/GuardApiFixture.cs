@@ -54,7 +54,7 @@ public sealed class GuardApiFixture : IAsyncDisposable
         var swapper = new RejectingAccountSwapper();
         var accounts = new AccountSwapperService([swapper], NullLogger<AccountSwapperService>.Instance);
         var scanner = new GameScannerService([], accounts, storage, NullLogger<GameScannerService>.Instance);
-        var launcher = new LaunchManagerService(scanner, accounts, storage, NullLogger<LaunchManagerService>.Instance);
+        var launcher = new LaunchManagerService(scanner, accounts, NullLogger<LaunchManagerService>.Instance);
         builder.Services.AddSingleton(storage);
         builder.Services.AddSingleton(accounts);
         builder.Services.AddSingleton(scanner);

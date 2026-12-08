@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "audit",
+    "--json",
+    "--fetch-retries=0",
+    "--fetch-timeout=30000"
+  ],
+  "exit_code": 1,
+  "log": "npm-audit-current.json"
+}

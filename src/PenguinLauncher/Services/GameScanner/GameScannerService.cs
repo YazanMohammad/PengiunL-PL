@@ -1,6 +1,7 @@
 using PenguinLauncher.Models;
 using PenguinLauncher.Services.AccountSwapper;
 using PenguinLauncher.Services.Storage;
+using PenguinLauncher.Services.LibrarySync;
 
 namespace PenguinLauncher.Services.GameScanner;
 
@@ -10,21 +11,25 @@ namespace PenguinLauncher.Services.GameScanner;
 /// </summary>
 public class GameScannerService
 {
+    public const int CurrentLibraryOwnershipVersion = 1;
     private readonly IEnumerable<IGameScanner> _scanners;
     private readonly AccountSwapperService _accountSwapper;
     private readonly JsonStorageService _storage;
     private readonly ILogger<GameScannerService> _logger;
+    private readonly LibrarySyncService? _libraries;
 
     public GameScannerService(
         IEnumerable<IGameScanner> scanners,
         AccountSwapperService accountSwapper,
         JsonStorageService storage,
-        ILogger<GameScannerService> logger)
+        ILogger<GameScannerService> logger,
+        LibrarySyncService? libraries = null)
     {
         _scanners = scanners;
         _accountSwapper = accountSwapper;
         _storage = storage;
         _logger = logger;
+        _libraries = libraries;
     }
 
     /// <summary>
@@ -89,52 +94,32 @@ public class GameScannerService
         var accounts = await _accountSwapper.GetAllAccountsAsync();
         state.Accounts = accounts;
 
-        foreach (var game in gamesDict.Values)
-        {
-            // Apply explicit user mappings first
-            if (existingMappings.TryGetValue(game.Id, out var accountId))
-            {
-                if (!game.AssociatedAccountIds.Contains(accountId, StringComparer.OrdinalIgnoreCase))
-                {
-                    game.AssociatedAccountIds.Add(accountId);
-                }
-            }
+        var accountsByPlatform = accounts.GroupBy(account => account.Platform).ToDictionary(
+            group => group.Key,
+            group => group.GroupBy(account => account.Id, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(owners => owners.Key, owners => owners.First().Id, StringComparer.OrdinalIgnoreCase));
 
-            // For non-Steam platforms (Epic, EA, Riot), all games detected for that platform
-            // belong to the available account(s) on that platform
-            if (game.Platform != Platform.Steam)
-            {
-                var platformAccounts = accounts.Where(a => a.Platform == game.Platform).Select(a => a.Id);
-                foreach (var pAccId in platformAccounts)
-                {
-                    if (!game.AssociatedAccountIds.Contains(pAccId, StringComparer.OrdinalIgnoreCase))
-                    {
-                        game.AssociatedAccountIds.Add(pAccId);
-                    }
-                }
-            }
-            else
-            {
-                // For Steam: if game has no associated accounts at all (e.g. unmapped),
-                // associate with the active Steam account so it shows in the active account library
-                if (game.AssociatedAccountIds.Count == 0)
-                {
-                    var activeSteam = accounts.FirstOrDefault(a => a.Platform == Platform.Steam && a.IsActive)
-                                   ?? accounts.FirstOrDefault(a => a.Platform == Platform.Steam);
-                    if (activeSteam != null)
-                    {
-                        game.AssociatedAccountIds.Add(activeSteam.Id);
-                    }
-                }
-            }
+        foreach (var game in gamesDict.Values.ToList())
+        {
+            var candidates = new HashSet<string>(game.AssociatedAccountIds, StringComparer.OrdinalIgnoreCase);
+            if (existingMappings.TryGetValue(game.Id, out var accountId))
+                candidates.Add(accountId);
+
+            var owners = accountsByPlatform.TryGetValue(game.Platform, out var platformAccounts)
+                ? candidates.Where(platformAccounts.ContainsKey).Select(id => platformAccounts[id]).ToList()
+                : new List<string>();
+
+            // Installation and active-session status do not establish ownership.
+            gamesDict[game.Id] = game with { AssociatedAccountIds = owners };
         }
 
         var allGames = gamesDict.Values.ToList();
         state.Games = allGames;
         state.LastScan = DateTime.UtcNow;
+        state.LibraryOwnershipVersion = CurrentLibraryOwnershipVersion;
         await _storage.SaveAsync(state);
 
-        return allGames;
+        return _libraries is null ? allGames : await _libraries.ApplyAsync(allGames, accounts);
     }
 
     /// <summary>
@@ -145,8 +130,9 @@ public class GameScannerService
         if (!forceRescan)
         {
             var state = await _storage.LoadAsync();
-            if (state.Games.Count > 0)
-                return state.Games;
+            if (state.LibraryOwnershipVersion == CurrentLibraryOwnershipVersion &&
+                (state.Games.Count > 0 || state.LastScan != DateTime.MinValue))
+                return _libraries is null ? state.Games : await _libraries.ApplyAsync(state.Games, state.Accounts);
         }
 
         return await ScanAllAsync();

@@ -1,0 +1,11 @@
+OpenAI Codex v0.160.0
+--------
+workdir: C:\Users\Yzn\Desktop\project\PengiunL-PL
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a16293-9d70-75a0-a954-aabd673c3d70
+--------

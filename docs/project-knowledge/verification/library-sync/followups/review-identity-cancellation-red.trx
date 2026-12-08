@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="42e67c13-f1de-4b43-86e3-5e939eafafb6" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 06:08:04" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T06:08:04.8122800+03:00" queuing="2026-10-22T06:08:04.8122801+03:00" start="2026-10-22T06:08:04.1403474+03:00" finish="2026-10-22T06:08:04.8155559+03:00" />
+  <TestSettings name="default" id="e95af3bb-08c2-436b-90e2-8f0c280a600d">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_06_08_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="3a7388f3-9c8a-452a-b09b-b090dc9f2e45" testId="98e6b0b4-e5e4-c679-0ed4-0b0bd3703567" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityRevocationCompletesDespiteRequestCancellation" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0811912" startTime="2026-10-22T06:08:04.6401673+03:00" endTime="2026-10-22T06:08:04.7356856+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a7388f3-9c8a-452a-b09b-b090dc9f2e45">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Threading.Tasks.TaskCanceledException : A task was canceled.</Message>
+          <StackTrace>   at PenguinLauncher.Services.LibrarySync.LibrarySyncService.ReadForAccountAsync(Account account, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs:line 33&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibrarySyncService.GetStatusesAsync(CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs:line 64&#xD;
+   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityRevocationCompletesDespiteRequestCancellation() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 402&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityRevocationCompletesDespiteRequestCancellation" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="98e6b0b4-e5e4-c679-0ed4-0b0bd3703567">
+      <Execution id="3a7388f3-9c8a-452a-b09b-b090dc9f2e45" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="ObservedIdentityRevocationCompletesDespiteRequestCancellation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="98e6b0b4-e5e4-c679-0ed4-0b0bd3703567" executionId="3a7388f3-9c8a-452a-b09b-b090dc9f2e45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.12]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.25]       System.Threading.Tasks.TaskCanceledException : A task was canceled.&#xD;
+[xUnit.net 00:00:00.25]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.25]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs(33,0): at PenguinLauncher.Services.LibrarySync.LibrarySyncService.ReadForAccountAsync(Account account, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.25]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs(64,0): at PenguinLauncher.Services.LibrarySync.LibrarySyncService.GetStatusesAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.25]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(402,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityRevocationCompletesDespiteRequestCancellation()&#xD;
+[xUnit.net 00:00:00.25]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.26]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:08:04.7373079+03:00">
+        <Text>[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.ObservedIdentityRevocationCompletesDespiteRequestCancellation [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

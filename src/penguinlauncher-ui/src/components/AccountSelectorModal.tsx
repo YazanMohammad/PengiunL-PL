@@ -13,12 +13,14 @@ import type { ConflictInfo, Account } from '../types';
 
 interface AccountSelectorModalProps {
   conflict: ConflictInfo | null;
+  action?: 'play' | 'install';
   onSelect: (account: Account) => void;
   onCancel: () => void;
 }
 
 export const AccountSelectorModal: React.FC<AccountSelectorModalProps> = ({
   conflict,
+  action = 'play',
   onSelect,
   onCancel,
 }) => {
@@ -37,13 +39,18 @@ export const AccountSelectorModal: React.FC<AccountSelectorModalProps> = ({
             </DialogTitle>
           </div>
           <DialogDescription className="text-xs text-muted-foreground">
-            Multiple launcher profiles own <span className="font-semibold text-foreground">{conflict.gameName}</span>.
-            Select the profile you want to authenticate for this session.
+            Choose a launcher profile for <span className="font-semibold text-foreground">{conflict.gameName}</span> before {action === 'install' ? 'installing' : 'playing'}.
+            The selected profile will be used for this session.
           </DialogDescription>
         </DialogHeader>
 
         {/* Account Selection Cards */}
         <div className="space-y-2.5 my-3">
+          {conflict.availableAccounts.length === 0 && (
+            <p role="alert" className="text-xs text-muted-foreground">
+              Ownership not detected for an available profile. Close this dialog and rescan the library before trying again.
+            </p>
+          )}
           {conflict.availableAccounts.map((account) => (
             <div
               key={account.id}
@@ -84,7 +91,7 @@ export const AccountSelectorModal: React.FC<AccountSelectorModalProps> = ({
                 }}
                 className="h-8 text-xs font-semibold gap-1.5 rounded-lg shrink-0"
               >
-                <span>{account.isActive ? 'Launch' : 'Switch & Play'}</span>
+                <span>{action === 'install' ? (account.isActive ? 'Install' : 'Switch & Install') : (account.isActive ? 'Launch' : 'Switch & Play')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </div>

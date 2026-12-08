@@ -1,0 +1,1919 @@
+{
+  "root": "C:\\Users\\Yzn\\Desktop\\project\\PengiunL-PL",
+  "captured": "2026-10-14T09:03:54.333186+03:00",
+  "head": "c0c2de3e173683822e872d1e18315db8d00d437f",
+  "entries": [
+    {
+      "path": ".gitignore",
+      "tracked": true,
+      "bytes": 295,
+      "lines": 19,
+      "sha256": "28510fa29d0b87652cd7e323caccf29dccace1f86a840e72af17971598b0e770",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "IDEA.md",
+      "tracked": false,
+      "bytes": 21307,
+      "lines": 271,
+      "sha256": "13b31081f16de1909b1fe9a9f968d4b358e75e283a31cfb214cf9f9524b86e03",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "PenguinLauncher.sln",
+      "tracked": true,
+      "bytes": 1446,
+      "lines": 24,
+      "sha256": "d38b2e62d9737e531d4b86b4025114999ebd69450abdcd3d8521029734d94704",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "README.md",
+      "tracked": true,
+      "bytes": 21578,
+      "lines": 271,
+      "sha256": "c30f7384eb530cb06f674a63288745a92e8ee1ac9e2fdb2e9c8a591e7566c9a9",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/development-api.md",
+      "tracked": true,
+      "bytes": 5701,
+      "lines": 106,
+      "sha256": "351abd32005b5760d41f1a2bf23deb6741f6101e087147443108554f4b65a9c5",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/releases/v0.1.0.md",
+      "tracked": true,
+      "bytes": 2983,
+      "lines": 35,
+      "sha256": "f653334be8ad96de08044cba5ab46347d63f4126aaca694febf5a8834bffd38c",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-03-api-caller-boundary.md",
+      "tracked": true,
+      "bytes": 33074,
+      "lines": 516,
+      "sha256": "9d2e5a34236481cf7bab04a7479c4a827a8aefed05593628ee876076be169bff",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-03-test-infrastructure.md",
+      "tracked": true,
+      "bytes": 20231,
+      "lines": 143,
+      "sha256": "c41b57d3169ad9ea112b2cb1990f210e5d5f533120d9c4f6e29b09c74252b70e",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-04-minimal-dark-ui.md",
+      "tracked": true,
+      "bytes": 9539,
+      "lines": 75,
+      "sha256": "13aa2146bab8a53fea2cec4e7d8da122882cce1b04435f8e130ae14a28d410aa",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/2026-10-03-api-caller-boundary.md",
+      "tracked": true,
+      "bytes": 11897,
+      "lines": 193,
+      "sha256": "c58cdc0575460e81b19cacf2264e7a0af8f9dd820c2859755d345ab4756ef404",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/2026-10-03-test-infrastructure.md",
+      "tracked": true,
+      "bytes": 12100,
+      "lines": 171,
+      "sha256": "9255b72b648802daff5a723c01dd906861513711992ba06983970f2864de9a86",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/2026-10-04-minimal-dark-ui.md",
+      "tracked": true,
+      "bytes": 10637,
+      "lines": 74,
+      "sha256": "cb664e42a036b5c7265d8fa9baa397cc2f68a5c1fedadd81484c9b4ec1e88ef3",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-cors-green.md",
+      "tracked": true,
+      "bytes": 1418,
+      "lines": 19,
+      "sha256": "47fedc7a67a947ad4058d1e7dc5deed33b6d97abda941bb17da72489157c056f",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-cors-red.md",
+      "tracked": true,
+      "bytes": 4299,
+      "lines": 40,
+      "sha256": "1e392b722f87226c371dba5e0c21fb156e55f6020d90b2df9f0e731d1845f48a",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-disposal-green.md",
+      "tracked": true,
+      "bytes": 5651,
+      "lines": 66,
+      "sha256": "aa2e9c60cb0742fa1c40ecd205bbe65ed41fe39e5d2d548532a05c09e6e624b8",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-disposal-red.md",
+      "tracked": true,
+      "bytes": 4251,
+      "lines": 49,
+      "sha256": "51f242d647b8640f7d1280d9987bff35f0d6a97b7ed42e63ac5a06e44756ca46",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-html-drift.md",
+      "tracked": true,
+      "bytes": 1534,
+      "lines": 18,
+      "sha256": "b3451ae3cff3075a79425bd61011aef227906a4bdddf51d47b59662b4762ec54",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-backend-tests.md",
+      "tracked": true,
+      "bytes": 990,
+      "lines": 17,
+      "sha256": "5c09b4ddee5164ab11342b9df7ce7e73bd88c6272995bcdb1cef3753ed65d0ed",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-diff-check.md",
+      "tracked": true,
+      "bytes": 2704,
+      "lines": 44,
+      "sha256": "6e45618f18450291f0cb3fa3b4d3528d10231f3f52f47c9277d36d8e6d1dd7af",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-dotnet-audit.md",
+      "tracked": true,
+      "bytes": 595,
+      "lines": 17,
+      "sha256": "20549dcdd184c2eb8a5f33ce2d1d3f7a764563d15cb9c5626661aa7aca7d5c2e",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-format.md",
+      "tracked": true,
+      "bytes": 49878,
+      "lines": 174,
+      "sha256": "228dd4bfcc16acf2ec69f7587bc0d68df9cc3bcb2e2dd3ab57f58b025f9557e4",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-npm-audit.md",
+      "tracked": true,
+      "bytes": 8059,
+      "lines": 316,
+      "sha256": "4bef506465309ba6f33710ae11a211f9e797b2646884bcd1dc3280b73586a772",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-npm-inventory.md",
+      "tracked": true,
+      "bytes": 31531,
+      "lines": 668,
+      "sha256": "b75d672b6dfcf930bfaae2ed7205439f69552cf211a4335f3d9e429944f4e596",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-release-build.md",
+      "tracked": true,
+      "bytes": 668,
+      "lines": 17,
+      "sha256": "5339b44b4e1c51e4a25c321977cf9b669f9d2f4d5772e1c3016fddd51453b1c0",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-ui-build.md",
+      "tracked": true,
+      "bytes": 674,
+      "lines": 22,
+      "sha256": "5c94393b9ec223d865450d82cc245bcc1b4598067aa0a87a40ae8a1614283a32",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-ui-tests.md",
+      "tracked": true,
+      "bytes": 905,
+      "lines": 28,
+      "sha256": "9ac83206312082b8952d3167c03b1e6bcb242b85abd5079c51cded9606f6e05d",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-ui-typecheck.md",
+      "tracked": true,
+      "bytes": 317,
+      "lines": 13,
+      "sha256": "4c175051892df16c4fe9bc10e107ecc116888d8e35943cfc5fb2781fcddf2aa3",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-reload.md",
+      "tracked": true,
+      "bytes": 2512,
+      "lines": 33,
+      "sha256": "5898b9fa55095f463f4bac1752c8b3707cc73e8851038521256f816ef20793a4",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-review.md",
+      "tracked": true,
+      "bytes": 9286,
+      "lines": 46,
+      "sha256": "87982454001540ab8c3ca151e884c6a40d2e73772c7716349b5aff383eacf8fb",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-fix-summary.md",
+      "tracked": true,
+      "bytes": 11302,
+      "lines": 79,
+      "sha256": "d8e9950d5f93fcca90a9336d7970687b7d08b36cfd1753c22174f953eacc4702",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification.md",
+      "tracked": true,
+      "bytes": 4692,
+      "lines": 60,
+      "sha256": "b32e799abec9b542960632dc62c6c6f51595fef77f47fc77a5f605d008b6d44b",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/backend-tests.txt",
+      "tracked": true,
+      "bytes": 952,
+      "lines": 12,
+      "sha256": "20894b2037162d02c95f74fff7dafa0bf212eb3e0e1096caf236b63cb3a38ebb",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/diff-check-after-html.txt",
+      "tracked": true,
+      "bytes": 640,
+      "lines": 10,
+      "sha256": "788b51309cd1360acae545380e761a1d48cb2350fb56ff77da4a7910a9baa32a",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/diff-check.txt",
+      "tracked": true,
+      "bytes": 2545,
+      "lines": 46,
+      "sha256": "eebad5cbd46bf7dadd8e3b3cc36e5324573bc87cf0b2439c1ed704adf72219fa",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/dotnet-audit.txt",
+      "tracked": true,
+      "bytes": 558,
+      "lines": 12,
+      "sha256": "fb19539c46a56c9418c496dab89aa410078af10afc9b5cf55c86802349ce2c81",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/formatter.txt",
+      "tracked": true,
+      "bytes": 50728,
+      "lines": 506,
+      "sha256": "9c12d40302dd0fc41b6f07ccbfe69768efa8ebb78b619899d9936dff85640808",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/npm-audit.txt",
+      "tracked": true,
+      "bytes": 8025,
+      "lines": 311,
+      "sha256": "a2c043a0f7253170f51189ac7027e38c6d61c345195a8ed29b1f6daf09a737b1",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/npm-inventory.txt",
+      "tracked": true,
+      "bytes": 31493,
+      "lines": 663,
+      "sha256": "b721cf1d2c85d1c7c3ccb94b23e7464c2d268d74fc1b645723bb5bdc7b31fb4c",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/release-build.txt",
+      "tracked": true,
+      "bytes": 630,
+      "lines": 12,
+      "sha256": "cb330708ae62bc154fb248053601f493dc90b8cf08b7d6bb1aa5e95d91cb7fed",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/typecheck.txt",
+      "tracked": true,
+      "bytes": 280,
+      "lines": 8,
+      "sha256": "122134f4ae812c2499cfa01436720b716f004772b55dd299e5ef233282418aa6",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/ui-build.txt",
+      "tracked": true,
+      "bytes": 641,
+      "lines": 17,
+      "sha256": "e18362df4b2b77d4d9fa914474693c6b552ec0c41ed27d64e7e9892962228f5d",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/final-verification/ui-tests.txt",
+      "tracked": true,
+      "bytes": 872,
+      "lines": 23,
+      "sha256": "feaad7e64264f84b64313633ddc424012a0bfd400fcbf9b6851017c863c8e5ee",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/backend-release-build.log",
+      "tracked": true,
+      "bytes": 404,
+      "lines": 8,
+      "sha256": "725af4401f3652701a519aa90cf5a24a853e5337d5dcf9972eb66c7a124b9dbc",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/backend-test.log",
+      "tracked": true,
+      "bytes": 761,
+      "lines": 8,
+      "sha256": "2852784a361f6bd5119aa963ab27126ac49093a41c7a7bbe5d5ee7a3a205f4ea",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/diff-check-final.log",
+      "tracked": true,
+      "bytes": 467,
+      "lines": 7,
+      "sha256": "d3a2d0e7b7a14958a3401536119dc6c3784496ded4d4cb35d0375843552aa961",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/diff-check.log",
+      "tracked": true,
+      "bytes": 2072,
+      "lines": 39,
+      "sha256": "6c9b0a57120d1562259c845c21dda9b6865add022fa1a3b9af7809de190c4da5",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/formatter.log",
+      "tracked": true,
+      "bytes": 69386,
+      "lines": 705,
+      "sha256": "fbf899f348a6c1e0c1e1b9f92c0a823440269e09629c21ec514825894ef5710c",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-build.log",
+      "tracked": true,
+      "bytes": 468,
+      "lines": 13,
+      "sha256": "3e3aecab2a32f980bdcb67b18e8f607a0da00999e8a8134e10ac25345ca2147e",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-test.log",
+      "tracked": true,
+      "bytes": 513,
+      "lines": 15,
+      "sha256": "dc8650711a45b75baf71608c97bb2b614388d79c72c761fc5b8d72ff7e7c3cd6",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-typecheck.log",
+      "tracked": true,
+      "bytes": 101,
+      "lines": 3,
+      "sha256": "9cf6f4626049bf0cd9df68e7983bc7336829d8012507683436b5dd2bb00788dc",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/green-focused.log",
+      "tracked": true,
+      "bytes": 213312,
+      "lines": 278,
+      "sha256": "c53345fe9050a21cac679c3849a5cb4cfcb5458ede36d73036ba2184bedda1ec",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/npm-audit.log",
+      "tracked": true,
+      "bytes": 7849,
+      "lines": 307,
+      "sha256": "0ea5fd81c5ebffef6bf069118746d3e0ff093beeb6d669fc727c9258b9f050be",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/npm-inventory.log",
+      "tracked": true,
+      "bytes": 31319,
+      "lines": 658,
+      "sha256": "df2cd5d636208bab3136180a16a026fca846929e6bb2bacaf884e883e68da21e",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/nuget-audit.log",
+      "tracked": true,
+      "bytes": 348,
+      "lines": 8,
+      "sha256": "7f1a50d423994bcef3dafc7dabdccf27367e4f4843281bceddeefa76669f8dc7",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/red-stage-2.log",
+      "tracked": true,
+      "bytes": 403100,
+      "lines": 2391,
+      "sha256": "f49e089867d029b2ae024c888305d2422baf0eebc40b61c75289a4e7d0d15a13",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/staged-diff-check.log",
+      "tracked": true,
+      "bytes": 15,
+      "lines": 1,
+      "sha256": "50ecf457c4dd72b28211f3b189582bdbd20a9966ca052072d330c6008c9682e0",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-review.md",
+      "tracked": true,
+      "bytes": 1821,
+      "lines": 35,
+      "sha256": "f775fdf74fe7e9523ea898a744e5a0dddcfb1f3555b46ae03f7ee81755ec1a47",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-verification.md",
+      "tracked": true,
+      "bytes": 27822,
+      "lines": 274,
+      "sha256": "9ca5e49cf1445d17de477e02b8264fa2ac784e6a06131adc1721fe548d8ca1db",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-backend-tests.md",
+      "tracked": true,
+      "bytes": 995,
+      "lines": 18,
+      "sha256": "ee720ed9edfd29cd0aae21f9e8bca6d52ffd8bd191a7ab120568e9ca5f126cf9",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-diff-check-after-html-restoration.md",
+      "tracked": true,
+      "bytes": 563,
+      "lines": 12,
+      "sha256": "485da86c27564cec03b80d01b698db5382f10a5e864442eae39da04aa5bfbb6f",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-diff-check.md",
+      "tracked": true,
+      "bytes": 2124,
+      "lines": 41,
+      "sha256": "d1652056d4712a8df1a20b7ddc25f4fda04cb186aa699a3a5f3abdc06b313080",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-dotnet-vulnerable.md",
+      "tracked": true,
+      "bytes": 605,
+      "lines": 18,
+      "sha256": "e459974941bf3a2d37122fe03c6b38740cbef97b13c4ad6b08d2308d879f2ea2",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-fix-1-green.md",
+      "tracked": true,
+      "bytes": 1132,
+      "lines": 17,
+      "sha256": "6569c8fbe626c73eb914547bec99476e6ac6829ef573cb735fe1c72030ee794b",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-fix-1-red.md",
+      "tracked": true,
+      "bytes": 2326,
+      "lines": 28,
+      "sha256": "78fb76ee86139fc415508f67f0ce125bd68bbbfa4edbfa259b8ab5d892919d40",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-format.md",
+      "tracked": true,
+      "bytes": 68747,
+      "lines": 243,
+      "sha256": "cec92ff6532e52ee84faf7312cb7de9c29caedd994aee4b37faff989a55b87e7",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-frontend-build.md",
+      "tracked": true,
+      "bytes": 685,
+      "lines": 23,
+      "sha256": "32ac23969eb364825bb8d5943bb56e28e207fce9743ab658ecd3deb1d85beab2",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-frontend-tests.md",
+      "tracked": true,
+      "bytes": 725,
+      "lines": 26,
+      "sha256": "ccb111de08c8125622d40479219e09a5c0cfa76bd457ae43292a6276058ae2f9",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-green-boundary-and-guards.log",
+      "tracked": true,
+      "bytes": 120085,
+      "lines": 326,
+      "sha256": "e9479e6dde19ed5309e76e73caef9a11692d2a7fee6112b57ec29715232d8d99",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-green-boundary.log",
+      "tracked": true,
+      "bytes": 7064,
+      "lines": 63,
+      "sha256": "b36661e71f0f46061a35da8b26fb068f28081aba7be84dcdc16714702369ef87",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-green-raw-boundary.log",
+      "tracked": true,
+      "bytes": 784,
+      "lines": 9,
+      "sha256": "267af963075b840f977435ffd5c18d5a84cf4c88e1a1cf42aa9ed5164b102b41",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-httpclient-normalization-diagnostic.log",
+      "tracked": true,
+      "bytes": 6700,
+      "lines": 66,
+      "sha256": "b210dad4f640bb20778b0f61e248017d3ffd8a9b765e9ca4b7a891d5230e3629",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-npm-audit.md",
+      "tracked": true,
+      "bytes": 8064,
+      "lines": 317,
+      "sha256": "ae92ac90d6f6fa3e364f3ad37b4fd62b9eb086ee482ae2a8dad45f555ca6a674",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-npm-inventory.md",
+      "tracked": true,
+      "bytes": 31536,
+      "lines": 669,
+      "sha256": "f2e5b35336140c1417362727fe9726925ae4f3a6e45ddfd42e19b52fa9303fc7",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-amended-raw-contexts.log",
+      "tracked": true,
+      "bytes": 360096,
+      "lines": 1562,
+      "sha256": "439c5351faa1828ef69e08700726ab4dd61f30d2a08aa31c339b3e593e56ffbc",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-anonymous.log",
+      "tracked": true,
+      "bytes": 180085,
+      "lines": 598,
+      "sha256": "808ed860109e47f5c6db292a0f39020a880e175de2b49faa8abaa57fa6a902fc",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-complete-boundary.log",
+      "tracked": true,
+      "bytes": 340083,
+      "lines": 2007,
+      "sha256": "ba973b8e6d2e117f0f34a5e9ee527a335602a0711ae6d36da86f21c294ba4b0a",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-guard-composition.log",
+      "tracked": true,
+      "bytes": 204005,
+      "lines": 882,
+      "sha256": "6523ad94475e2971a0b6f739a0126b00236aea4c6a9558866c623a0c97c33ac7",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-release-build.md",
+      "tracked": true,
+      "bytes": 673,
+      "lines": 18,
+      "sha256": "75018ef42a6e46c8bb6228f54f5111cc342043a3acdd78f6d4539e642d6454b0",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-review.md",
+      "tracked": true,
+      "bytes": 3424,
+      "lines": 62,
+      "sha256": "7b9902ab96987280294a2e41b8e4949304cd70387165f5056483f8dcfff6c932",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-staged-diff-check.md",
+      "tracked": true,
+      "bytes": 127,
+      "lines": 8,
+      "sha256": "b5a05f6ac9f6c1d3fb397934d4fcdd7c3626159de0913434653fe69c0bb7d9c0",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-typecheck.md",
+      "tracked": true,
+      "bytes": 319,
+      "lines": 14,
+      "sha256": "af360796c2677040771b78ededcbdf2b983e1662887c15a45d71026e526e8f14",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-verification.md",
+      "tracked": true,
+      "bytes": 16404,
+      "lines": 132,
+      "sha256": "fb18e2128b0a1abe7cba946dcaedd07ff2a576d9263dd99473df1a21d1d07f34",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-backend-tests.log",
+      "tracked": true,
+      "bytes": 869,
+      "lines": 11,
+      "sha256": "4acf9a132f1fd8a1fb81ad97677f03ed839ba220f7e8a11b6f4d7bfe8d5f4980",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-canonical-characterization.log",
+      "tracked": true,
+      "bytes": 751,
+      "lines": 17,
+      "sha256": "b1868553184bdfc4ac76196121cb118d222633e93d90b474d6a1d8cdeb9e0714",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-client-red.log",
+      "tracked": true,
+      "bytes": 20993,
+      "lines": 539,
+      "sha256": "8f03b061849de9a4503b72ebbe50b2c975ef945d8b2539bb83ea6cbbf25a69ff",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-diff-check.log",
+      "tracked": true,
+      "bytes": 263,
+      "lines": 9,
+      "sha256": "39bc6c99715a224a1ab3de2afe06a9467b152e17693385b0dd37a74dbb29a8f2",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-dotnet-audit.log",
+      "tracked": true,
+      "bytes": 475,
+      "lines": 11,
+      "sha256": "c2163802e1acfa9e5dd43cd3d8a92a4c013214b0dc5349de92efdff10e4326a1",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-final-focused-green.log",
+      "tracked": true,
+      "bytes": 617,
+      "lines": 17,
+      "sha256": "ce3251fdf93917b1ca424669342d6280de68f166aa7affd751d16e22381cfda3",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-focused-green.log",
+      "tracked": true,
+      "bytes": 617,
+      "lines": 17,
+      "sha256": "1e6b8935d427d6ee93b6c362fda4fabcc113f9f2da104ab2cb2009cd02e76eb9",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-formatter.log",
+      "tracked": true,
+      "bytes": 68628,
+      "lines": 236,
+      "sha256": "57a9aed6cdebf5cc4efe4458a0449abbf059b52970b91d91bc6e8337200dd2a3",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-generated-html-drift.log",
+      "tracked": true,
+      "bytes": 2082,
+      "lines": 35,
+      "sha256": "cc369516b7e5531273e7d744e3d86936469790fc1f8a90eeb4feabd5e31204ba",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-npm-audit.log",
+      "tracked": true,
+      "bytes": 7926,
+      "lines": 310,
+      "sha256": "59decd360240af40fea03e293ae8d6c7d003f606c683139372e7d91644346a05",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-npm-inventory.log",
+      "tracked": true,
+      "bytes": 31392,
+      "lines": 661,
+      "sha256": "cc076646b0c060972d282a055be6925afc6124db9fb03844a3fe53ddf61f4aed",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-release-build.log",
+      "tracked": true,
+      "bytes": 547,
+      "lines": 11,
+      "sha256": "9631e13bc083bb7f9f1b8dfa05acb06557c91f76ba969c95d5b86101e404f047",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-review.md",
+      "tracked": true,
+      "bytes": 1781,
+      "lines": 29,
+      "sha256": "46b81c93f08380f5cf9857b1e099b0ee280dc791e93d20a08205ed83467e7b96",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-session-green.log",
+      "tracked": true,
+      "bytes": 519,
+      "lines": 16,
+      "sha256": "4d70466c3b79c0d71af2188ff30e65ef5a50c9c74e8fd0fe0110ec29ae215c35",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-session-red1.log",
+      "tracked": true,
+      "bytes": 9841,
+      "lines": 189,
+      "sha256": "f1758a1d72464eac5381bb9cce70930e5f077919a85fcc8cb20f4760d4d86f8f",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-session-red2.log",
+      "tracked": true,
+      "bytes": 18473,
+      "lines": 352,
+      "sha256": "30244cf920c87db1b0fa9ed9573932a2102fefe9fc65ca3267598a237d9b9228",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-typecheck.log",
+      "tracked": true,
+      "bytes": 179,
+      "lines": 6,
+      "sha256": "7560f2d6548e66135a931203a16c0e9c6b3ae1d812cc3086ba96b4e32f25c865",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-ui-build.log",
+      "tracked": true,
+      "bytes": 542,
+      "lines": 16,
+      "sha256": "f79fa96a2e8f0867e4393db94698d4363b76a297fdd5488fd1eba79067fcd705",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-ui-tests.log",
+      "tracked": true,
+      "bytes": 629,
+      "lines": 19,
+      "sha256": "99b21eae992380b24bea9a03b78f2192f783428795a34e5fa50277538ce3b373",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-3-verification.md",
+      "tracked": true,
+      "bytes": 9049,
+      "lines": 75,
+      "sha256": "e4a3bed7139f2fa7485f5c1e3ff63d0993d67449f7e48f7fe6edce9ba4525591",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-debugging.md",
+      "tracked": true,
+      "bytes": 10332,
+      "lines": 283,
+      "sha256": "4948f39e209d5e48b0ffd0ce56ad3130047e917d294baebab7174466a3c56e79",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-dependencies.md",
+      "tracked": true,
+      "bytes": 108681,
+      "lines": 1232,
+      "sha256": "5665b3f5f0635f92c988094367b79503282d5a9da0cd2b418c08802cca84b7f7",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-final-check.md",
+      "tracked": true,
+      "bytes": 345,
+      "lines": 8,
+      "sha256": "e59de12facdd0cc393600ca0301d6b09386754e248b5dbbd5364dcebd685c67e",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-red.md",
+      "tracked": true,
+      "bytes": 17902,
+      "lines": 448,
+      "sha256": "c9ebea5a1bcdd4e07eb048a0b836a354132e7acb0f1cca1494de56e56e773e43",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-review.md",
+      "tracked": true,
+      "bytes": 1653,
+      "lines": 28,
+      "sha256": "9f1df630c911caf89a77194aabc078ba840124b7dee97b3caeba0ff3156f7962",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-4-verification.md",
+      "tracked": true,
+      "bytes": 9326,
+      "lines": 162,
+      "sha256": "a740b4d7094195410333949b1fb9562226bf3b8048d9b265c9b1eb548aa7a548",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-5-native-smoke.md",
+      "tracked": true,
+      "bytes": 2460,
+      "lines": 37,
+      "sha256": "c358009875719546f0216a30d82d6bcd750ca214422b32f95d96f4406e0a7603",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-5-red.md",
+      "tracked": true,
+      "bytes": 61961,
+      "lines": 502,
+      "sha256": "3b0f030058af48a6e321ac35792fe404f304644122a6a73d4e43ed5acaf94ef5",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-5-review.md",
+      "tracked": true,
+      "bytes": 2303,
+      "lines": 40,
+      "sha256": "062ac9eaf8d0a1bb3ab8a198b947129779e80f8f21b679b4436ddcc451869d23",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-5-verification.md",
+      "tracked": true,
+      "bytes": 159544,
+      "lines": 1670,
+      "sha256": "110b6dd80d2c5ce93bdd21a06f73ab1ac56f302fdb62c5b2915f1bbfd369ab75",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/whole-branch-review.md",
+      "tracked": true,
+      "bytes": 13058,
+      "lines": 195,
+      "sha256": "17d7123cb184e16490c29e5f4cf898c3266dd0acd25a79f7c0cf71eb160c5747",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/artifact-verification.txt",
+      "tracked": true,
+      "bytes": 941,
+      "lines": 12,
+      "sha256": "678023a3efb7bb98513331b6e8222dcf7beb43d284fda0b088400fe4db6aedf1",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/backend-tests.txt",
+      "tracked": true,
+      "bytes": 826,
+      "lines": 11,
+      "sha256": "7ceaa4aabd26a587038a5886fb9439f502931c69f63ada152dcbb0408f1337ae",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/bundle-syntax.txt",
+      "tracked": true,
+      "bytes": 163,
+      "lines": 4,
+      "sha256": "428d151cffd230f0fc0a737a686cf1d1052fbab810651672d45bf59a5aae7edf",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/execution-ledger.md",
+      "tracked": true,
+      "bytes": 10447,
+      "lines": 55,
+      "sha256": "660f16eef0bbf5c8b5b2e54131c2d833c86bc18e1cd24feba6837070a4491993",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-fix-report.md",
+      "tracked": true,
+      "bytes": 16368,
+      "lines": 217,
+      "sha256": "2b7cd4713d6ba11f28ad460bb7955f50e8cf09f914a66fcc1d5f1e209e3e6d6b",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-formatter.txt",
+      "tracked": true,
+      "bytes": 50386,
+      "lines": 501,
+      "sha256": "4c58af7dd1e6ef41a4b3a90436710d11a1ef84417b02a8fe1ef008f4d0c19bb6",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-npm-audit.json",
+      "tracked": true,
+      "bytes": 7852,
+      "lines": 307,
+      "sha256": "f7cb413da8c25d64ae1b51b27a941948d840f5a3a79e8d7e90999bcadeefc04d",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-rereview.md",
+      "tracked": true,
+      "bytes": 6954,
+      "lines": 26,
+      "sha256": "19d85a545cede5bbb2612b0e69f17236c9360eff49f25b05e04d6c51b0f17615",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-review.md",
+      "tracked": true,
+      "bytes": 11219,
+      "lines": 68,
+      "sha256": "92a99b7619e157581224876bdb2d9d80ad29d3672c60a5b471ec61be96ef3e3d",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/formatter-summary.txt",
+      "tracked": true,
+      "bytes": 190,
+      "lines": 7,
+      "sha256": "ce986f63ec0a1e2ec79a35553fb291a5178b5ec9f1bc4ebbe3aa7f1290ff392d",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/frontend-build.txt",
+      "tracked": true,
+      "bytes": 581,
+      "lines": 18,
+      "sha256": "efb108437fc02a003f63417f68ff3fb6b4ae8d16d7da92c581fed6f2b2a86782",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/frontend-tests.txt",
+      "tracked": true,
+      "bytes": 1488,
+      "lines": 31,
+      "sha256": "768790022d168d619536e63b9780ea412b911c8a74323d06f73e489964c9fa97",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/range-diff-check.txt",
+      "tracked": true,
+      "bytes": 161,
+      "lines": 4,
+      "sha256": "8b7a24ce12fd29b5dd07a6e538d66f422685c7adbe74549cc18c98b6db44c6f9",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/release-build.txt",
+      "tracked": true,
+      "bytes": 560,
+      "lines": 13,
+      "sha256": "a6d7de5a20a8153950519d732f71e238332535e5ed586a79bc222239cc7946cf",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/task-1-report.md",
+      "tracked": true,
+      "bytes": 12872,
+      "lines": 114,
+      "sha256": "ea88da4b4ae98b823036a6b9efc4d9d0f76d9da77ab3229aed9c4abe76f13e4c",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/task-1-rereview.md",
+      "tracked": true,
+      "bytes": 1908,
+      "lines": 5,
+      "sha256": "da0e98bfeb30b40c3f5026ebf9a5e1159df6fdf645e0d4d546dc510c98519a4e",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/task-1-review.md",
+      "tracked": true,
+      "bytes": 4766,
+      "lines": 35,
+      "sha256": "1202ca0962dbf54a00e0578edfe135960382fa4f8e4e0f3cf43c22fb1d58b011",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/task-2-report.md",
+      "tracked": true,
+      "bytes": 10421,
+      "lines": 85,
+      "sha256": "b213445eefaf6736daf4666a9f6b7b686ef7b1ed419d7069f1726b2d48402e47",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/task-2-review.md",
+      "tracked": true,
+      "bytes": 5803,
+      "lines": 35,
+      "sha256": "81ffd00eb00e412393610d2aa0657fff4f913fc490fbc5fe03835e1c0b78753a",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/typecheck.txt",
+      "tracked": true,
+      "bytes": 218,
+      "lines": 8,
+      "sha256": "fd9300f6741546493fb6f12837923e10bdbc416420042024c11460c908bf9ae9",
+      "group": "docs-logs"
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/visual-qa.md",
+      "tracked": true,
+      "bytes": 3955,
+      "lines": 26,
+      "sha256": "548a58c4ffc880d67810fbc37b732a5e5e640f79bdb42925dc1cd57d80f2e3ce",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/execution-ledger.md",
+      "tracked": true,
+      "bytes": 5465,
+      "lines": 50,
+      "sha256": "d962b4e579631184a2b2237712ce2714b893f53111c72f4e43fac5327e0c95cd",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/final-verification.md",
+      "tracked": true,
+      "bytes": 7675,
+      "lines": 206,
+      "sha256": "c135403559284b4b5c2eb093dc8069d98c9c775b4c7e3af5181217e3aeac7147",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/task-1.md",
+      "tracked": true,
+      "bytes": 13218,
+      "lines": 116,
+      "sha256": "13f4b5f9c3c299fcd1f085291b9801a6e956b26f2b02b3b888a9ec1dc664fe95",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/task-2.md",
+      "tracked": true,
+      "bytes": 11794,
+      "lines": 77,
+      "sha256": "014381b22aac49e0b49ad3e49ef712c0bb8a8c4516fa36f6a8914745134b3586",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/task-3.md",
+      "tracked": true,
+      "bytes": 18127,
+      "lines": 119,
+      "sha256": "56e08c4bd152a763332f1266e1ff513e404a050288734045b3ac19acc3bf6432",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/reports/test-infrastructure/whole-branch-review.md",
+      "tracked": true,
+      "bytes": 2164,
+      "lines": 38,
+      "sha256": "dc46c3976000e2be0f3c668e15f188dffb8f7efed8b6ae910878124d7432dee1",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/roadmap-status.md",
+      "tracked": true,
+      "bytes": 6890,
+      "lines": 75,
+      "sha256": "8eba822e860f018be3406c82612cf1dcb62fb4c0b848271fd4f7e12e07beb608",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-03-api-caller-boundary-design.md",
+      "tracked": true,
+      "bytes": 18756,
+      "lines": 288,
+      "sha256": "80da5e815e6bae5cb3443133c670cccc0d708deba3e54c70dacb62b28f4354ab",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-03-test-infrastructure-design.md",
+      "tracked": true,
+      "bytes": 7120,
+      "lines": 132,
+      "sha256": "444cc919ac2136b34f9298332f114ee0f26b3878bf58f52739f4e999ed1c99a4",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-10-04-minimal-dark-ui-design.md",
+      "tracked": true,
+      "bytes": 7150,
+      "lines": 54,
+      "sha256": "7cb6e15387031031a8f4a90b89b9f4536619913554f541668b48355f4e2574d2",
+      "group": "docs-narrative"
+    },
+    {
+      "path": "src/PenguinLauncher/Endpoints/AccountEndpoints.cs",
+      "tracked": true,
+      "bytes": 10411,
+      "lines": 228,
+      "sha256": "a680016393df104230a44a622fb79b3126e9eee416a22ed4121031209e50b909",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Endpoints/GameEndpoints.cs",
+      "tracked": true,
+      "bytes": 1143,
+      "lines": 37,
+      "sha256": "44f06a90f2901b30c7f42627838bba18510ddd439a66cdfed3a0771bde618422",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Endpoints/LaunchEndpoints.cs",
+      "tracked": true,
+      "bytes": 2155,
+      "lines": 56,
+      "sha256": "600eebc8bbddaeda53f3286242ee8c68903735a1b6fe70644c954e36c4a2bb46",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Helpers/ProcessHelper.cs",
+      "tracked": true,
+      "bytes": 3825,
+      "lines": 128,
+      "sha256": "77e94c777ae409576daf8a1982e09135f027974606cd6d60f5c4deeaebf51055",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Helpers/RegistryHelper.cs",
+      "tracked": true,
+      "bytes": 3529,
+      "lines": 118,
+      "sha256": "d247e6985d200d20587968e1ba75adfd7da7d953c7ee44955b156666b08b59c0",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Helpers/VdfParser.cs",
+      "tracked": true,
+      "bytes": 3624,
+      "lines": 129,
+      "sha256": "187912376edd3e0d15ace9e5cd9cb6e8764d59a90a57731372c71922bc6b2c52",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Hosting/ApiSessionPolicy.cs",
+      "tracked": true,
+      "bytes": 4822,
+      "lines": 132,
+      "sha256": "116d8816f152df7095a73cbe752d288cc260ef12df9804db7c71ddf50e848991",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Hosting/LaunchMode.cs",
+      "tracked": true,
+      "bytes": 383,
+      "lines": 14,
+      "sha256": "2d3c6b7ec5a10ea741164dbc089a1f07e7470cd7a0b8030b6c643eb9c87a047e",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Hosting/LocalApiBoundary.cs",
+      "tracked": true,
+      "bytes": 5171,
+      "lines": 113,
+      "sha256": "11cd7a031b17300ace3a0124c65f1b1a3b38481ecca688582dede1a19af3a9da",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Hosting/LocalApiHost.cs",
+      "tracked": true,
+      "bytes": 1972,
+      "lines": 49,
+      "sha256": "ea18402731232d184f492f7f8209a237fa55619b4a2be00831b98b2329f6fb46",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/Account.cs",
+      "tracked": true,
+      "bytes": 498,
+      "lines": 20,
+      "sha256": "c3c110e986803aad8882182615a19fa60391c9eea949bbab3d9543350c60f4a2",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/AppState.cs",
+      "tracked": true,
+      "bytes": 461,
+      "lines": 12,
+      "sha256": "257f9004b937cd9dc5ad45afa9aa8f2bc38e94117dcd97558f640463c75c231a",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/Game.cs",
+      "tracked": true,
+      "bytes": 491,
+      "lines": 19,
+      "sha256": "d9bcaa0e8dace68d28ef4197cc17c7d000f40974ef2fee8b02a7078065db84c5",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/LaunchRequest.cs",
+      "tracked": true,
+      "bytes": 328,
+      "lines": 18,
+      "sha256": "b972128c2957937e313723e69c0b1e048e0ffe69e96d0aa3d07a2288d3b734e6",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Models/Platform.cs",
+      "tracked": true,
+      "bytes": 125,
+      "lines": 10,
+      "sha256": "52ea9fb56ba25ab339efcdb694c7878d52b7beaee22c8fc58f1f0c09676cae1c",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/PenguinLauncher.csproj",
+      "tracked": true,
+      "bytes": 803,
+      "lines": 24,
+      "sha256": "222a65bddd5652ae29d587524c5e10daeeeb8aee36fabac9ca52f6da809e8c3f",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Program.cs",
+      "tracked": true,
+      "bytes": 10194,
+      "lines": 216,
+      "sha256": "08d385d9cad9e70372cb4a8f5d857f8a3f7ee2f138408e483ae21a5b3362da4c",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/AccountSwapperService.cs",
+      "tracked": true,
+      "bytes": 2720,
+      "lines": 87,
+      "sha256": "6eafdca9d61f8ff7293d3c75bb59d0192240b01987e1eb546ed5248aca591b22",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/EAAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 12539,
+      "lines": 366,
+      "sha256": "64f7e9eddcbad46d53c67b650e359400c74fc681c5076007b44ff27bfe7b745e",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/EpicAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 13411,
+      "lines": 385,
+      "sha256": "79b08c0e980399ad89b2d4c82becc4d9643659971c069f6a75849df06d3cd23e",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/IAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 582,
+      "lines": 16,
+      "sha256": "6b8c9208de22ea219b260573659fe6554a2f3c75d7ad02b0735f9f83a608359c",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/RiotAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 12424,
+      "lines": 335,
+      "sha256": "c77063057c8d3d10a716719d34143178b36d2e45cf6db093c515648c7287d253",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/AccountSwapper/SteamAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 13257,
+      "lines": 345,
+      "sha256": "703809bacee67aea8dddf5572d68382150d40982f170cb37c193d0751a4fb618",
+      "group": "swappers-helpers"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/EAGameScanner.cs",
+      "tracked": true,
+      "bytes": 11808,
+      "lines": 303,
+      "sha256": "bbb83ca6577ba659e784de0a60e5566bbf66f11493db48597b40adf3a6da3095",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/EpicGameScanner.cs",
+      "tracked": true,
+      "bytes": 14903,
+      "lines": 319,
+      "sha256": "d721cc18551fe3523fc4c36f1537b8bddd3f431f8bf022c00c74222593d64398",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/GameScannerService.cs",
+      "tracked": true,
+      "bytes": 6144,
+      "lines": 154,
+      "sha256": "8ff584fa6bc6e2244765ebdf18e6b0e033067463c735c7b4d42b8822ce29fb6c",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/IGameScanner.cs",
+      "tracked": true,
+      "bytes": 354,
+      "lines": 14,
+      "sha256": "cc1d60508b47090f0d692851f36641fb97e5636ac5673a28673abd3c819c9409",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/LinuxDesktopScanner.cs",
+      "tracked": true,
+      "bytes": 5784,
+      "lines": 155,
+      "sha256": "635e3ade9a51f56abb8bf88b4498b919860e171e9f8914878cdb23df4dcb7995",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/RiotGameScanner.cs",
+      "tracked": true,
+      "bytes": 9065,
+      "lines": 218,
+      "sha256": "59270c7e126cdaa44c7f2a6b12e9989b25993bb685798c7918c161708f416ce8",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/SteamGameScanner.cs",
+      "tracked": true,
+      "bytes": 25608,
+      "lines": 639,
+      "sha256": "f80b603d1fea5daf3e60d8ec7c02287438876823582b04a2084424c255e73911",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/GameScanner/SteamMetadataService.cs",
+      "tracked": true,
+      "bytes": 8518,
+      "lines": 238,
+      "sha256": "a1982e03458e8ab9dcb20ddbb0b38a75f1ebb6461b96731140655973e510fd37",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/LaunchManager/LaunchManagerService.cs",
+      "tracked": true,
+      "bytes": 9614,
+      "lines": 247,
+      "sha256": "df599b5d2e6c6a60eb652be2ef8f5f95a60c228e0954d8218e95e378dd395682",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/Services/Storage/JsonStorageService.cs",
+      "tracked": true,
+      "bytes": 1825,
+      "lines": 62,
+      "sha256": "be6f23a2066e47626d5ff47a4c937e2b36f300ea46b8de47d537cc602fffe1d0",
+      "group": "scanners-storage-launch"
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-B_76knR7.js",
+      "tracked": true,
+      "bytes": 348314,
+      "lines": 300,
+      "sha256": "8d45f0a6ccbc5f5193667b37252279ae8f26355b81521cfe468b3590cff741b4",
+      "group": "frontend"
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-npkNKYyz.css",
+      "tracked": true,
+      "bytes": 25961,
+      "lines": 1,
+      "sha256": "78c0bfcbfacab05a6379df2437b5703b627c5e30c61c4db6e487e2b813207ebe",
+      "group": "frontend"
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/index.html",
+      "tracked": true,
+      "bytes": 730,
+      "lines": 16,
+      "sha256": "753e3d9f89d32cdfe54f989b8ee814acdfcdeab72d4dfc4651ad1d47a8c1a786",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/index.html",
+      "tracked": true,
+      "bytes": 631,
+      "lines": 15,
+      "sha256": "2a839629de1393f42f1905bf6691ca6f9adaa1475622959308071c848f8dfef1",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/package-lock.json",
+      "tracked": true,
+      "bytes": 172838,
+      "lines": 4866,
+      "sha256": "d95d237d9f8341b96bde0bac640b01dca2287c2bdcf1644d4b451685edd6dd5a",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/package.json",
+      "tracked": true,
+      "bytes": 1210,
+      "lines": 42,
+      "sha256": "ff328be67aa446092d0fc94b4f757017d75bdebe0a161db4c40e035e743cdeb2",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/postcss.config.js",
+      "tracked": true,
+      "bytes": 87,
+      "lines": 6,
+      "sha256": "98e8d8a143f16216f4b50a2520024f6254987049b2e199026742a96e16ba411e",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/App.tsx",
+      "tracked": true,
+      "bytes": 172,
+      "lines": 8,
+      "sha256": "bb315f4ee66878bdc855200f7cefed4b59ea0026ea7e81108d5131cb3694ec29",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/api/client.ts",
+      "tracked": true,
+      "bytes": 3998,
+      "lines": 127,
+      "sha256": "b71a0ba750c2e34b9b400c9181921c99039d8fc178b56eecb2e887ea39cc9f65",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/api/session.ts",
+      "tracked": true,
+      "bytes": 3625,
+      "lines": 102,
+      "sha256": "5f281df2941976c79a42f7dcf9f3d0865bd6aebd6e017611a009f582220ed773",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/AccountSelectorModal.tsx",
+      "tracked": true,
+      "bytes": 4283,
+      "lines": 104,
+      "sha256": "f96938526a831ba2f04f83c16f6abfef9032541fd81bf039a9951fed5ff1a5f5",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/AccountsManagerModal.tsx",
+      "tracked": true,
+      "bytes": 34220,
+      "lines": 789,
+      "sha256": "e9ee7a2dfb22cb8c0e4f91a36862fb6c14938b4b12b4a25e709754c7df421ebf",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ApiSessionGate.tsx",
+      "tracked": true,
+      "bytes": 2232,
+      "lines": 49,
+      "sha256": "2556b96542ea538a1ab143a3fb8abe1c72f4544a10c04dad6d053ea9ad65c064",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameCard.tsx",
+      "tracked": true,
+      "bytes": 4796,
+      "lines": 93,
+      "sha256": "0ef1b2afdb789a09869628347991e4197385a518cee02b682948bd10f2d0d858",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameDetailsModal.tsx",
+      "tracked": true,
+      "bytes": 9393,
+      "lines": 220,
+      "sha256": "84301d8c5e9d3a447e126d997cfc85f7ef96c1e3cc794c57981af40430b9562e",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameLibrary.tsx",
+      "tracked": true,
+      "bytes": 22846,
+      "lines": 547,
+      "sha256": "70f81c076af27681c5f1ab7d4823328ef87681bd6b1936440672d5c5c28e5783",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/GameListItem.tsx",
+      "tracked": true,
+      "bytes": 5380,
+      "lines": 100,
+      "sha256": "2acaf78a7bc74551c005d3d2590c25a2ea595a0af742bd133a14004cebcd4422",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/Sidebar.tsx",
+      "tracked": true,
+      "bytes": 6420,
+      "lines": 98,
+      "sha256": "b488e8f7fc035d014450778c23f3a261e5b4080d72614706f1db1b316398168d",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/TopBar.tsx",
+      "tracked": true,
+      "bytes": 6420,
+      "lines": 109,
+      "sha256": "19a6b75608dbb30ddc9786991d930023b9db277f1193890e63639c88f73c891a",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/badge.tsx",
+      "tracked": true,
+      "bytes": 1716,
+      "lines": 47,
+      "sha256": "c3437b00a423e2c74ce150551931c6d2230d1a363129c56b8fadf709fce23427",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/button.tsx",
+      "tracked": true,
+      "bytes": 2207,
+      "lines": 63,
+      "sha256": "bdfc81cde2c2d82620f4f03f9f2fb3f84a4fc54bb442c8cdae67f65271299c04",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/card.tsx",
+      "tracked": true,
+      "bytes": 1987,
+      "lines": 75,
+      "sha256": "4c1afb341e5956b9031629ae44123ae16de57a19e81e2abc46b93917d2ef3cb1",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/dialog.tsx",
+      "tracked": true,
+      "bytes": 6558,
+      "lines": 172,
+      "sha256": "719db24b77a218cb51678b6bd9576bb4e0f56b7526830cd6e392bbbaf49bb772",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/dropdown-menu.tsx",
+      "tracked": true,
+      "bytes": 4310,
+      "lines": 116,
+      "sha256": "818f26bcb32c704fb6c4fb390423803b6dac253ef552ffcd7e850b4b41a2f0aa",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/input.tsx",
+      "tracked": true,
+      "bytes": 840,
+      "lines": 24,
+      "sha256": "ffb1c5623fd54ebeb17902b246388152ba11ebf83c0cbdcbda4ba70406569137",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/tabs.tsx",
+      "tracked": true,
+      "bytes": 1961,
+      "lines": 52,
+      "sha256": "6e54904fd6e67874879e82d08a6e8241f4feb9aa97d8d7dfa7e39529c7205f0c",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/components/ui/tooltip.tsx",
+      "tracked": true,
+      "bytes": 1021,
+      "lines": 27,
+      "sha256": "e137d6c385ace2df6ede08069d8be4d1150b5b191176b36dba0ac66931bda6d8",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/hooks/useGames.ts",
+      "tracked": true,
+      "bytes": 2412,
+      "lines": 89,
+      "sha256": "433bb4d8dda3dbe1cefde61fc3260402724bc4a964145c4d1b2215fd70ddc7c0",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/index.css",
+      "tracked": true,
+      "bytes": 1942,
+      "lines": 58,
+      "sha256": "3c5f3e57314550fbf1f5e5559c57a93d9726b0bcd881fcd2538ad5783c7a6202",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/lib/utils.ts",
+      "tracked": true,
+      "bytes": 175,
+      "lines": 6,
+      "sha256": "9e45d6d21e0d57bf85930ba2bf6fdd9f5f0175d1129844356081a6050975deb1",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/main.tsx",
+      "tracked": true,
+      "bytes": 473,
+      "lines": 16,
+      "sha256": "297b390b5bbb8e9d7f9eb756e48234f38480cddaff00f1b099852ba933c1d1a0",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/types/index.ts",
+      "tracked": true,
+      "bytes": 1384,
+      "lines": 60,
+      "sha256": "31d5669252d9bb84f8e4aebda726d3879ab9f9d4142ba50fc14cba2cd40b58c5",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/src/vite-env.d.ts",
+      "tracked": true,
+      "bytes": 39,
+      "lines": 1,
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tailwind.config.js",
+      "tracked": true,
+      "bytes": 3047,
+      "lines": 98,
+      "sha256": "745744adc56bb2a94a3302c219ae4ac14eca03153c9ac39337045fa35590d6f1",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/api/client.test.ts",
+      "tracked": true,
+      "bytes": 13009,
+      "lines": 234,
+      "sha256": "e40c7254a32a2f89136efc054117576d511756b5544f818dc7978d368b477608",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/api/session.test.ts",
+      "tracked": true,
+      "bytes": 10129,
+      "lines": 210,
+      "sha256": "cfd5597642969836601917692018682b531a8d95d9c44f96bcd8e77f6c16a2a4",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/AccountSelectorModal.test.tsx",
+      "tracked": true,
+      "bytes": 4304,
+      "lines": 101,
+      "sha256": "edec6e4af60f626a5c56a4890e0622c14c26ab59dcf937b71c6e16065549b79d",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/ApiSessionGate.test.tsx",
+      "tracked": true,
+      "bytes": 11917,
+      "lines": 238,
+      "sha256": "b72df914cb0008a96ffad305874344ece2260d5a073d27b53ace3f0007651a4a",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/DarkTheme.test.tsx",
+      "tracked": true,
+      "bytes": 2097,
+      "lines": 41,
+      "sha256": "d9902e4ba83805b435b98e51cfbdcee41304cd90d5b53d893b8c7d8dce7498bb",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/DialogPresentation.test.tsx",
+      "tracked": true,
+      "bytes": 21197,
+      "lines": 322,
+      "sha256": "10fcfd12e0c2ae2843465c78fd2ca8c8a52f46baee56f1ec4df2d05cd881bee7",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/GameLibrary.test.tsx",
+      "tracked": true,
+      "bytes": 12612,
+      "lines": 220,
+      "sha256": "a605c00b91e82cbd1b2e9d1102cb8961fdaa922907d46045ca5e76843b361a12",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/components/LibraryControls.test.tsx",
+      "tracked": true,
+      "bytes": 7637,
+      "lines": 105,
+      "sha256": "cca71472fb440d8075b676bfa5a66a3fadb90f4e9b7ecd74d2142acde3aec86d",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/isolation.test.tsx",
+      "tracked": true,
+      "bytes": 1441,
+      "lines": 32,
+      "sha256": "d7916f18ae641f5fbd39c62609f5388be08b43fc1fb8d3363b8622fffc709d00",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tests/setup.ts",
+      "tracked": true,
+      "bytes": 880,
+      "lines": 28,
+      "sha256": "a8eb3a925938c857f9303d55e693e7bef601193756dfabf643e15c6aa6948bd6",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tsconfig.json",
+      "tracked": true,
+      "bytes": 578,
+      "lines": 21,
+      "sha256": "2f1dcad519529f9b151cade7b86950e8f83ed131c873207ef2957084ba9e40ff",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/tsconfig.test.json",
+      "tracked": true,
+      "bytes": 175,
+      "lines": 7,
+      "sha256": "e8e00b3252b4db295fd372eed217add0a708392766745ec6a3a1145f4718cfad",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/vite.config.ts",
+      "tracked": true,
+      "bytes": 308,
+      "lines": 15,
+      "sha256": "e78d0d32c0ed8a8c2cda95098b9796f8f1c1f3620a89da13726c20f9e38ad1d4",
+      "group": "frontend"
+    },
+    {
+      "path": "src/penguinlauncher-ui/vitest.config.ts",
+      "tracked": true,
+      "bytes": 373,
+      "lines": 15,
+      "sha256": "0aaa6aac734b87538bcef0601bdf548162ba36b344ced494fa9e59f5df5f82ad",
+      "group": "frontend"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Endpoints/AuthenticatedRequestGuardTests.cs",
+      "tracked": true,
+      "bytes": 6313,
+      "lines": 85,
+      "sha256": "9997ca4c95de146f25cce3b369d410a8ae52bae87d3f5b83813f97e4ed525684",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Endpoints/RequestGuardTests.cs",
+      "tracked": true,
+      "bytes": 7849,
+      "lines": 124,
+      "sha256": "ce0c5680cd510fa5c86a4a3219e14b57acab0176ef28e733792d217752290b0c",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/ApiBoundaryFixture.cs",
+      "tracked": true,
+      "bytes": 5930,
+      "lines": 138,
+      "sha256": "a7ba2ad0133ec42aeb059b634db62b18eec177760111f96416481e7d9e9b711e",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/GuardApiFixture.cs",
+      "tracked": true,
+      "bytes": 4300,
+      "lines": 104,
+      "sha256": "d2c293604a593e374b445333ace578b01809e6fb3d6812070d40b0b9be3eddf9",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/RecordingConnectionListenerFactory.cs",
+      "tracked": true,
+      "bytes": 2108,
+      "lines": 58,
+      "sha256": "6fd80cf2d2aed1f3dca738a29cf2569f6b4302cfd436a9f7fc459d2d0649867c",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/RejectingAccountSwapper.cs",
+      "tracked": true,
+      "bytes": 1283,
+      "lines": 28,
+      "sha256": "3550c7b4fad051cbd6f298b32eb421cca8bf883bb5bf64e6de419e0d738924dc",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/TemporaryDirectory.cs",
+      "tracked": true,
+      "bytes": 2053,
+      "lines": 61,
+      "sha256": "e4fcf05bb2eb1d00a0c2293532283d46debd967bf012ecde1fcd5cdacfdfe9c8",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Fixtures/TemporaryDirectoryTests.cs",
+      "tracked": true,
+      "bytes": 753,
+      "lines": 23,
+      "sha256": "4474edd52a6ee0e1e46d12d7cfaa92f18e7f75ec2946293b4965176831a705f5",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Helpers/VdfParserTests.cs",
+      "tracked": true,
+      "bytes": 1735,
+      "lines": 53,
+      "sha256": "9d4fd7bc7f591a588e68838d9afd615e7dde3fbcdae4e6e5f7e26a93dba12d5e",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Hosting/ApiSessionPolicyTests.cs",
+      "tracked": true,
+      "bytes": 11412,
+      "lines": 269,
+      "sha256": "f21b00d8d2e050625da70490533b3b60c74c6f8d11057dcc001940bc286c5f5c",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Hosting/LocalApiBoundaryTests.cs",
+      "tracked": true,
+      "bytes": 24502,
+      "lines": 477,
+      "sha256": "fb9cab8536105070b0a066c0f3fc6b4177876e995fcd8e6c01a3ebfeb5ad3faa",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Hosting/LocalApiHostTests.cs",
+      "tracked": true,
+      "bytes": 18889,
+      "lines": 425,
+      "sha256": "cc8c90f9c5954d86a5d557220c1e57b30d476cdeff4714810ead57943896a02d",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/Models/JsonContractTests.cs",
+      "tracked": true,
+      "bytes": 2667,
+      "lines": 66,
+      "sha256": "c338534c913dff1da2501d063637c74d13e2a9000c97d210b8b17254f82271fb",
+      "group": "hosting-api-tests"
+    },
+    {
+      "path": "tests/PenguinLauncher.Tests/PenguinLauncher.Tests.csproj",
+      "tracked": true,
+      "bytes": 1258,
+      "lines": 27,
+      "sha256": "131a8f02faa148884fb04abbd967c4b803d93c314b3985f0ef3bce3226dee1b6",
+      "group": "hosting-api-tests"
+    }
+  ]
+}

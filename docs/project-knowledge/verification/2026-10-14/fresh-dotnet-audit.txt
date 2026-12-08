@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "parameters": "--vulnerable --include-transitive",
+  "sources": [
+    "https://api.nuget.org/v3/index.json"
+  ],
+  "projects": [
+    {
+      "path": "C:/Users/Yzn/AppData/Local/hermes/cache/scratch/penguin-project-study/verification-snapshot/src/PenguinLauncher/PenguinLauncher.csproj"
+    },
+    {
+      "path": "C:/Users/Yzn/AppData/Local/hermes/cache/scratch/penguin-project-study/verification-snapshot/tests/PenguinLauncher.Tests/PenguinLauncher.Tests.csproj"
+    }
+  ]
+}

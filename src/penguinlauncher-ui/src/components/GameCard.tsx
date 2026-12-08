@@ -3,6 +3,7 @@ import { Play, Info, User, Zap, Download, Users } from 'lucide-react';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import type { Game, Platform, GridDensity, Account } from '../types';
+import { createAccountIndex, getGameAccounts } from '../lib/gameAccounts';
 
 interface GameCardProps {
   game: Game;
@@ -31,14 +32,11 @@ export const GameCard: React.FC<GameCardProps> = ({ game, onPlay, onDetails, onS
     try {
       await onPlay(game);
     } finally {
-      setTimeout(() => setLaunching(false), 2000);
+      setLaunching(false);
     }
   };
 
-  const owningAccounts = accounts.filter(a =>
-    game.associatedAccountIds.some(aid => aid.toLowerCase() === a.id.toLowerCase()) ||
-    (game.associatedAccountIds.length === 0 && game.platform === a.platform)
-  );
+  const owningAccounts = getGameAccounts(game, createAccountIndex(accounts));
   const singleOwner = owningAccounts.length === 1 ? owningAccounts[0] : null;
   const isMismatch = singleOwner && !singleOwner.isActive;
   const platformInfo = PLATFORM_BADGES[game.platform];

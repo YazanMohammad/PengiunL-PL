@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4d0de67a-2b23-4170-bfe8-64a1f0feb19f" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 06:02:07" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T06:02:07.6173053+03:00" queuing="2026-10-22T06:02:07.6173054+03:00" start="2026-10-22T06:02:06.9373426+03:00" finish="2026-10-22T06:02:07.6208947+03:00" />
+  <TestSettings name="default" id="1c66f136-a7d1-4591-abdd-a4b8a568660b">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_06_02_07" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7326f39f-06bb-485c-84b8-7b0f2adf6f4e" testId="41509ef1-f568-1359-b755-9146cf253c82" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: True)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0143813" startTime="2026-10-22T06:02:07.5412180+03:00" endTime="2026-10-22T06:02:07.5481010+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7326f39f-06bb-485c-84b8-7b0f2adf6f4e">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.IOException : The process cannot access the file 'C:\Users\Yzn\AppData\Local\hermes\cache\scratch\PenguinLauncher.Tests\048cb1eb1499428b90878fc0e3d141ea\protected\8AC3842773F69F03607CC1667ECDF37F405FA617F52887DB3EAF4147821A7CA4.79dd7bcafcd140929af8c3320a18cd41.protected' because it is being used by another process.</Message>
+          <StackTrace>   at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs:line 102&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibrarySyncService.RemoveProfileAsync(String accountId, Func`1 remove, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs:line 124&#xD;
+   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(Boolean removeProfile) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 202&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b114e2cb-2deb-4741-95e4-68e8679c2dfb" testId="d43044b0-cc2e-ac20-0ef8-5a61c5f85a9c" testName="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: False)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0732431" startTime="2026-10-22T06:02:07.4479927+03:00" endTime="2026-10-22T06:02:07.5328734+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b114e2cb-2deb-4741-95e4-68e8679c2dfb">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.IOException : The process cannot access the file 'C:\Users\Yzn\AppData\Local\hermes\cache\scratch\PenguinLauncher.Tests\727fc8e81ca147fab947acd00cd1e7d2\protected\8AC3842773F69F03607CC1667ECDF37F405FA617F52887DB3EAF4147821A7CA4.e6d41072edde4f479cce4c4a83b9cf1a.protected' because it is being used by another process.</Message>
+          <StackTrace>   at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs:line 102&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibrarySyncService.UnlinkAsync(String accountId, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs:line 99&#xD;
+   at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(Boolean removeProfile) in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs:line 203&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: False)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="d43044b0-cc2e-ac20-0ef8-5a61c5f85a9c">
+      <Execution id="b114e2cb-2deb-4741-95e4-68e8679c2dfb" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="LockedSnapshotDoesNotFailCommittedRevocation" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: True)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="41509ef1-f568-1359-b755-9146cf253c82">
+      <Execution id="7326f39f-06bb-485c-84b8-7b0f2adf6f4e" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests" name="LockedSnapshotDoesNotFailCommittedRevocation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="41509ef1-f568-1359-b755-9146cf253c82" executionId="7326f39f-06bb-485c-84b8-7b0f2adf6f4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d43044b0-cc2e-ac20-0ef8-5a61c5f85a9c" executionId="b114e2cb-2deb-4741-95e4-68e8679c2dfb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.13]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.24]       System.IO.IOException : The process cannot access the file 'C:\Users\Yzn\AppData\Local\hermes\cache\scratch\PenguinLauncher.Tests\727fc8e81ca147fab947acd00cd1e7d2\protected\8AC3842773F69F03607CC1667ECDF37F405FA617F52887DB3EAF4147821A7CA4.e6d41072edde4f479cce4c4a83b9cf1a.protected' because it is being used by another process.&#xD;
+[xUnit.net 00:00:00.24]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.24]            at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+[xUnit.net 00:00:00.24]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs(102,0): at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.24]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs(99,0): at PenguinLauncher.Services.LibrarySync.LibrarySyncService.UnlinkAsync(String accountId, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.24]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(203,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(Boolean removeProfile)&#xD;
+[xUnit.net 00:00:00.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.26]       System.IO.IOException : The process cannot access the file 'C:\Users\Yzn\AppData\Local\hermes\cache\scratch\PenguinLauncher.Tests\048cb1eb1499428b90878fc0e3d141ea\protected\8AC3842773F69F03607CC1667ECDF37F405FA617F52887DB3EAF4147821A7CA4.79dd7bcafcd140929af8c3320a18cd41.protected' because it is being used by another process.&#xD;
+[xUnit.net 00:00:00.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.26]            at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+[xUnit.net 00:00:00.26]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs(102,0): at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.26]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibrarySyncService.cs(124,0): at PenguinLauncher.Services.LibrarySync.LibrarySyncService.RemoveProfileAsync(String accountId, Func`1 remove, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.26]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibraryLifecycleTests.cs(202,0): at PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(Boolean removeProfile)&#xD;
+[xUnit.net 00:00:00.26]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.26]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:02:07.5346531+03:00">
+        <Text>[xUnit.net 00:00:00.24]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: False) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T06:02:07.5482587+03:00">
+        <Text>[xUnit.net 00:00:00.26]     PenguinLauncher.Tests.LibrarySync.LibraryLifecycleTests.LockedSnapshotDoesNotFailCommittedRevocation(removeProfile: True) [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

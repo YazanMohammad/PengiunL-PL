@@ -1,0 +1,13 @@
+{
+  "original": {
+    "src/PenguinLauncher/wwwroot/assets/index-B_76knR7.js": "8d45f0a6ccbc5f5193667b37252279ae8f26355b81521cfe468b3590cff741b4",
+    "src/PenguinLauncher/wwwroot/assets/index-npkNKYyz.css": "78c0bfcbfacab05a6379df2437b5703b627c5e30c61c4db6e487e2b813207ebe",
+    "src/PenguinLauncher/wwwroot/index.html": "753e3d9f89d32cdfe54f989b8ee814acdfcdeab72d4dfc4651ad1d47a8c1a786"
+  },
+  "fresh_build": {
+    "src/PenguinLauncher/wwwroot/index.html": "254e9c3892ce60e7d85acb8e43ac696fc3db0d92a47c43d6d6f9847e596e37a7",
+    "src/PenguinLauncher/wwwroot/assets/index-B_76knR7.js": "e57c9d60b87a0113d1b71666c6943986a113a8b3385059be285c80c65c41ffba",
+    "src/PenguinLauncher/wwwroot/assets/index-npkNKYyz.css": "65865e348e8d63ad5f08582197243e22f70aaf3064d8c0c2f8551d74c51ad041"
+  },
+  "exact_match": false
+}

@@ -1,0 +1,3 @@
+  Determining projects to restore...
+  Restored C:\Users\Yzn\AppData\Local\hermes\cache\scratch\penguin-project-study\verification-snapshot\tests\PenguinLauncher.Tests\PenguinLauncher.Tests.csproj (in 1.16 sec).
+  Restored C:\Users\Yzn\AppData\Local\hermes\cache\scratch\penguin-project-study\verification-snapshot\src\PenguinLauncher\PenguinLauncher.csproj (in 1.16 sec).

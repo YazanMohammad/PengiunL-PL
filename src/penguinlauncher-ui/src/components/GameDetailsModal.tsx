@@ -10,6 +10,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Play, Folder, Link2, User, Gamepad2, ShieldAlert, Zap, CheckCircle2, Download } from 'lucide-react';
 import type { Game, Account } from '../types';
+import { createAccountIndex, getGameAccounts } from '../lib/gameAccounts';
 
 interface GameDetailsModalProps {
   game: Game | null;
@@ -30,9 +31,7 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
 }) => {
   if (!game) return null;
 
-  const associatedAccounts = accounts.filter((a) =>
-    game.associatedAccountIds.includes(a.id)
-  );
+  const associatedAccounts = getGameAccounts(game, createAccountIndex(accounts));
 
   return (
     <Dialog open={!!game} onOpenChange={(open) => !open && onClose()}>
@@ -120,7 +119,7 @@ export const GameDetailsModal: React.FC<GameDetailsModalProps> = ({
 
             {associatedAccounts.length === 0 ? (
               <p className="text-muted-foreground italic text-xs">
-                No specific user profile recorded. Active launcher session will be used.
+                Ownership not detected for an available profile. This title is not included in any profile library. Sign in to the appropriate launcher profile, then rescan to check for ownership.
               </p>
             ) : (
               <div className="space-y-2">

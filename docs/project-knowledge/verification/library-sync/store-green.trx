@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="92c20445-5137-4e97-8f32-cf7986d5fe89" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:25:00" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:25:00.2215220+03:00" queuing="2026-10-22T00:25:00.2215221+03:00" start="2026-10-22T00:24:59.4182335+03:00" finish="2026-10-22T00:25:00.2247581+03:00" />
+  <TestSettings name="default" id="98b56afa-8d78-4c34-83c0-d3c571f67389">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_25_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a65e7972-7728-4bd6-9d3b-4e0352aa4c82" testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" testName="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0930843" startTime="2026-10-22T00:25:00.0408116+03:00" endTime="2026-10-22T00:25:00.1406713+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a65e7972-7728-4bd6-9d3b-4e0352aa4c82" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd">
+      <Execution id="a65e7972-7728-4bd6-9d3b-4e0352aa4c82" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests" name="CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" executionId="a65e7972-7728-4bd6-9d3b-4e0352aa4c82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.13]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.21]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.22]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.34]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

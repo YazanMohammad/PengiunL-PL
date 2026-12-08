@@ -1,7 +1,21 @@
-import type { Game, Account, LaunchRequest, LaunchResult, PreflightResponse, SystemInfo } from '../types';
+import type { Game, Account, Platform, LaunchRequest, LaunchResult, PreflightResponse, SystemInfo } from '../types';
 import { apiSession } from './session';
 
 const BASE_URL = '/api';
+
+export interface LibraryStatus {
+  accountId: string;
+  platform: Platform;
+  isLinked: boolean;
+  lastSyncedAtUtc: string | null;
+  gameCount: number;
+}
+
+export interface LibraryLinkInfo {
+  authorizationUrl: string | null;
+  credentialLabel: string;
+  instructions: string;
+}
 
 export async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const credential = apiSession.getCredential();
@@ -57,6 +71,24 @@ export async function request<T>(url: string, options?: RequestInit): Promise<T>
 }
 
 export const api = {
+  // Account libraries use the same session and 401 gate as all other requests.
+  getLibraryStatuses: () => request<LibraryStatus[]>('/libraries/status'),
+
+  getLibraryLinkInfo: (accountId: string) =>
+    request<LibraryLinkInfo>(`/libraries/${encodeURIComponent(accountId)}/link-info`),
+
+  linkLibrary: (accountId: string, credential: string) =>
+    request<void>(`/libraries/${encodeURIComponent(accountId)}/link`, {
+      method: 'POST',
+      body: JSON.stringify({ credential }),
+    }),
+
+  syncLibrary: (accountId: string) =>
+    request<void>(`/libraries/${encodeURIComponent(accountId)}/sync`, { method: 'POST' }),
+
+  unlinkLibrary: (accountId: string) =>
+    request<void>(`/libraries/${encodeURIComponent(accountId)}/link`, { method: 'DELETE' }),
+
   // System
   getSystemInfo: () =>
     request<SystemInfo>('/system/info'),

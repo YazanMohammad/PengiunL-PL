@@ -1,0 +1,32 @@
+[
+  {
+    "file": "ea-EaLibraryDataGatherer.cs",
+    "url": "https://raw.githubusercontent.com/Jeshibu/PlayniteExtensions/f4018a05819fff00b1d7c96be50a940aefabaa37/source/EaLibrary/EaLibraryDataGatherer.cs",
+    "bytes": 8428
+  },
+  {
+    "file": "ea-EaWebsite.cs",
+    "url": "https://raw.githubusercontent.com/Jeshibu/PlayniteExtensions/f4018a05819fff00b1d7c96be50a940aefabaa37/source/EaLibrary/Services/EaWebsite.cs",
+    "bytes": 11130
+  },
+  {
+    "file": "legendary-egs.py",
+    "url": "https://raw.githubusercontent.com/derrod/legendary/master/legendary/api/egs.py",
+    "bytes": 16133
+  },
+  {
+    "file": "ea-getPreloadedOwnedGames.cs",
+    "url": "https://raw.githubusercontent.com/Jeshibu/PlayniteExtensions/f4018a05819fff00b1d7c96be50a940aefabaa37/source/EaLibrary/Models/getPreloadedOwnedGames.cs",
+    "bytes": 3525
+  },
+  {
+    "file": "ea-EaClient.cs",
+    "url": "https://raw.githubusercontent.com/Jeshibu/PlayniteExtensions/f4018a05819fff00b1d7c96be50a940aefabaa37/source/EaLibrary/EaClient.cs",
+    "bytes": 949
+  },
+  {
+    "file": "playnite-epic-library.cs",
+    "url": "https://raw.githubusercontent.com/JosefNemec/PlayniteExtensions/master/source/Libraries/EpicLibrary/EpicLibrary.cs",
+    "bytes": 12638
+  }
+]

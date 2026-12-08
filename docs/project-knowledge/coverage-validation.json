@@ -1,0 +1,155 @@
+{
+  "verified_at": "2026-10-14T09:24:00.194101+03:00",
+  "head": "c0c2de3e173683822e872d1e18315db8d00d437f",
+  "files": 239,
+  "source_bytes": 4376531,
+  "source_lines": 44300,
+  "groups": [
+    {
+      "group": "docs-logs",
+      "files": 62,
+      "modes": {
+        "full-read": 41,
+        "structured-log-analysis": 21
+      }
+    },
+    {
+      "group": "docs-narrative",
+      "files": 80,
+      "modes": {
+        "full-read": 70,
+        "structured-log-analysis": 10
+      }
+    },
+    {
+      "group": "frontend",
+      "files": 48,
+      "modes": {
+        "generated-artifact-analysis": 2,
+        "full-read": 45,
+        "structured-analysis": 1
+      }
+    },
+    {
+      "group": "hosting-api-tests",
+      "files": 30,
+      "modes": {
+        "full-read": 30
+      }
+    },
+    {
+      "group": "scanners-storage-launch",
+      "files": 10,
+      "modes": {
+        "full-read": 10
+      }
+    },
+    {
+      "group": "swappers-helpers",
+      "files": 9,
+      "modes": {
+        "full-read": 9
+      }
+    }
+  ],
+  "inspection_modes": {
+    "full-read": 205,
+    "structured-log-analysis": 31,
+    "generated-artifact-analysis": 2,
+    "structured-analysis": 1
+  },
+  "evidence_references": 3972,
+  "missing_files": [],
+  "duplicate_files": [],
+  "invalid_evidence_references": [],
+  "source_hash_changes": [],
+  "git_status_before_save": "?? IDEA.md\n",
+  "truncated_source_artifacts": [
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/diff-check-final.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/diff-check.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/formatter.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-build.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-test.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/frontend-typecheck.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-1-logs/red-stage-2.log",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-green-boundary-and-guards.log",
+      "limitations": [
+        "The SAVED SOURCE is explicitly truncated; all retained bytes were analyzed, but original omitted sections cannot be recovered from this file."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-amended-raw-contexts.log",
+      "limitations": [
+        "The SAVED SOURCE is explicitly truncated; all retained bytes were analyzed, but original omitted sections cannot be recovered from this file."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-anonymous.log",
+      "limitations": [
+        "The SAVED SOURCE is explicitly truncated; all retained bytes were analyzed, but original omitted sections cannot be recovered from this file."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/api-caller-boundary/task-2-red-complete-boundary.log",
+      "limitations": [
+        "The SAVED SOURCE is explicitly truncated; all retained bytes were analyzed, but original omitted sections cannot be recovered from this file."
+      ]
+    },
+    {
+      "path": "docs/superpowers/reports/minimal-dark-ui/final-formatter.txt",
+      "limitations": [
+        "Only npm script bodies or truncated PowerShell excerpts are stated; exact top-level command/flags are unavailable."
+      ]
+    }
+  ],
+  "generated_assets_normalization": [
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-B_76knR7.js",
+      "same_after_line_endings_trailing_whitespace_and_blank_line_normalization": true
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-npkNKYyz.css",
+      "same_after_line_endings_trailing_whitespace_and_blank_line_normalization": true
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/index.html",
+      "same_after_line_endings_trailing_whitespace_and_blank_line_normalization": true
+    }
+  ]
+}

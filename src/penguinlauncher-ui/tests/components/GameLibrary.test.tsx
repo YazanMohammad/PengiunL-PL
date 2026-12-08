@@ -1,8 +1,9 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GameLibrary } from '../../src/components/GameLibrary';
 import { useGames } from '../../src/hooks/useGames';
 import { api } from '../../src/api/client';
+import { apiSession } from '../../src/api/session';
 import type { Account, Game } from '../../src/types';
 
 // The hook loads local/vendor state and the API launches real processes. Keep the
@@ -24,6 +25,73 @@ beforeEach(() => {
 });
 
 describe('library characterization', () => {
+  it('refreshes games when a successful library mutation finishes after its dialog closes', async () => {
+    apiSession.connect('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    let finish!: () => void;
+    const pending = new Promise<void>(resolve => { finish = resolve; });
+    vi.spyOn(api, 'getLibraryStatuses').mockResolvedValue([{ accountId: alice.id, platform: 'Steam', isLinked: true, lastSyncedAtUtc: null, gameCount: 1 }]);
+    vi.spyOn(api, 'syncLibrary').mockReturnValue(pending);
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Accounts' }));
+    const origin = await screen.findByRole('button', { name: 'Sync library for Alice' });
+    await waitFor(() => expect(origin).toBeEnabled());
+    fireEvent.click(origin);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sync library' }));
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Library for Alice' })).not.toBeInTheDocument());
+    await act(async () => finish());
+    await waitFor(() => expect(state.refetch).toHaveBeenCalledOnce());
+    expect(state.rescan).not.toHaveBeenCalled();
+  });
+
+  it('refreshes linked library data without a vendor rescan', async () => {
+    apiSession.connect('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    vi.spyOn(api, 'getLibraryStatuses').mockResolvedValue([{ accountId: alice.id, platform: 'Steam', isLinked: true, lastSyncedAtUtc: null, gameCount: 1 }]);
+    vi.spyOn(api, 'syncLibrary').mockResolvedValue(undefined);
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Accounts' }));
+    const origin = await screen.findByRole('button', { name: 'Sync library for Alice' });
+    await waitFor(() => expect(origin).toBeEnabled());
+    fireEvent.click(origin);
+    fireEvent.click(await screen.findByRole('button', { name: 'Sync library' }));
+    await waitFor(() => expect(state.refetch).toHaveBeenCalledOnce());
+    expect(state.rescan).not.toHaveBeenCalled();
+    expect(state.hotSwap).not.toHaveBeenCalled();
+  });
+
+  it('isolates each profile library to its actual associated games', () => {
+    state.games = [
+      alpha,
+      { ...alpha, id: 'bob-only', name: 'Bob Only', associatedAccountIds: ['bob'] },
+      { ...alpha, id: 'shared', name: 'Shared', associatedAccountIds: ['alice', 'BOB'] },
+      { ...alpha, id: 'unassociated', name: 'Unassociated', associatedAccountIds: [] },
+    ];
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Bob.*Steam/ }));
+    expect(screen.queryByRole('heading', { name: 'Unassociated' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent)).toEqual(['Bob Only', 'Shared']);
+    expect(screen.getByRole('button', { name: /Bob.*Steam/ })).toHaveTextContent('2');
+    fireEvent.click(screen.getByRole('button', { name: /Alice.*Steam/ }));
+    expect(screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent)).toEqual(['Alpha', 'Shared']);
+    expect(screen.getByRole('button', { name: /Alice.*Steam/ })).toHaveTextContent('2');
+  });
+  it('excludes cross-platform associations from profile libraries and counts', () => {
+    state.games = [alpha, { ...beta, associatedAccountIds: ['ALICE'] }];
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Alice.*Steam/ }));
+    expect(titles().map(h => h.textContent)).toEqual(['Alpha']);
+    expect(screen.getByRole('button', { name: /Alice.*Steam/ })).toHaveTextContent('1');
+  });
+
+  it('refreshes the selected profile library when its account disappears', () => {
+    const { rerender } = render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Alice.*Steam/ }));
+    expect(titles().map(h => h.textContent)).toEqual(['Alpha']);
+    state.accounts = [bob];
+    rerender(<GameLibrary />);
+    expect(titles()).toHaveLength(0);
+  });
+
   it('rescans through the hook and keeps an empty library understandable', () => {
     state.games = [];
     render(<GameLibrary />);
@@ -78,14 +146,116 @@ describe('library characterization', () => {
     expect(titles()).toHaveLength(2);
   });
 
-  it('targets the selected standby account and skips automatic preflight', async () => {
+  it('asks for a shared-title profile even with a selected standby account filter', async () => {
     state.games = [{ ...alpha, associatedAccountIds: ['alice', 'BOB'] }];
     render(<GameLibrary />);
     fireEvent.click(screen.getByRole('button', { name: /Bob.*Steam/ }));
-    expect(screen.getByText(/automatically hot-swap/)).toBeInTheDocument();
+    expect(screen.getByText(/Shared titles ask you to choose a profile/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-    await waitFor(() => expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: 'bob' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Account Conflict Resolution' }));
+    expect(dialog.getByText('Alice')).toBeInTheDocument();
+    expect(dialog.getByText('Bob')).toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
     expect(api.preflight).not.toHaveBeenCalled();
+    fireEvent.click(dialog.getByRole('button', { name: 'Launch' }));
+    await waitFor(() => expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: 'alice' }));
+  });
+
+  it('offers only distinct known same-platform owners in the shared-title chooser', () => {
+    const rogue = { ...bob, id: 'rogue', displayName: 'Wrong Platform', platform: 'Epic' as const };
+    state.accounts = [alice, { ...alice, id: 'ALICE', displayName: 'Duplicate Alice' }, bob, rogue];
+    state.games = [{ ...alpha, associatedAccountIds: ['ALICE', 'alice', 'BOB', 'rogue', 'unknown'] }];
+    render(<GameLibrary />);
+    fireEvent.click(within(screen.getByRole('main')).getByRole('button', { name: 'Play' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Account Conflict Resolution' }));
+    expect(dialog.queryByText('Wrong Platform')).not.toBeInTheDocument();
+    expect(dialog.queryByText('Duplicate Alice')).not.toBeInTheDocument();
+    expect(dialog.getByText('Alice')).toBeInTheDocument();
+    expect(dialog.getByText('Bob')).toBeInTheDocument();
+    expect(dialog.getAllByRole('button').filter(button => button.textContent !== 'Close')).toHaveLength(2);
+    expect(api.launch).not.toHaveBeenCalled();
+  });
+
+  it('refreshes an open chooser when an owning profile disappears', () => {
+    state.games = [{ ...alpha, associatedAccountIds: ['alice', 'bob'] }];
+    const { rerender } = render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(within(screen.getByRole('dialog')).getByText('Bob')).toBeInTheDocument();
+    state.accounts = [alice];
+    rerender(<GameLibrary />);
+    expect(within(screen.getByRole('dialog')).queryByText('Bob')).not.toBeInTheDocument();
+    expect(within(screen.getByRole('dialog')).getByText('Alice')).toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
+  });
+
+  it('asks for a profile before installing a shared title in a filtered library', async () => {
+    state.games = [{ ...alpha, isInstalled: false, associatedAccountIds: ['alice', 'bob'] }];
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Alice.*Steam/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'List View' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Install' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Account Conflict Resolution' }));
+    expect(api.launch).not.toHaveBeenCalled();
+    fireEvent.click(dialog.getByRole('button', { name: 'Switch & Install' }));
+    await waitFor(() => expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: 'bob' }));
+  });
+
+  it.each([true, false])('explicit details choice overrides the filter without another chooser (installed=%s)', async isInstalled => {
+    state.games = [{ ...alpha, isInstalled, associatedAccountIds: ['ALICE', 'bob'] }];
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Bob.*Steam/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
+    const details = within(screen.getByRole('dialog', { name: 'Alpha' }));
+    fireEvent.click(details.getByRole('button', { name: isInstalled ? 'Launch' : 'Install' }));
+    await waitFor(() => expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: 'alice' }));
+    expect(api.preflight).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog', { name: 'Account Conflict Resolution' })).not.toBeInTheDocument();
+  });
+
+  it.each([true, false])('automatic details action still asks for a shared profile (installed=%s)', async isInstalled => {
+    state.games = [{ ...alpha, isInstalled, associatedAccountIds: ['alice', 'bob'] }];
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: /Bob.*Steam/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
+    const origin = within(screen.getByRole('dialog', { name: 'Alpha' })).getByRole('button', { name: isInstalled ? 'Auto-Launch Title' : 'Auto-Install Title' });
+    origin.focus();
+    fireEvent.click(origin);
+    const chooser = screen.getByRole('dialog', { name: 'Account Conflict Resolution' });
+    expect(chooser).toContainElement(document.activeElement as HTMLElement);
+    expect(within(chooser).getByText('Alice')).toBeInTheDocument();
+    expect(within(chooser).getByText('Bob')).toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Account Conflict Resolution' })).not.toBeInTheDocument());
+    await waitFor(() => expect(origin).toHaveFocus());
+    expect(api.launch).not.toHaveBeenCalled();
+  });
+
+  it('refreshes detail ownership when a scan replaces the game associations', () => {
+    state.games = [{ ...alpha, associatedAccountIds: ['alice', 'bob'] }];
+    const { rerender } = render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Details' }));
+    expect(within(screen.getByRole('dialog', { name: 'Alpha' })).getByText('Bob')).toBeInTheDocument();
+    state.games = [{ ...alpha, associatedAccountIds: ['alice'] }];
+    rerender(<GameLibrary />);
+    const details = within(screen.getByRole('dialog', { name: 'Alpha' }));
+    expect(details.queryByText('Bob')).not.toBeInTheDocument();
+    expect(details.getByText('Owning User Profiles (1)')).toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
+  });
+
+  it.each(['grid', 'list'])('%s shared chooser cancellation restores the initiating action focus', async mode => {
+    state.games = [{ ...alpha, associatedAccountIds: ['alice', 'bob'] }];
+    render(<GameLibrary />);
+    if (mode === 'list') fireEvent.click(screen.getByRole('button', { name: 'List View' }));
+    const origin = screen.getByRole('button', { name: 'Play' });
+    origin.focus();
+    fireEvent.click(origin);
+    expect(screen.getByRole('dialog', { name: 'Account Conflict Resolution' })).toContainElement(document.activeElement as HTMLElement);
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    await waitFor(() => expect(origin).toHaveFocus());
+    expect(api.launch).not.toHaveBeenCalled();
   });
 
   it('asks for a profile before launching a multi-owner title', async () => {
@@ -96,6 +266,32 @@ describe('library characterization', () => {
     expect(api.launch).not.toHaveBeenCalled();
     fireEvent.click(dialog.getByRole('button', { name: 'Switch & Play' }));
     await waitFor(() => expect(api.launch).toHaveBeenCalledExactlyOnceWith({ gameId: 'alpha', accountId: 'bob' }));
+  });
+
+  it('removes stale and non-owning candidates from a server preflight chooser', async () => {
+    const unknown = { ...bob, id: 'unknown', displayName: 'Removed User' };
+    vi.mocked(api.preflight).mockResolvedValue({ hasConflict: true, conflict: { gameId: 'alpha', gameName: 'Alpha', availableAccounts: [alice, bob, unknown] } });
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Account Conflict Resolution' }));
+    expect(dialog.queryByText('Removed User')).not.toBeInTheDocument();
+    expect(dialog.queryByText('Bob')).not.toBeInTheDocument();
+    expect(dialog.getByText('Alice')).toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
+  });
+
+  it('explains an unavailable preflight profile without offering stale launch actions', async () => {
+    state.games = [{ ...alpha, associatedAccountIds: ['removed'] }];
+    const removed = { ...bob, id: 'removed', displayName: 'Removed User' };
+    vi.mocked(api.preflight).mockResolvedValue({ hasConflict: true, conflict: { gameId: 'alpha', gameName: 'Alpha', availableAccounts: [removed] } });
+    render(<GameLibrary />);
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Account Conflict Resolution' }));
+    expect(dialog.getByRole('alert')).toHaveTextContent('Ownership not detected');
+    expect(dialog.queryByText(/Multiple launcher profiles own/)).not.toBeInTheDocument();
+    expect(dialog.queryByText('Removed User')).not.toBeInTheDocument();
+    expect(dialog.queryByRole('button', { name: /Launch|Switch/ })).not.toBeInTheDocument();
+    expect(api.launch).not.toHaveBeenCalled();
   });
 
   it('honors a server preflight conflict before a launch', async () => {

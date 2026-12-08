@@ -1,0 +1,366 @@
+commit 3c1f2c32d9156ac4669771afb36d9e607617def4
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 14:38:31 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 14:38:31 2026 +0300
+
+    chore: record existing project baseline for roadmap work
+
+ .gitignore                                         |   19 +
+ PenguinLauncher.sln                                |   18 +
+ src/PenguinLauncher/Endpoints/AccountEndpoints.cs  |  228 ++
+ src/PenguinLauncher/Endpoints/GameEndpoints.cs     |   37 +
+ src/PenguinLauncher/Endpoints/LaunchEndpoints.cs   |   56 +
+ src/PenguinLauncher/Helpers/ProcessHelper.cs       |  128 +
+ src/PenguinLauncher/Helpers/RegistryHelper.cs      |  118 +
+ src/PenguinLauncher/Helpers/VdfParser.cs           |  129 +
+ src/PenguinLauncher/Models/Account.cs              |   20 +
+ src/PenguinLauncher/Models/AppState.cs             |   12 +
+ src/PenguinLauncher/Models/Game.cs                 |   19 +
+ src/PenguinLauncher/Models/LaunchRequest.cs        |   18 +
+ src/PenguinLauncher/Models/Platform.cs             |   10 +
+ src/PenguinLauncher/PenguinLauncher.csproj         |   24 +
+ src/PenguinLauncher/Program.cs                     |  212 ++
+ .../AccountSwapper/AccountSwapperService.cs        |   87 +
+ .../Services/AccountSwapper/EAAccountSwapper.cs    |  366 ++
+ .../Services/AccountSwapper/EpicAccountSwapper.cs  |  385 +++
+ .../Services/AccountSwapper/IAccountSwapper.cs     |   16 +
+ .../Services/AccountSwapper/RiotAccountSwapper.cs  |  335 ++
+ .../Services/AccountSwapper/SteamAccountSwapper.cs |  345 ++
+ .../Services/GameScanner/EAGameScanner.cs          |  303 ++
+ .../Services/GameScanner/EpicGameScanner.cs        |  319 ++
+ .../Services/GameScanner/GameScannerService.cs     |  154 +
+ .../Services/GameScanner/IGameScanner.cs           |   14 +
+ .../Services/GameScanner/LinuxDesktopScanner.cs    |  155 +
+ .../Services/GameScanner/RiotGameScanner.cs        |  218 ++
+ .../Services/GameScanner/SteamGameScanner.cs       |  639 ++++
+ .../Services/GameScanner/SteamMetadataService.cs   |  238 ++
+ .../Services/LaunchManager/LaunchManagerService.cs |  247 ++
+ .../Services/Storage/JsonStorageService.cs         |   62 +
+ src/penguinlauncher-ui/index.html                  |   15 +
+ src/penguinlauncher-ui/package-lock.json           | 3615 ++++++++++++++++++++
+ src/penguinlauncher-ui/package.json                |   33 +
+ src/penguinlauncher-ui/postcss.config.js           |    6 +
+ src/penguinlauncher-ui/src/App.tsx                 |    8 +
+ src/penguinlauncher-ui/src/api/client.ts           |  107 +
+ .../src/components/AccountSelectorModal.tsx        |  104 +
+ .../src/components/AccountsManagerModal.tsx        |  804 +++++
+ src/penguinlauncher-ui/src/components/GameCard.tsx |  259 ++
+ .../src/components/GameDetailsModal.tsx            |  220 ++
+ .../src/components/GameLibrary.tsx                 |  564 +++
+ .../src/components/GameListItem.tsx                |  231 ++
+ .../src/components/HeroSpotlight.tsx               |  161 +
+ src/penguinlauncher-ui/src/components/Sidebar.tsx  |  284 ++
+ src/penguinlauncher-ui/src/components/TopBar.tsx   |  226 ++
+ src/penguinlauncher-ui/src/components/ui/badge.tsx |   47 +
+ .../src/components/ui/button.tsx                   |   63 +
+ src/penguinlauncher-ui/src/components/ui/card.tsx  |   75 +
+ .../src/components/ui/dialog.tsx                   |  119 +
+ .../src/components/ui/dropdown-menu.tsx            |  116 +
+ src/penguinlauncher-ui/src/components/ui/input.tsx |   24 +
+ src/penguinlauncher-ui/src/components/ui/tabs.tsx  |   52 +
+ .../src/components/ui/tooltip.tsx                  |   27 +
+ src/penguinlauncher-ui/src/hooks/useGames.ts       |   89 +
+ src/penguinlauncher-ui/src/index.css               |  111 +
+ src/penguinlauncher-ui/src/lib/utils.ts            |    6 +
+ src/penguinlauncher-ui/src/main.tsx                |   10 +
+ src/penguinlauncher-ui/src/types/index.ts          |   60 +
+ src/penguinlauncher-ui/tailwind.config.js          |   98 +
+ src/penguinlauncher-ui/tsconfig.json               |   21 +
+ src/penguinlauncher-ui/vite.config.ts              |   15 +
+ 62 files changed, 12501 insertions(+)
+
+commit 4ba808bf76ec9bc878a8838a08cca14c5b918848
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 15:08:52 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 15:08:52 2026 +0300
+
+    test: characterize backend parser and JSON contracts
+
+ PenguinLauncher.sln                                |  6 ++
+ .../Fixtures/TemporaryDirectory.cs                 | 61 ++++++++++++++++++++
+ .../Fixtures/TemporaryDirectoryTests.cs            | 23 ++++++++
+ .../Helpers/VdfParserTests.cs                      | 53 +++++++++++++++++
+ .../Models/JsonContractTests.cs                    | 66 ++++++++++++++++++++++
+ .../PenguinLauncher.Tests.csproj                   | 27 +++++++++
+ 6 files changed, 236 insertions(+)
+
+commit 64360c5d079feba402be11816b5ded4e28f577ad
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 15:20:26 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 15:20:26 2026 +0300
+
+    test: cover account and launch request guards safely
+
+ .../Endpoints/RequestGuardTests.cs                 | 124 +++++++++++++++++++++
+ .../Fixtures/GuardApiFixture.cs                    |  96 ++++++++++++++++
+ .../Fixtures/RejectingAccountSwapper.cs            |  28 +++++
+ 3 files changed, 248 insertions(+)
+
+commit 06f1ca07a42afef1a10d47c510fff44f0c6a32cc
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 15:35:28 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 15:35:28 2026 +0300
+
+    test: characterize frontend requests and account selection
+
+ src/penguinlauncher-ui/package-lock.json           | 1257 +++++++++++++++++++-
+ src/penguinlauncher-ui/package.json                |   13 +-
+ src/penguinlauncher-ui/tests/api/client.test.ts    |   96 ++
+ .../tests/components/AccountSelectorModal.test.tsx |   92 ++
+ src/penguinlauncher-ui/tests/isolation.test.tsx    |   32 +
+ src/penguinlauncher-ui/tests/setup.ts              |   17 +
+ src/penguinlauncher-ui/tsconfig.test.json          |    7 +
+ src/penguinlauncher-ui/vitest.config.ts            |   15 +
+ 8 files changed, 1524 insertions(+), 5 deletions(-)
+
+commit 7279e46411ca59bde96bc766a1a0d0263267423b
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 21:17:22 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 21:17:22 2026 +0300
+
+    feat: define immutable local API session policy
+
+ src/PenguinLauncher/Hosting/ApiSessionPolicy.cs    | 132 ++++++++++
+ src/PenguinLauncher/Hosting/LaunchMode.cs          |  14 ++
+ .../Hosting/ApiSessionPolicyTests.cs               | 269 +++++++++++++++++++++
+ 3 files changed, 415 insertions(+)
+
+commit 860257f2b78730d71777a0105e4303accbacbd6a
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 21:40:03 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 21:40:03 2026 +0300
+
+    feat: enforce authenticated local API requests
+
+ src/PenguinLauncher/Hosting/LocalApiBoundary.cs    | 107 ++++++
+ .../Endpoints/AuthenticatedRequestGuardTests.cs    |  85 +++++
+ .../Fixtures/ApiBoundaryFixture.cs                 | 121 ++++++
+ .../Fixtures/GuardApiFixture.cs                    |  12 +-
+ .../Hosting/LocalApiBoundaryTests.cs               | 421 +++++++++++++++++++++
+ 5 files changed, 744 insertions(+), 2 deletions(-)
+
+commit 1b2aa69d5c5f8e6fdb197e01520a5a5288005d79
+Author:     Codex <codex@openai.com>
+AuthorDate: Sat Oct 3 21:47:22 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sat Oct 3 21:47:22 2026 +0300
+
+    test: preserve JSON fallback for dotted API paths
+
+ .../Fixtures/ApiBoundaryFixture.cs                 |  3 +++
+ .../Hosting/LocalApiBoundaryTests.cs               | 23 ++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+commit 9d99d8fcc140d0db2a262e09089d1232648864ee
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 01:03:22 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 01:03:22 2026 +0300
+
+    feat: authenticate client requests with session capability
+
+ src/penguinlauncher-ui/src/api/client.ts         |  24 ++-
+ src/penguinlauncher-ui/src/api/session.ts        | 102 +++++++++++
+ src/penguinlauncher-ui/tests/api/client.test.ts  | 152 +++++++++++++++-
+ src/penguinlauncher-ui/tests/api/session.test.ts | 210 +++++++++++++++++++++++
+ src/penguinlauncher-ui/tests/setup.ts            |  11 ++
+ 5 files changed, 490 insertions(+), 9 deletions(-)
+
+commit 698ee42cb76c4fc093f9409f4078dd25f9f0d41a
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 01:20:16 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 01:20:16 2026 +0300
+
+    feat: gate launcher UI on authenticated session
+
+ .../src/components/ApiSessionGate.tsx              |  43 ++++
+ src/penguinlauncher-ui/src/main.tsx                |   8 +-
+ src/penguinlauncher-ui/src/vite-env.d.ts           |   1 +
+ .../tests/components/ApiSessionGate.test.tsx       | 230 +++++++++++++++++++++
+ 4 files changed, 281 insertions(+), 1 deletion(-)
+
+commit 91245ba09c9bce111d705aa22730bc6bd0493005
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 01:47:43 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 01:47:43 2026 +0300
+
+    feat: integrate authenticated native and headless hosts
+
+ docs/development-api.md                            | 106 +++++++
+ src/PenguinLauncher/Hosting/LocalApiHost.cs        |  42 +++
+ src/PenguinLauncher/Program.cs                     | 150 ++++-----
+ .../Fixtures/RecordingConnectionListenerFactory.cs |  58 ++++
+ .../Hosting/LocalApiHostTests.cs                   | 341 +++++++++++++++++++++
+ 5 files changed, 624 insertions(+), 73 deletions(-)
+
+commit a21dcc1113b84824824ee3ca5b0eb83b61feb71d
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 06:33:09 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 06:33:09 2026 +0300
+
+    fix: preserve development CORS through exception handling
+
+ src/PenguinLauncher/Hosting/LocalApiBoundary.cs    | 10 +++++--
+ .../Fixtures/ApiBoundaryFixture.cs                 | 14 +++++++++
+ .../Hosting/LocalApiBoundaryTests.cs               | 33 ++++++++++++++++++++++
+ 3 files changed, 55 insertions(+), 2 deletions(-)
+
+commit 000f0b0970a04b501af5ce8a653c4668f7c1bee0
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 06:34:05 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 06:34:05 2026 +0300
+
+    fix: restore headless host disposal ownership
+
+ src/PenguinLauncher/Hosting/LocalApiHost.cs        | 13 +++-
+ .../Hosting/LocalApiHostTests.cs                   | 75 +++++++++++++++++++++-
+ 2 files changed, 82 insertions(+), 6 deletions(-)
+
+commit a7a8c1b7ff28c40ef2ae62945ff6f6b84b8fb8f0
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 06:34:24 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 06:34:24 2026 +0300
+
+    test: prove listener reload isolation without delays
+
+ .../Hosting/LocalApiHostTests.cs                      | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+commit e79350deec3a1448c02e7ccb9f433cb52d3d1372
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 07:39:50 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 07:39:50 2026 +0300
+
+    style(ui): establish flat dark theme and restrained controls
+
+ src/penguinlauncher-ui/src/components/ui/badge.tsx |  12 +-
+ .../src/components/ui/button.tsx                   |  14 +--
+ src/penguinlauncher-ui/src/index.css               | 121 ++++++---------------
+ .../tests/components/DarkTheme.test.tsx            |  15 +++
+ 4 files changed, 62 insertions(+), 100 deletions(-)
+
+commit aee2d003946e9c3297d7143aa1e6e6294a07a479
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 07:42:01 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 07:42:01 2026 +0300
+
+    style(ui): present an artwork-led accessible game library
+
+ src/penguinlauncher-ui/src/components/GameCard.tsx | 258 ++++-------------
+ .../src/components/GameLibrary.tsx                 | 105 +++----
+ .../src/components/GameListItem.tsx                | 223 ++++-----------
+ .../src/components/HeroSpotlight.tsx               | 161 -----------
+ src/penguinlauncher-ui/src/components/Sidebar.tsx  | 306 ++++-----------------
+ src/penguinlauncher-ui/src/components/TopBar.tsx   | 245 +++++------------
+ .../tests/components/GameLibrary.test.tsx          | 188 +++++++++++++
+ .../tests/components/LibraryControls.test.tsx      |  84 ++++++
+ 8 files changed, 532 insertions(+), 1038 deletions(-)
+
+commit b7849a252df7c4cbbf572f5dcedffcd8957bc9b4
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 07:49:06 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 07:49:06 2026 +0300
+
+    fix(ui): open details from all list row metadata
+
+ .../src/components/GameListItem.tsx                | 28 +++++++++++-----------
+ .../tests/components/GameLibrary.test.tsx          |  8 +++++++
+ .../tests/components/LibraryControls.test.tsx      | 23 +++++++++++++++++-
+ 3 files changed, 44 insertions(+), 15 deletions(-)
+
+commit b7b87d0d3519a2c8fd95ff1ee6821df3754205e5
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 16:04:46 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 16:04:46 2026 +0300
+
+    feat(ui): unify flat dark dialogs and accessible account forms
+
+ .../src/components/AccountSelectorModal.tsx        |  22 +-
+ .../src/components/AccountsManagerModal.tsx        | 240 ++++++++++-----------
+ .../src/components/ApiSessionGate.tsx              |  28 ++-
+ .../src/components/GameDetailsModal.tsx            |  52 ++---
+ .../src/components/ui/dialog.tsx                   |  10 +-
+ .../src/components/ui/dropdown-menu.tsx            |   8 +-
+ src/penguinlauncher-ui/src/components/ui/input.tsx |   2 +-
+ src/penguinlauncher-ui/src/components/ui/tabs.tsx  |   4 +-
+ .../src/components/ui/tooltip.tsx                  |   2 +-
+ .../tests/components/AccountSelectorModal.test.tsx |   9 +
+ .../tests/components/ApiSessionGate.test.tsx       |   8 +
+ .../tests/components/DialogPresentation.test.tsx   | 211 ++++++++++++++++++
+ 12 files changed, 407 insertions(+), 189 deletions(-)
+
+commit 8249b168b5c391ea45af8e3a96dd18b4ca458ba2
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 16:31:14 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 16:31:14 2026 +0300
+
+    fix(ui): restore controlled dialog focus and scope form errors
+
+ .../src/components/AccountsManagerModal.tsx        |  25 ++---
+ .../src/components/ui/dialog.tsx                   |  59 ++++++++++-
+ .../tests/components/DialogPresentation.test.tsx   | 111 +++++++++++++++++++++
+ .../tests/components/GameLibrary.test.tsx          |  24 +++++
+ 4 files changed, 204 insertions(+), 15 deletions(-)
+
+commit a3984d051939aeebc5fc4e3ecc0651210f5754b4
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 16:31:16 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 16:31:16 2026 +0300
+
+    test(ui): characterize approved dark palette tokens
+
+ .../tests/components/DarkTheme.test.tsx            | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+
+commit a2a6245b5c2d0b29ad4496f7736de90fa2011879
+Author:     Codex <codex@openai.com>
+AuthorDate: Sun Oct 4 16:49:30 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Sun Oct 4 16:49:30 2026 +0300
+
+    docs: record dark UI acceptance and fresh verification limits
+
+ .../plans/2026-10-04-minimal-dark-ui.md            | 34 +++++++++++-----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+commit 910e39681c4c9d7c8cb0b4f8fecf9746fff74e59
+Author:     Codex <codex@openai.com>
+AuthorDate: Mon Oct 5 00:12:16 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Mon Oct 5 00:12:16 2026 +0300
+
+    docs: add full project README and initial prerelease notes
+
+ README.md               | 268 ++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/releases/v0.1.0.md |  33 ++++++
+ 2 files changed, 301 insertions(+)
+
+commit c0c2de3e173683822e872d1e18315db8d00d437f
+Author:     Codex <codex@openai.com>
+AuthorDate: Mon Oct 5 00:16:05 2026 +0300
+Commit:     Codex <codex@openai.com>
+CommitDate: Mon Oct 5 00:16:05 2026 +0300
+
+    docs: clarify automatic switching and immediate logout risks
+
+ README.md               | 13 ++++++++-----
+ docs/releases/v0.1.0.md |  2 ++
+ 2 files changed, 10 insertions(+), 5 deletions(-)

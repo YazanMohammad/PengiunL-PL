@@ -10,6 +10,12 @@ const game: Game = { id: 'synthetic', name: 'Synthetic Game', platform: 'Steam',
 const alice: Account = { id: 'alice', displayName: 'Alice', platform: 'Steam', platformUserId: 'synthetic-alice', isActive: true, sessionBackupPath: null, lastLogin: null };
 
 describe('library controls', () => {
+  it.each(['card', 'row'])('%s does not label an unassociated title as owned by a launcher profile', kind => {
+    const props = { game, onPlay: vi.fn(), onDetails: vi.fn(), onSelect: vi.fn(), accounts: [alice] };
+    render(kind === 'card' ? <GameCard {...props} density="standard" /> : <GameListItem {...props} isSelected={false} />);
+    expect(screen.getByRole('button', { name: 'Open details for Synthetic Game' })).not.toHaveTextContent('Alice');
+    expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+  });
   it.each([
     { label: 'Alice', isInstalled: true },
     { label: 'Installed', isInstalled: true },

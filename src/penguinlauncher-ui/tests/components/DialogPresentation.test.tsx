@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../
 import { AccountsManagerModal } from '../../src/components/AccountsManagerModal';
 import { GameDetailsModal } from '../../src/components/GameDetailsModal';
 import { apiSession } from '../../src/api/session';
+import { api } from '../../src/api/client';
 import type { Account, Game } from '../../src/types';
 
 const alice: Account = { id: 'alice', displayName: 'Alice', platform: 'Steam', platformUserId: 'synthetic-a', isActive: true, sessionBackupPath: null, lastLogin: null };
@@ -18,6 +19,7 @@ const TOKEN = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const response = (data: unknown) => new Response(JSON.stringify(data));
 
 function manager(overrides: Partial<React.ComponentProps<typeof AccountsManagerModal>> = {}) {
+  vi.spyOn(api, 'getLibraryStatuses').mockResolvedValue([]);
   const props = { open: true, onOpenChange: vi.fn(), accounts: [alice, bob], games: [game], onSwapAccount: vi.fn().mockResolvedValue(undefined), onRefresh: vi.fn(), swappingAccountId: null, onViewAccountGames: vi.fn(), ...overrides };
   render(<AccountsManagerModal {...props} />);
   return props;
@@ -145,6 +147,21 @@ describe('shared presentation contracts', () => {
 });
 
 describe('account manager presentation and preserved workflows', () => {
+  it('counts and previews only games associated with each same-platform profile', () => {
+    const epic: Account = { ...bob, id: 'epic', displayName: 'Epic User', platform: 'Epic' };
+    manager({ accounts: [alice, bob, epic], games: [
+      { ...game, associatedAccountIds: ['ALICE', 'bob', 'BOB'] },
+      { ...game, id: 'unassociated', name: 'Unassociated', associatedAccountIds: [] },
+      { ...game, id: 'wrong-platform', name: 'Wrong Platform', associatedAccountIds: ['epic'] },
+    ] });
+    const bobRow = within(screen.getByRole('button', { name: 'Rename Bob' }).parentElement!.parentElement!);
+    expect(bobRow.getByText('1 game')).toBeInTheDocument();
+    expect(bobRow.getByText('Synthetic Game')).toBeInTheDocument();
+    expect(bobRow.queryByText('Unassociated')).not.toBeInTheDocument();
+    const epicRow = within(screen.getByRole('button', { name: 'Rename Epic User' }).parentElement!.parentElement!);
+    expect(epicRow.getByText('0 games')).toBeInTheDocument();
+    expect(epicRow.queryByText('Wrong Platform')).not.toBeInTheDocument();
+  });
   it.each([
     ['Add Profile', 'Add Account Profile'],
     ['Capture Active', 'Capture Active Session'],
@@ -283,6 +300,19 @@ describe('account manager presentation and preserved workflows', () => {
 });
 
 describe('game details presentation and preserved actions', () => {
+  it('resolves only distinct known same-platform owners regardless of ID case', () => {
+    const onPlay = vi.fn();
+    const shared = { ...game, associatedAccountIds: ['ALICE', 'alice', 'BOB', 'rogue', 'unknown'] };
+    const rogue: Account = { ...bob, id: 'rogue', displayName: 'Wrong Platform', platform: 'Epic' };
+    render(<GameDetailsModal game={shared} accounts={[alice, { ...alice, id: 'ALICE', displayName: 'Duplicate Alice' }, bob, rogue]} onClose={vi.fn()} onPlay={onPlay} onMapAccount={vi.fn()} launching={false} />);
+    expect(screen.getByText('Owning User Profiles (2)')).toBeInTheDocument();
+    expect(screen.getByText('Alice')).toBeInTheDocument();
+    expect(screen.getByText('Bob')).toBeInTheDocument();
+    expect(screen.queryByText('Wrong Platform')).not.toBeInTheDocument();
+    expect(screen.queryByText('Duplicate Alice')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch & Play' }));
+    expect(onPlay).toHaveBeenCalledExactlyOnceWith(shared, 'bob');
+  });
   it('details are flat and retain account-targeted and automatic launch arguments', () => {
     const onPlay = vi.fn();
     render(<GameDetailsModal game={game} accounts={[alice, bob]} onClose={vi.fn()} onPlay={onPlay} onMapAccount={vi.fn()} launching={false} />);
@@ -313,7 +343,7 @@ describe('game details presentation and preserved actions', () => {
     const onPlay = vi.fn();
     const unowned = { ...game, isInstalled: false, associatedAccountIds: [] };
     render(<GameDetailsModal game={unowned} accounts={[]} onClose={onClose} onPlay={onPlay} onMapAccount={vi.fn()} launching={false} />);
-    expect(screen.getByText(/Active launcher session will be used/)).toBeInTheDocument();
+    expect(screen.getByText(/Ownership not detected/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Auto-Install Title' }));
     expect(onPlay).toHaveBeenCalledExactlyOnceWith(unowned);
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });

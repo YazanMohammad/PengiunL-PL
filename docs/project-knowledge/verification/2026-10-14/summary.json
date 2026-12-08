@@ -1,0 +1,170 @@
+{
+  "environment": {
+    "dotnet_sdk": "10.0.401",
+    "node": "24.20.0",
+    "npm": "11.19.0"
+  },
+  "backend_tests": 355,
+  "frontend_tests": 169,
+  "formatter_whitespace_diagnostics": 165,
+  "formatter_diagnostic_files": {
+    "src\\PenguinLauncher\\Program.cs": 70,
+    "src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs": 95
+  },
+  "npm_audit_metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 7,
+      "critical": 2,
+      "total": 13
+    },
+    "dependencies": {
+      "prod": 57,
+      "dev": 268,
+      "optional": 50,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 324
+    }
+  },
+  "npm_affected_packages": [
+    "@vitest/mocker",
+    "braces",
+    "chokidar",
+    "esbuild",
+    "fast-glob",
+    "micromatch",
+    "postcss-nested",
+    "postcss-selector-parser",
+    "source-map-js",
+    "tailwindcss",
+    "tinypool",
+    "vite",
+    "vitest"
+  ],
+  "npm_advisories": [
+    {
+      "package": "vitest",
+      "title": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    {
+      "package": "braces",
+      "title": "braces vulnerable to stack-exhaustion denial of service through deeply nested patterns",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm"
+    },
+    {
+      "package": "esbuild",
+      "title": "esbuild enables any website to send any requests to the development server and read the response",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+    },
+    {
+      "package": "postcss-selector-parser",
+      "title": "PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf"
+    },
+    {
+      "package": "source-map-js",
+      "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+    },
+    {
+      "package": "tinypool",
+      "title": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+      "severity": "critical",
+      "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3"
+    },
+    {
+      "package": "tinypool",
+      "title": "Tinypool: Prototype Pollution Gadget to RCE in run() options",
+      "severity": "critical",
+      "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr"
+    },
+    {
+      "package": "vite",
+      "title": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4w7w-66w2-5vf9"
+    },
+    {
+      "package": "vite",
+      "title": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-v6wh-96g9-6wx3"
+    },
+    {
+      "package": "vite",
+      "title": "vite: `server.fs.deny` bypass on Windows alternate paths",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-fx2h-pf6j-xcff"
+    }
+  ],
+  "asset_comparison": [
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-B_76knR7.js",
+      "same_bytes": false,
+      "same_normalized_newlines": false
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/assets/index-npkNKYyz.css",
+      "same_bytes": false,
+      "same_normalized_newlines": true
+    },
+    {
+      "path": "src/PenguinLauncher/wwwroot/index.html",
+      "same_bytes": false,
+      "same_normalized_newlines": false
+    }
+  ],
+  "idea_readme_same_text": true,
+  "source_files_unchanged": true,
+  "commands": [
+    {
+      "name": "fresh-dotnet-restore",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-backend-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-release-build",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-npm-ci",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-format",
+      "exit_code": 2
+    },
+    {
+      "name": "fresh-dotnet-audit",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-ui-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-ui-typecheck",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-ui-build",
+      "exit_code": 0
+    },
+    {
+      "name": "fresh-npm-audit",
+      "exit_code": 1
+    }
+  ]
+}

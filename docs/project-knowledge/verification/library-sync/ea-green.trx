@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="b5c8cabf-28fc-4f2b-82e3-864171fd8522" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:31:00" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:31:00.6695091+03:00" queuing="2026-10-22T00:31:00.6695092+03:00" start="2026-10-22T00:30:59.9692784+03:00" finish="2026-10-22T00:31:00.6728015+03:00" />
+  <TestSettings name="default" id="03027632-5b30-4300-a862-d6c8eff770ee">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_31_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a7129712-e318-48a6-8dde-a56e7507edab" testId="a7ef9210-0559-ca63-e6fc-8d9b6c2e4784" testName="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.EaVerifiesEveryPageAndPreservesSubscriptionAccessKind" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0307767" startTime="2026-10-22T00:31:00.5444907+03:00" endTime="2026-10-22T00:31:00.5700018+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7129712-e318-48a6-8dde-a56e7507edab" />
+    <UnitTestResult executionId="629f65a0-5a0d-49b8-a23e-daa517c93a4c" testId="f73ffaf8-9e38-73d4-8ffc-80fa34135fa2" testName="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.EpicVerifiesIdentityAndFollowsLibraryCursorWithCatalogIds" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0175437" startTime="2026-10-22T00:31:00.5141011+03:00" endTime="2026-10-22T00:31:00.5363644+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="629f65a0-5a0d-49b8-a23e-daa517c93a4c" />
+    <UnitTestResult executionId="7f51c7fa-cf5b-4978-a292-fd17d88d4bdf" testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" testName="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0751622" startTime="2026-10-22T00:31:00.5131157+03:00" endTime="2026-10-22T00:31:00.5935474+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f51c7fa-cf5b-4978-a292-fd17d88d4bdf" />
+    <UnitTestResult executionId="56b4547d-e88d-400e-b275-86d4be399eb8" testId="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb" testName="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0025868" startTime="2026-10-22T00:31:00.5441351+03:00" endTime="2026-10-22T00:31:00.5441680+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56b4547d-e88d-400e-b275-86d4be399eb8" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb">
+      <Execution id="56b4547d-e88d-400e-b275-86d4be399eb8" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests" name="SteamReadsOnlySpecifiedUsersCompleteOwnedLibrary" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.EpicVerifiesIdentityAndFollowsLibraryCursorWithCatalogIds" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="f73ffaf8-9e38-73d4-8ffc-80fa34135fa2">
+      <Execution id="629f65a0-5a0d-49b8-a23e-daa517c93a4c" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests" name="EpicVerifiesIdentityAndFollowsLibraryCursorWithCatalogIds" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests.EaVerifiesEveryPageAndPreservesSubscriptionAccessKind" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="a7ef9210-0559-ca63-e6fc-8d9b6c2e4784">
+      <Execution id="a7129712-e318-48a6-8dde-a56e7507edab" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.PlatformLibraryClientTests" name="EaVerifiesEveryPageAndPreservesSubscriptionAccessKind" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests.CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd">
+      <Execution id="7f51c7fa-cf5b-4978-a292-fd17d88d4bdf" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibraryStoreTests" name="CredentialsAndAccountLibraryRoundTripWithoutPlaintextSecrets" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a7ef9210-0559-ca63-e6fc-8d9b6c2e4784" executionId="a7129712-e318-48a6-8dde-a56e7507edab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f73ffaf8-9e38-73d4-8ffc-80fa34135fa2" executionId="629f65a0-5a0d-49b8-a23e-daa517c93a4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c75cf46d-9223-0f6b-fc75-7eae9d61ccdd" executionId="7f51c7fa-cf5b-4978-a292-fd17d88d4bdf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a41c34e0-109e-a5cd-056c-6fd45b6b5ddb" executionId="56b4547d-e88d-400e-b275-86d4be399eb8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.20]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.22]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.31]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

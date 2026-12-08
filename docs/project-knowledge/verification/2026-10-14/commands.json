@@ -1,0 +1,159 @@
+[
+  {
+    "name": "fresh-dotnet-restore",
+    "command": [
+      "dotnet",
+      "restore",
+      "PenguinLauncher.sln"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot",
+    "started": "2026-10-14T09:05:59.405392+03:00",
+    "exit_code": 0,
+    "log": "fresh-dotnet-restore.txt",
+    "tail": "  Determining projects to restore...\n  Restored C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\tests\\PenguinLauncher.Tests\\PenguinLauncher.Tests.csproj (in 1.16 sec).\n  Restored C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj (in 1.16 sec).\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-dotnet-restore.log"
+  },
+  {
+    "name": "fresh-backend-tests",
+    "command": [
+      "dotnet",
+      "test",
+      "PenguinLauncher.sln",
+      "--no-restore",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot",
+    "started": "2026-10-14T09:06:01.510449+03:00",
+    "exit_code": 0,
+    "log": "fresh-backend-tests.txt",
+    "tail": "  PenguinLauncher -> C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\bin\\Debug\\net10.0\\win-x64\\PenguinLauncher.dll\n  PenguinLauncher.Tests -> C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\tests\\PenguinLauncher.Tests\\bin\\Debug\\net10.0\\PenguinLauncher.Tests.dll\nTest run for C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\tests\\PenguinLauncher.Tests\\bin\\Debug\\net10.0\\PenguinLauncher.Tests.dll (.NETCoreApp,Version=v10.0)\nA total of 1 test files matched the specified pattern.\n\nPassed!  - Failed:     0, Passed:   355, Skipped:     0, Total:   355, Duration: 871 ms - PenguinLauncher.Tests.dll (net10.0)\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-backend-tests.log"
+  },
+  {
+    "name": "fresh-release-build",
+    "command": [
+      "dotnet",
+      "build",
+      "PenguinLauncher.sln",
+      "-c",
+      "Release",
+      "--no-restore",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot",
+    "started": "2026-10-14T09:06:10.261745+03:00",
+    "exit_code": 0,
+    "log": "fresh-release-build.txt",
+    "tail": "  PenguinLauncher -> C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\bin\\Release\\net10.0\\win-x64\\PenguinLauncher.dll\n  PenguinLauncher.Tests -> C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\tests\\PenguinLauncher.Tests\\bin\\Release\\net10.0\\PenguinLauncher.Tests.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.35\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-release-build.log"
+  },
+  {
+    "name": "fresh-npm-ci",
+    "command": [
+      "npm.cmd",
+      "ci",
+      "--ignore-scripts",
+      "--no-fund"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\penguinlauncher-ui",
+    "started": "2026-10-14T09:05:59.405669+03:00",
+    "exit_code": 0,
+    "log": "fresh-npm-ci.txt",
+    "tail": "npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\n\nadded 277 packages, and audited 278 packages in 16s\n\n13 vulnerabilities (4 moderate, 7 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-npm-ci.log"
+  },
+  {
+    "name": "fresh-format",
+    "command": [
+      "dotnet",
+      "format",
+      "PenguinLauncher.sln",
+      "--verify-no-changes",
+      "--no-restore",
+      "--verbosity",
+      "minimal"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot",
+    "started": "2026-10-14T09:06:12.798416+03:00",
+    "exit_code": 2,
+    "log": "fresh-format.txt",
+    "tail": "3,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(184,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(185,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(186,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(187,17): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(188,17): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(189,17): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(190,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(191,9): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(193,9): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(194,9): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(195,13): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(196,9): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\nC:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\Services\\LaunchManager\\LaunchManagerService.cs(198,9): error WHITESPACE: Fix whitespace formatting. Insert '\\s\\s\\s\\s'. [C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\PenguinLauncher\\PenguinLauncher.csproj]\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-format.log"
+  },
+  {
+    "name": "fresh-dotnet-audit",
+    "command": [
+      "dotnet",
+      "list",
+      "PenguinLauncher.sln",
+      "package",
+      "--vulnerable",
+      "--include-transitive",
+      "--format",
+      "json"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot",
+    "started": "2026-10-14T09:06:19.242500+03:00",
+    "exit_code": 0,
+    "log": "fresh-dotnet-audit.txt",
+    "tail": "{\n  \"version\": 1,\n  \"parameters\": \"--vulnerable --include-transitive\",\n  \"sources\": [\n    \"https://api.nuget.org/v3/index.json\"\n  ],\n  \"projects\": [\n    {\n      \"path\": \"C:/Users/Yzn/AppData/Local/hermes/cache/scratch/penguin-project-study/verification-snapshot/src/PenguinLauncher/PenguinLauncher.csproj\"\n    },\n    {\n      \"path\": \"C:/Users/Yzn/AppData/Local/hermes/cache/scratch/penguin-project-study/verification-snapshot/tests/PenguinLauncher.Tests/PenguinLauncher.Tests.csproj\"\n    }\n  ]\n}\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-dotnet-audit.log"
+  },
+  {
+    "name": "fresh-ui-tests",
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\penguinlauncher-ui",
+    "started": "2026-10-14T09:06:15.917507+03:00",
+    "exit_code": 0,
+    "log": "fresh-ui-tests.txt",
+    "tail": "\n> penguinlauncher-ui@1.0.0 test\n> vitest run\n\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv3.2.6 \u001b[39m\u001b[90mC:/Users/Yzn/AppData/Local/hermes/cache/scratch/penguin-project-study/verification-snapshot/src/penguinlauncher-ui\u001b[39m\n\n \u001b[32m\u2713\u001b[39m tests/api/session.test.ts \u001b[2m(\u001b[22m\u001b[2m36 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 20\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/api/client.test.ts \u001b[2m(\u001b[22m\u001b[2m35 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 28\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/isolation.test.tsx \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/DarkTheme.test.tsx \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 80\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/LibraryControls.test.tsx \u001b[2m(\u001b[22m\u001b[2m14 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 332\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/AccountSelectorModal.test.tsx \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 242\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/ApiSessionGate.test.tsx \u001b[2m(\u001b[22m\u001b[2m12 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1055\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m RealApp_NoRequestsUntilBootstrapThenOnlyAuthenticatedRequests \u001b[33m 612\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/DialogPresentation.test.tsx \u001b[2m(\u001b[22m\u001b[2m23 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 860\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m tests/components/GameLibrary.test.tsx \u001b[2m(\u001b[22m\u001b[2m28 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 1768\u001b[2mms\u001b[22m\u001b[39m\n   \u001b[33m\u001b[2m\u2713\u001b[22m\u001b[39m library characterization\u001b[2m > \u001b[22mpaginates 80 then 180 then all and resets on search \u001b[33m 676\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m169 passed\u001b[39m\u001b[22m\u001b[90m (169)\u001b[39m\n\u001b[2m   Start at \u001b[22m 09:06:18\n\u001b[2m   Duration \u001b[22m 15.59s\u001b[2m (transform 886ms, setup 14.72s, collect 4.11s, tests 4.40s, environment 40.93s, prepare 2.73s)\u001b[22m\n\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-ui-tests.log"
+  },
+  {
+    "name": "fresh-ui-typecheck",
+    "command": [
+      "npm.cmd",
+      "run",
+      "typecheck"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\penguinlauncher-ui",
+    "started": "2026-10-14T09:06:33.793441+03:00",
+    "exit_code": 0,
+    "log": "fresh-ui-typecheck.txt",
+    "tail": "\n> penguinlauncher-ui@1.0.0 typecheck\n> tsc --noEmit && tsc --project tsconfig.test.json --noEmit\n\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-ui-typecheck.log"
+  },
+  {
+    "name": "fresh-ui-build",
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\penguinlauncher-ui",
+    "started": "2026-10-14T09:06:37.289861+03:00",
+    "exit_code": 0,
+    "log": "fresh-ui-build.txt",
+    "tail": "\n> penguinlauncher-ui@1.0.0 build\n> tsc && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m\u2713\u001b[39m 1988 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2m../PenguinLauncher/wwwroot/\u001b[22m\u001b[32mindex.html                 \u001b[39m\u001b[1m\u001b[2m  0.73 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:   0.42 kB\u001b[22m\n\u001b[2m../PenguinLauncher/wwwroot/\u001b[22m\u001b[35massets/index-npkNKYyz.css  \u001b[39m\u001b[1m\u001b[2m 25.96 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip:   5.89 kB\u001b[22m\n\u001b[2m../PenguinLauncher/wwwroot/\u001b[22m\u001b[36massets/index-B_76knR7.js   \u001b[39m\u001b[1m\u001b[2m348.01 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m \u2502 gzip: 105.41 kB\u001b[22m\n\u001b[32m\u2713 built in 2.27s\u001b[39m\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-ui-build.log"
+  },
+  {
+    "name": "fresh-npm-audit",
+    "command": [
+      "npm.cmd",
+      "audit",
+      "--json"
+    ],
+    "cwd": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\verification-snapshot\\src\\penguinlauncher-ui",
+    "started": "2026-10-14T09:06:41.464059+03:00",
+    "exit_code": 1,
+    "log": "fresh-npm-audit.txt",
+    "tail": "    \"name\": \"tailwindcss\",\n      \"severity\": \"high\",\n      \"isDirect\": true,\n      \"via\": [\n        \"chokidar\",\n        \"fast-glob\",\n        \"micromatch\",\n        \"postcss-nested\",\n        \"postcss-selector-parser\"\n      ],\n      \"effects\": [],\n      \"range\": \"<=0.0.0-oxide-insiders.ff2c25f || 0.5.0 - 3.4.19\",\n      \"nodes\": [\n        \"node_modules/tailwindcss\"\n      ],\n      \"fixAvailable\": {\n        \"name\": \"tailwindcss\",\n        \"version\": \"4.3.3\",\n        \"isSemVerMajor\": true\n      }\n    },\n    \"tinypool\": {\n      \"name\": \"tinypool\",\n      \"severity\": \"critical\",\n      \"isDirect\": false,\n      \"via\": [\n        {\n          \"source\": 1241260,\n          \"name\": \"tinypool\",\n          \"dependency\": \"tinypool\",\n          \"title\": \"Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution\",\n          \"url\": \"https://github.com/advisories/GHSA-5gmw-xhrv-c9v3\",\n          \"severity\": \"critical\",\n          \"cwe\": [\n            \"CWE-1321\"\n          ],\n          \"cvss\": {\n            \"score\": 0,\n            \"vectorString\": null\n          },\n          \"range\": \"<=2.1.0\"\n        },\n        {\n          \"source\": 1241261,\n          \"name\": \"tinypool\",\n          \"dependency\": \"tinypool\",\n          \"title\": \"Tinypool: Prototype Pollution Gadget to RCE in run() options\",\n          \"url\": \"https://github.com/advisories/GHSA-85c8-ppgw-ccpr\",\n          \"severity\": \"critical\",\n          \"cwe\": [\n            \"CWE-94\",\n            \"CWE-1321\"\n          ],\n          \"cvss\": {\n            \"score\": 0,\n            \"vectorString\": null\n          },\n          \"range\": \"<2.1.2\"\n        }\n      ],\n      \"effects\": [\n        \"vitest\"\n      ],\n      \"range\": \"<=2.1.1\",\n      \"nodes\": [\n        \"node_modules/tinypool\"\n      ],\n      \"fixAvailable\": {\n        \"name\": \"vitest\",\n        \"version\": \"5.0.4\",\n        \"isSemVerMajor\": true\n      }\n    },\n    \"vite\": {\n      \"name\": \"vite\",\n      \"severity\": \"high\",\n      \"isDirect\": true,\n      \"via\": [\n        {\n          \"source\": 1116229,\n          \"name\": \"vite\",\n          \"dependency\": \"vite\",\n          \"title\": \"Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling\",\n          \"url\": \"https://github.com/advisories/GHSA-4w7w-66w2-5vf9\",\n          \"severity\": \"moderate\",\n          \"cwe\": [\n            \"CWE-22\",\n            \"CWE-200\"\n          ],\n          \"cvss\": {\n            \"score\": 0,\n            \"vectorString\": null\n          },\n          \"range\": \"<=6.4.1\"\n        },\n        {\n          \"source\": 1120784,\n          \"name\": \"vite\",\n          \"dependency\": \"vite\",\n          \"title\": \"launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows\",\n          \"url\": \"https://github.com/advisories/GHSA-v6wh-96g9-6wx3\",\n          \"severity\": \"moderate\",\n          \"cwe\": [\n            \"CWE-73\",\n            \"CWE-522\"\n          ],\n          \"cvss\": {\n            \"score\": 0,\n            \"vectorString\": null\n          },\n          \"range\": \"<=6.4.2\"\n        },\n        {\n          \"source\": 1123525,\n          \"name\": \"vite\",\n          \"dependency\": \"vite\",\n          \"title\": \"vite: `server.fs.deny` bypass on Windows alternate paths\",\n          \"url\": \"https://github.com/advisories/GHSA-fx2h-pf6j-xcff\",\n          \"severity\": \"high\",\n          \"cwe\": [\n            \"CWE-22\",\n            \"CWE-200\"\n          ],\n          \"cvss\": {\n            \"score\": 7.5,\n            \"vectorString\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N\"\n          },\n          \"range\": \"<=6.4.2\"\n        },\n        \"esbuild\"\n      ],\n      \"effects\": [],\n      \"range\": \"<=6.4.2\",\n      \"nodes\": [\n        \"node_modules/vite\"\n      ],\n      \"fixAvailable\": {\n        \"name\": \"vite\",\n        \"version\": \"8.3.4\",\n        \"isSemVerMajor\": true\n      }\n    },\n    \"vitest\": {\n      \"name\": \"vitest\",\n      \"severity\": \"critical\",\n      \"isDirect\": true,\n      \"via\": [\n        \"@vitest/mocker\",\n        {\n          \"source\": 1193683,\n          \"name\": \"vitest\",\n          \"dependency\": \"vitest\",\n          \"title\": \"Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock\",\n          \"url\": \"https://github.com/advisories/GHSA-82fw-gwwq-j7x9\",\n          \"severity\": \"moderate\",\n          \"cwe\": [\n            \"CWE-22\"\n          ],\n          \"cvss\": {\n            \"score\": 5.9,\n            \"vectorString\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N\"\n          },\n          \"range\": \">=2.1.0 <4.1.11\"\n        },\n        \"tinypool\"\n      ],\n      \"effects\": [],\n      \"range\": \"0.0.95 - 4.1.10\",\n      \"nodes\": [\n        \"node_modules/vitest\"\n      ],\n      \"fixAvailable\": {\n        \"name\": \"vitest\",\n        \"version\": \"5.0.4\",\n        \"isSemVerMajor\": true\n      }\n    }\n  },\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 4,\n      \"high\": 7,\n      \"critical\": 2,\n      \"total\": 13\n    },\n    \"dependencies\": {\n      \"prod\": 57,\n      \"dev\": 268,\n      \"optional\": 50,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 324\n    }\n  }\n}\n",
+    "original_scratch_log": "C:\\Users\\Yzn\\AppData\\Local\\hermes\\cache\\scratch\\penguin-project-study\\fresh-npm-audit.log"
+  }
+]

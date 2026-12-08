@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "dotnet",
+      "build",
+      "PenguinLauncher.sln",
+      "-c",
+      "Release",
+      "--no-restore",
+      "--verbosity",
+      "minimal"
+    ],
+    "exit_code": 0,
+    "log": "backend-build-final.log"
+  },
+  {
+    "command": [
+      "dotnet",
+      "format",
+      "PenguinLauncher.sln",
+      "--no-restore",
+      "--verify-no-changes",
+      "--verbosity",
+      "minimal"
+    ],
+    "exit_code": 2,
+    "log": "format-final.log"
+  },
+  {
+    "command": [
+      "dotnet",
+      "list",
+      "PenguinLauncher.sln",
+      "package",
+      "--vulnerable",
+      "--include-transitive",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "log": "nuget-audit-final.json"
+  }
+]

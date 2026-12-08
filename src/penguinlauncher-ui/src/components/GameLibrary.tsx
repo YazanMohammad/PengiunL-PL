@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import type { Game, Account, Platform, ConflictInfo, ViewMode, GridDensity, SortOption, InstallationFilter } from '../types';
 import { api } from '../api/client';
+import { libraryChanges } from '../api/libraryChanges';
 import { TopBar } from './TopBar';
 import { Sidebar } from './Sidebar';
 import { GameCard } from './GameCard';
@@ -9,6 +10,7 @@ import { AccountSelectorModal } from './AccountSelectorModal';
 import { AccountsManagerModal } from './AccountsManagerModal';
 import { GameDetailsModal } from './GameDetailsModal';
 import { useGames } from '../hooks/useGames';
+import { createAccountIndex, getGameAccounts } from '../lib/gameAccounts';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Gamepad2, AlertCircle, CheckCircle2, Zap, X } from 'lucide-react';
@@ -22,9 +24,12 @@ export const GameLibrary: React.FC = () => {
     error,
     swappingAccountId,
     rescan,
+    refetch,
     refreshAccounts,
     hotSwap,
   } = useGames();
+
+  useEffect(() => libraryChanges.subscribe(() => { void refetch(); }), [refetch]);
 
   // Search, filter & view state
   const [searchQuery, setSearchQuery] = useState('');
@@ -87,17 +92,36 @@ export const GameLibrary: React.FC = () => {
     return counts;
   }, [uniqueGames]);
 
-  // Per-account game counts
+  const accountIndex = useMemo(() => createAccountIndex(accounts), [accounts]);
+  const ownersByGame = useMemo(() => {
+    const owners = new Map<Game, Account[]>();
+    for (const game of uniqueGames) owners.set(game, getGameAccounts(game, accountIndex));
+    return owners;
+  }, [uniqueGames, accountIndex]);
+
+  // A pending choice must track refreshed accounts and ownership, not stale objects.
+  const activeConflict = useMemo(() => {
+    if (!conflict) return null;
+    const game = uniqueGames.find((candidate) => candidate.id === conflict.gameId);
+    if (!game) return null;
+    const offeredIds = new Set(conflict.availableAccounts
+      .filter((account) => account.platform === game.platform)
+      .map((account) => account.id.toLowerCase()));
+    return {
+      ...conflict,
+      action: game.isInstalled ? 'play' as const : 'install' as const,
+      availableAccounts: (ownersByGame.get(game) ?? []).filter((owner) => offeredIds.has(owner.id.toLowerCase())),
+    };
+  }, [conflict, uniqueGames, ownersByGame]);
+
+  // Count each canonical owner once per deduplicated title.
   const accountGameCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const acc of accounts) {
-      counts[acc.id] = uniqueGames.filter((g) =>
-        g.associatedAccountIds.some((aid) => aid.toLowerCase() === acc.id.toLowerCase()) ||
-        (g.associatedAccountIds.length === 0 && g.platform === acc.platform)
-      ).length;
+    for (const owners of ownersByGame.values()) {
+      for (const owner of owners) counts[owner.id] = (counts[owner.id] ?? 0) + 1;
     }
     return counts;
-  }, [uniqueGames, accounts]);
+  }, [ownersByGame]);
 
   // Selected account object
   const activeSelectedAccount = useMemo(() => {
@@ -116,10 +140,10 @@ export const GameLibrary: React.FC = () => {
 
     // Filter by specific account
     if (selectedAccountId !== 'All') {
-      const targetAcc = accounts.find((a) => a.id.toLowerCase() === selectedAccountId.toLowerCase());
       result = result.filter((g) =>
-        g.associatedAccountIds.some((aid) => aid.toLowerCase() === selectedAccountId.toLowerCase()) ||
-        (targetAcc && g.associatedAccountIds.length === 0 && g.platform === targetAcc.platform)
+        activeSelectedAccount && ownersByGame.get(g)?.some((owner) =>
+          owner.platform === activeSelectedAccount.platform && owner.id.toLowerCase() === selectedAccountId.toLowerCase()
+        )
       );
     }
 
@@ -150,7 +174,7 @@ export const GameLibrary: React.FC = () => {
     });
 
     return result;
-  }, [uniqueGames, selectedPlatform, selectedAccountId, installationFilter, searchQuery, sortOption]);
+  }, [uniqueGames, ownersByGame, activeSelectedAccount, selectedPlatform, selectedAccountId, installationFilter, searchQuery, sortOption]);
 
   const displayedGames = useMemo(() => filteredGames.slice(0, visibleLimit), [filteredGames, visibleLimit]);
 
@@ -164,11 +188,9 @@ export const GameLibrary: React.FC = () => {
   const handlePlay = async (game: Game, explicitAccountId?: string) => {
     // If the game is owned by multiple accounts and no specific account was chosen,
     // show the account choice modal immediately!
-    const owningAccounts = accounts.filter((a) =>
-      game.associatedAccountIds.some((aid) => aid.toLowerCase() === a.id.toLowerCase())
-    );
+    const owningAccounts = ownersByGame.get(game) ?? getGameAccounts(game, accountIndex);
 
-    if (!explicitAccountId && selectedAccountId === 'All' && owningAccounts.length > 1) {
+    if (!explicitAccountId && owningAccounts.length > 1) {
       setConflict({
         gameId: game.id,
         gameName: game.name,
@@ -192,7 +214,11 @@ export const GameLibrary: React.FC = () => {
       if (!targetAccountId) {
         const preflight = await api.preflight(game.id);
         if (preflight.hasConflict && preflight.conflict) {
-          setConflict(preflight.conflict);
+          setConflict({
+            gameId: game.id,
+            gameName: game.name,
+            availableAccounts: preflight.conflict.availableAccounts,
+          });
           return;
         }
       }
@@ -221,8 +247,8 @@ export const GameLibrary: React.FC = () => {
 
   // Conflict modal account selection
   const handleAccountSelect = async (account: Account) => {
-    if (!conflict) return;
-    const targetConflict = conflict;
+    if (!activeConflict) return;
+    const targetConflict = activeConflict;
     setConflict(null);
     setLaunchingGameId(targetConflict.gameId);
 
@@ -356,7 +382,7 @@ export const GameLibrary: React.FC = () => {
                     {filteredGames.length} title{filteredGames.length !== 1 ? 's' : ''} owned by this account.{' '}
                     {!activeSelectedAccount.isActive && (
                       <span className="text-amber-300 font-medium">
-                        Clicking Play will automatically hot-swap into this profile first!
+                        Single-owner titles automatically hot-swap into this profile. Shared titles ask you to choose a profile before playing or installing.
                       </span>
                     )}
                   </p>
@@ -426,7 +452,7 @@ export const GameLibrary: React.FC = () => {
                       onDetails={(g) => setDetailedGame(g)}
                       onSelect={(g) => setDetailedGame(g)}
                       density={gridDensity}
-                      accounts={accounts}
+                      accounts={ownersByGame.get(game) ?? []}
                     />
                   ))}
                 </div>
@@ -446,7 +472,7 @@ export const GameLibrary: React.FC = () => {
                       onDetails={(g) => setDetailedGame(g)}
                       onSelect={(g) => setDetailedGame(g)}
                       isSelected={detailedGame?.id === game.id}
-                      accounts={accounts}
+                      accounts={ownersByGame.get(game) ?? []}
                     />
                   ))}
                 </div>
@@ -486,7 +512,8 @@ export const GameLibrary: React.FC = () => {
 
       {/* Conflict Resolution Modal */}
       <AccountSelectorModal
-        conflict={conflict}
+        conflict={activeConflict}
+        action={activeConflict?.action}
         onSelect={handleAccountSelect}
         onCancel={() => setConflict(null)}
       />
@@ -498,6 +525,7 @@ export const GameLibrary: React.FC = () => {
         accounts={accounts}
         games={uniqueGames}
         onSwapAccount={handleManualSwap}
+        onLibraryRefresh={() => { void refetch(); }}
         onRefresh={() => {
           refreshAccounts();
           rescan();
@@ -512,7 +540,7 @@ export const GameLibrary: React.FC = () => {
 
       {/* Game Details Inspector */}
       <GameDetailsModal
-        game={detailedGame}
+        game={detailedGame ? uniqueGames.find((game) => game.id === detailedGame.id) ?? null : null}
         accounts={accounts}
         onClose={() => setDetailedGame(null)}
         onPlay={handlePlay}

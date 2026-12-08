@@ -6,6 +6,7 @@ using PenguinLauncher.Services.AccountSwapper;
 using PenguinLauncher.Services.GameScanner;
 using PenguinLauncher.Services.LaunchManager;
 using PenguinLauncher.Services.Storage;
+using PenguinLauncher.Services.LibrarySync;
 
 namespace PenguinLauncher;
 
@@ -54,6 +55,7 @@ public class Program
 
         // Register storage
         builder.Services.AddSingleton<JsonStorageService>();
+        builder.Services.AddPenguinLibrarySync();
 
         // Register account swappers (TcNo-inspired session management)
         builder.Services.AddSingleton<IAccountSwapper, SteamAccountSwapper>();
@@ -131,6 +133,7 @@ public class Program
         // ──────────────────────────────────────────────
         app.MapGameEndpoints();
         app.MapAccountEndpoints();
+        app.MapLibraryEndpoints();
         app.MapLaunchEndpoints();
 
         // System info endpoint

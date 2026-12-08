@@ -1,0 +1,1151 @@
+{
+  "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-format.md": {
+    "fenced_blocks": [
+      [
+        7,
+        174
+      ]
+    ],
+    "total_lines": 174,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 2."
+      },
+      {
+        "line": 173,
+        "text": "Native exit code: 2"
+      }
+    ],
+    "formatter_diagnostics": {
+      "Program.cs": 70,
+      "LaunchManagerService.cs": 95
+    }
+  },
+  "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-npm-audit.md": {
+    "fenced_blocks": [
+      [
+        7,
+        316
+      ]
+    ],
+    "total_lines": 316,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 1."
+      },
+      {
+        "line": 10,
+        "text": "  \"vulnerabilities\": {"
+      },
+      {
+        "line": 297,
+        "text": "    \"vulnerabilities\": {"
+      },
+      {
+        "line": 315,
+        "text": "Native exit code: 1"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/final-fix-matrix-npm-inventory.md": {
+    "fenced_blocks": [
+      [
+        7,
+        668
+      ]
+    ],
+    "total_lines": 668,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 0."
+      },
+      {
+        "line": 667,
+        "text": "Native exit code: 0"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-2-format.md": {
+    "fenced_blocks": [
+      [
+        7,
+        243
+      ]
+    ],
+    "total_lines": 243,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 2"
+      },
+      {
+        "line": 241,
+        "text": "NATIVE_EXIT_CODE=2"
+      }
+    ],
+    "formatter_diagnostics": {
+      "Program.cs": 138,
+      "LaunchManagerService.cs": 95
+    }
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-2-npm-audit.md": {
+    "fenced_blocks": [
+      [
+        7,
+        317
+      ]
+    ],
+    "total_lines": 317,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 1"
+      },
+      {
+        "line": 10,
+        "text": "  \"vulnerabilities\": {"
+      },
+      {
+        "line": 297,
+        "text": "    \"vulnerabilities\": {"
+      },
+      {
+        "line": 315,
+        "text": "NATIVE_EXIT_CODE=1"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-2-npm-inventory.md": {
+    "fenced_blocks": [
+      [
+        7,
+        669
+      ]
+    ],
+    "total_lines": 669,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "Native exit: 0"
+      },
+      {
+        "line": 667,
+        "text": "NATIVE_EXIT_CODE=0"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-4-dependencies.md": {
+    "fenced_blocks": [
+      [
+        11,
+        246
+      ],
+      [
+        254,
+        915
+      ],
+      [
+        923,
+        1232
+      ]
+    ],
+    "total_lines": 1232,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      916,
+      917,
+      918,
+      919,
+      920,
+      921,
+      922
+    ],
+    "outcomes": [
+      {
+        "line": 3,
+        "text": "Formatter: exit 2, exactly 233 WHITESPACE diagnostics, limited to unchanged Program.cs and LaunchManagerService.cs. npm audit: exit 1, nine vulnerable package entries, six high and three moderate, matching current baseline. npm ls: exit 0. No dependencies or unrelated formatter files were edited. ANSI styling, line endings and trailing whitespace normalized."
+      },
+      {
+        "line": 9,
+        "text": "Command: `dotnet format PenguinLauncher.sln --verify-no-changes --no-restore --verbosity minimal`; native exit 2."
+      },
+      {
+        "line": 245,
+        "text": "NATIVE_EXIT=2"
+      },
+      {
+        "line": 252,
+        "text": "Command: `npm ls --all`; native exit 0."
+      },
+      {
+        "line": 914,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 921,
+        "text": "Command: `npm audit --json`; native exit 1."
+      },
+      {
+        "line": 926,
+        "text": "  \"vulnerabilities\": {"
+      },
+      {
+        "line": 1213,
+        "text": "    \"vulnerabilities\": {"
+      },
+      {
+        "line": 1231,
+        "text": "NATIVE_EXIT=1"
+      }
+    ],
+    "formatter_diagnostics": {
+      "Program.cs": 138,
+      "LaunchManagerService.cs": 95
+    }
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-4-red.md": {
+    "fenced_blocks": [
+      [
+        11,
+        58
+      ],
+      [
+        62,
+        448
+      ]
+    ],
+    "total_lines": 448,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      59,
+      60,
+      61
+    ],
+    "outcomes": [
+      {
+        "line": 5,
+        "text": "The minimal compiling gate shell rendered children unconditionally. First one-case run: native exit 1, effect called once instead of zero. Full gate suite: all 9 failed before implementation. The final pre-implementation run includes the two Main cases: all 11 failed for absent gate behavior and absent synchronous initialization. DEBUG_PRINT_LIMIT=300 only limits Testing Library's DOM diagnostic, not command output."
+      },
+      {
+        "line": 29,
+        "text": "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯"
+      },
+      {
+        "line": 52,
+        "text": " Test Files  1 failed (1)"
+      },
+      {
+        "line": 53,
+        "text": "      Tests  1 failed (1)"
+      },
+      {
+        "line": 57,
+        "text": "NATIVE_EXIT=1"
+      },
+      {
+        "line": 182,
+        "text": "⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯"
+      },
+      {
+        "line": 442,
+        "text": " Test Files  1 failed (1)"
+      },
+      {
+        "line": 443,
+        "text": "      Tests  11 failed (11)"
+      },
+      {
+        "line": 447,
+        "text": "NATIVE_EXIT=1"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-5-red.md": {
+    "fenced_blocks": [
+      [
+        12,
+        502
+      ]
+    ],
+    "total_lines": 502,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "outcomes": [
+      {
+        "line": 3,
+        "text": "Before host implementation; minimal compilable shells: policy returns null, loopback configuration is a no-op, startup methods throw NotImplementedException, diagnostics serialize the error. Synthetic credentials below are test fixtures only."
+      },
+      {
+        "line": 7,
+        "text": "Native exit: 1"
+      },
+      {
+        "line": 8,
+        "text": "Discovered: 22; passed: 1; failed: 21. Scan-only already returns null. Other failures prove missing policy/configuration, readiness execution, and secret-free diagnostics. Recording transport opened no sockets."
+      },
+      {
+        "line": 132,
+        "text": "[xUnit.net 00:00:00.16]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Desktop_GeneratesFreshCredentialDespiteConfiguredToken [FAIL]"
+      },
+      {
+        "line": 138,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: True, host: \"localhost:5100\", origin: \"http://localhost:5173\", forwardedHost: \"evil.example:5100\", authenticated:[xUnit.net 00:00:00.17]       Assert.NotNull() Failure: Value is null True, status: 200) [FAIL]"
+      },
+      {
+        "line": 143,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: True, host: \"localhost:5100\", origin: \"http://evil.example:5173\", forwardedHost: \"localhost:5100\", authenticated:[xUnit.net 00:00:00.17]       Assert.NotNull() Failure: Value is null True, status: 403) [FAIL]"
+      },
+      {
+        "line": 148,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: True, host: \"localhost:5100\", origin: \"http://localhost:5173\", forwardedHost: \"evil.example:5100\", authenticated: False, status: 401) [FAIL]"
+      },
+      {
+        "line": 153,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: True, host: \"localhost:5100\", origin: \"http://localhost:5173\", forwardedHost: \"localhost:5173\", authenticated: True, status: 200) [FAIL]"
+      },
+      {
+        "line": 158,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: True, host: \"evil.example:5100\", origin: \"http://localhost:5173\", forwardedHost: \"localhost:5100\", authenticated:[xUnit.net 00:00:00.17]       Assert.NotNull() Failure: Value is null True, status: 403) [FAIL]"
+      },
+      {
+        "line": 163,
+        "text": "[xUnit.net 00:00:00.17]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ProxiedBrowser_ValidatesActualHostOriginAndCredential(development: False, host: \"localhost:5100\", origin: \"http://localhost:5173\", forwardedHost: \"localhost:5100\", authenticated: True, status: 403) [FAIL]"
+      },
+      {
+        "line": 168,
+        "text": "[xUnit.net 00:00:00.23]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Server_AnnouncesOnceAfterStartupAndWaitsForShutdown [FAIL][xUnit.net 00:00:00.23]       System.NotImplementedException : The method or operation is not implemented."
+      },
+      {
+        "line": 176,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 183,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 189,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 195,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 201,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 207,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 213,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 220,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 227,
+        "text": "[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.InvalidHttpConfiguration_FailsBeforeStartup(mode: ServerOnly, development: False, token: null, origin: null) [FAIL]"
+      },
+      {
+        "line": 229,
+        "text": "[xUnit.net 00:00:00.25]       Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 234,
+        "text": "[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.InvalidHttpConfiguration_FailsBeforeStartup(mode: ServerOnly, development: False, token: \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", origin: \"http://localhost:5173\") [FAIL]"
+      },
+      {
+        "line": 236,
+        "text": "[xUnit.net 00:00:00.25]       Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 241,
+        "text": "[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.InvalidHttpConfiguration_FailsBeforeStartup(mode: ServerOnly, development: True, token: \"invalid-token\", origin: \"http://localhost:5173\") [FAIL]"
+      },
+      {
+        "line": 243,
+        "text": "[xUnit.net 00:00:00.25]       Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 248,
+        "text": "[xUnit.net 00:00:00.25]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.InvalidHttpConfiguration_FailsBeforeStartup(mode: Desktop, development: True, token: null, origin: \"http://localhost:5173\") [FAIL]"
+      },
+      {
+        "line": 250,
+        "text": "[xUnit.net 00:00:00.25]       Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 255,
+        "text": "[xUnit.net 00:00:00.26]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.HostConfiguration_CannotAddNonLoopbackBindings(source: \"kestrel-config\") [FAIL]"
+      },
+      {
+        "line": 257,
+        "text": "[xUnit.net 00:00:00.26]       Expected: 2"
+      },
+      {
+        "line": 258,
+        "text": "[xUnit.net 00:00:00.26]       Actual:   1"
+      },
+      {
+        "line": 265,
+        "text": "[xUnit.net 00:00:00.27]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.HostConfiguration_CannotAddNonLoopbackBindings(source: \"environment-config\") [FAIL]"
+      },
+      {
+        "line": 267,
+        "text": "[xUnit.net 00:00:00.27]       Expected: 2"
+      },
+      {
+        "line": 268,
+        "text": "[xUnit.net 00:00:00.27]       Actual:   3"
+      },
+      {
+        "line": 275,
+        "text": "[xUnit.net 00:00:00.27]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.HostConfiguration_CannotAddNonLoopbackBindings(source: \"command-line\") [FAIL][xUnit.net 00:00:00.27]       Assert.Equal() Failure: Values differ"
+      },
+      {
+        "line": 276,
+        "text": "[xUnit.net 00:00:00.27]       Expected: 2"
+      },
+      {
+        "line": 278,
+        "text": "[xUnit.net 00:00:00.27]       Actual:   1"
+      },
+      {
+        "line": 285,
+        "text": "[xUnit.net 00:00:00.27]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.StartupDiagnostics_DoNotDiscloseExceptionOrBootstrapCredential [FAIL][xUnit.net 00:00:00.27]       Assert.DoesNotContain() Failure: Sub-string found"
+      },
+      {
+        "line": 294,
+        "text": "[xUnit.net 00:00:00.27]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.ServerOnly_UsesExplicitCredentialAndDevelopmentOrigin [FAIL][xUnit.net 00:00:00.27]       Assert.NotNull() Failure: Value is null"
+      },
+      {
+        "line": 301,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 303,
+        "text": "Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 309,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 311,
+        "text": "Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 317,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 319,
+        "text": "Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 325,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 327,
+        "text": "Expected: typeof(System.ArgumentException)"
+      },
+      {
+        "line": 333,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 335,
+        "text": "Expected: 2"
+      },
+      {
+        "line": 336,
+        "text": "Actual:   1"
+      },
+      {
+        "line": 344,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 346,
+        "text": "Expected: 2"
+      },
+      {
+        "line": 347,
+        "text": "Actual:   3"
+      },
+      {
+        "line": 355,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 357,
+        "text": "Expected: 2"
+      },
+      {
+        "line": 358,
+        "text": "Actual:   1"
+      },
+      {
+        "line": 366,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 376,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 382,
+        "text": "[xUnit.net 00:00:00.28]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Desktop_FailedStartupDoesNotLoadWindow [FAIL]"
+      },
+      {
+        "line": 384,
+        "text": "[xUnit.net 00:00:00.28]       Expected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "line": 385,
+        "text": "[xUnit.net 00:00:00.28]       Actual:   typeof(System.NotImplementedException)"
+      },
+      {
+        "line": 397,
+        "text": "[xUnit.net 00:00:00.28]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Desktop_WaitsForStartupThenLoadsOnCallingStaThread(development: False) [FAIL][xUnit.net 00:00:00.28]       System.NotImplementedException : The method or operation is not implemented."
+      },
+      {
+        "line": 408,
+        "text": "[xUnit.net 00:00:00.28]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Desktop_WaitsForStartupThenLoadsOnCallingStaThread(development: True) [FAIL]"
+      },
+      {
+        "line": 419,
+        "text": "[xUnit.net 00:00:00.29]     PenguinLauncher.Tests.Hosting.LocalApiHostTests.Server_FailedStartupDoesNotAnnounceReadiness [FAIL][xUnit.net 00:00:00.29]       Assert.Throws() Failure: Exception type was not an exact match"
+      },
+      {
+        "line": 421,
+        "text": "[xUnit.net 00:00:00.29]       Expected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "line": 422,
+        "text": "[xUnit.net 00:00:00.29]       Actual:   typeof(System.NotImplementedException)"
+      },
+      {
+        "line": 433,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 435,
+        "text": "Expected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "line": 436,
+        "text": "Actual:   typeof(System.NotImplementedException)"
+      },
+      {
+        "line": 449,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 461,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 473,
+        "text": "  Error Message:"
+      },
+      {
+        "line": 475,
+        "text": "Expected: typeof(System.InvalidOperationException)"
+      },
+      {
+        "line": 476,
+        "text": "Actual:   typeof(System.NotImplementedException)"
+      },
+      {
+        "line": 486,
+        "text": "Test Run Failed.Total tests: 22"
+      },
+      {
+        "line": 496,
+        "text": "Build FAILED."
+      },
+      {
+        "line": 497,
+        "text": "    0 Warning(s)"
+      },
+      {
+        "line": 498,
+        "text": "    0 Error(s)"
+      },
+      {
+        "line": 501,
+        "text": "NATIVE_EXIT=1"
+      }
+    ],
+    "formatter_diagnostics": {}
+  },
+  "docs/superpowers/reports/api-caller-boundary/task-5-verification.md": {
+    "fenced_blocks": [
+      [
+        25,
+        35
+      ],
+      [
+        47,
+        57
+      ],
+      [
+        69,
+        79
+      ],
+      [
+        91,
+        112
+      ],
+      [
+        124,
+        130
+      ],
+      [
+        142,
+        157
+      ],
+      [
+        169,
+        179
+      ],
+      [
+        191,
+        382
+      ],
+      [
+        394,
+        1055
+      ],
+      [
+        1067,
+        1376
+      ],
+      [
+        1388,
+        1398
+      ],
+      [
+        1410,
+        1412
+      ],
+      [
+        1424,
+        1591
+      ],
+      [
+        1603,
+        1605
+      ],
+      [
+        1617,
+        1627
+      ],
+      [
+        1639,
+        1649
+      ],
+      [
+        1655,
+        1668
+      ]
+    ],
+    "total_lines": 1670,
+    "narrative_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392,
+      393,
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066,
+      1377,
+      1378,
+      1379,
+      1380,
+      1381,
+      1382,
+      1383,
+      1384,
+      1385,
+      1386,
+      1387,
+      1399,
+      1400,
+      1401,
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1418,
+      1419,
+      1420,
+      1421,
+      1422,
+      1423,
+      1592,
+      1593,
+      1594,
+      1595,
+      1596,
+      1597,
+      1598,
+      1599,
+      1600,
+      1601,
+      1602,
+      1606,
+      1607,
+      1608,
+      1609,
+      1610,
+      1611,
+      1612,
+      1613,
+      1614,
+      1615,
+      1616,
+      1628,
+      1629,
+      1630,
+      1631,
+      1632,
+      1633,
+      1634,
+      1635,
+      1636,
+      1637,
+      1638,
+      1650,
+      1651,
+      1652,
+      1653,
+      1654,
+      1669,
+      1670
+    ],
+    "outcomes": [
+      {
+        "line": 9,
+        "text": "Commands were run sequentially. Each native command's `$LASTEXITCODE` was captured immediately and emitted as `NATIVE_EXIT`, then returned from the command shell. No Program.Main, native window, real AppData, port probe, or socket listener was used. Host tests used real Kestrel configuration with replacement recording transports, or isolated TestServer/throwing server doubles. The native runtime gap is detailed in task-5-native-smoke.md."
+      },
+      {
+        "line": 21,
+        "text": "Native exit: 0. 22 passed; no failures/skips."
+      },
+      {
+        "line": 33,
+        "text": "Passed!  - Failed:     0, Passed:    22, Skipped:     0, Total:    22, Duration: 688 ms - PenguinLauncher.Tests.dll (net10.0)"
+      },
+      {
+        "line": 34,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 43,
+        "text": "Native exit: 0. 340 passed; no failures/skips."
+      },
+      {
+        "line": 55,
+        "text": "Passed!  - Failed:     0, Passed:   340, Skipped:     0, Total:   340, Duration: 771 ms - PenguinLauncher.Tests.dll (net10.0)"
+      },
+      {
+        "line": 56,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 65,
+        "text": "Native exit: 0. 349 passed; no failures/skips."
+      },
+      {
+        "line": 77,
+        "text": "Passed!  - Failed:     0, Passed:   349, Skipped:     0, Total:   349, Duration: 745 ms - PenguinLauncher.Tests.dll (net10.0)"
+      },
+      {
+        "line": 78,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 87,
+        "text": "Native exit: 0. 90 passed in 5 files; no failures."
+      },
+      {
+        "line": 106,
+        "text": " Test Files  5 passed (5)"
+      },
+      {
+        "line": 107,
+        "text": "      Tests  90 passed (90)"
+      },
+      {
+        "line": 111,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 120,
+        "text": "Native exit: 0. Production and test TypeScript checks both exit 0."
+      },
+      {
+        "line": 129,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 138,
+        "text": "Native exit: 0. 1989 modules; authenticated bundle reviewed."
+      },
+      {
+        "line": 156,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 165,
+        "text": "Native exit: 0. 0 warnings/errors."
+      },
+      {
+        "line": 173,
+        "text": "Build succeeded."
+      },
+      {
+        "line": 174,
+        "text": "    0 Warning(s)"
+      },
+      {
+        "line": 175,
+        "text": "    0 Error(s)"
+      },
+      {
+        "line": 178,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 187,
+        "text": "Native exit: 2. Initial matrix: 189 WHITESPACE diagnostics (93 Program, 95 LaunchManager, 1 newly added test formatting issue). Test formatting issue and touched Program block formatting were corrected below."
+      },
+      {
+        "line": 381,
+        "text": "NATIVE_EXIT=2"
+      },
+      {
+        "line": 390,
+        "text": "Native exit: 0. Exit 0; no invalid dependencies. UNMET OPTIONAL entries are platform/optional dependencies, not invalid packages."
+      },
+      {
+        "line": 1054,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1063,
+        "text": "Native exit: 1. 9 baseline package entries: 3 moderate, 6 high; 324 dependency entries; no dependency changes."
+      },
+      {
+        "line": 1070,
+        "text": "  \"vulnerabilities\": {"
+      },
+      {
+        "line": 1357,
+        "text": "    \"vulnerabilities\": {"
+      },
+      {
+        "line": 1375,
+        "text": "NATIVE_EXIT=1"
+      },
+      {
+        "line": 1384,
+        "text": "Native exit: 0. Both projects: no vulnerable packages given current sources."
+      },
+      {
+        "line": 1397,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1406,
+        "text": "Native exit: 0. No whitespace errors."
+      },
+      {
+        "line": 1411,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1420,
+        "text": "Native exit: 2. Final: 165 WHITESPACE diagnostics (70 Program, 95 LaunchManager), down from 233 baseline; none in new helper/fixture/test files. Program retains its pre-existing incorrectly indented middleware/services sections; formatter locations around the added boundary also describe adjacent existing trivia. No whole-file formatter cleanup."
+      },
+      {
+        "line": 1590,
+        "text": "NATIVE_EXIT=2"
+      },
+      {
+        "line": 1599,
+        "text": "Native exit: 0. New helper/test/fixture formatting verification exit 0."
+      },
+      {
+        "line": 1604,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1613,
+        "text": "Native exit: 0. After formatting corrections/newline normalization: 349 passed, zero failures/skips."
+      },
+      {
+        "line": 1625,
+        "text": "Passed!  - Failed:     0, Passed:   349, Skipped:     0, Total:   349, Duration: 761 ms - PenguinLauncher.Tests.dll (net10.0)"
+      },
+      {
+        "line": 1626,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1635,
+        "text": "Native exit: 0. After formatting corrections: zero warnings/errors."
+      },
+      {
+        "line": 1643,
+        "text": "Build succeeded."
+      },
+      {
+        "line": 1644,
+        "text": "    0 Warning(s)"
+      },
+      {
+        "line": 1645,
+        "text": "    0 Error(s)"
+      },
+      {
+        "line": 1648,
+        "text": "NATIVE_EXIT=0"
+      },
+      {
+        "line": 1656,
+        "text": "GENERATED_DIFF_NATIVE_EXIT=0"
+      }
+    ],
+    "formatter_diagnostics": {
+      "Program.cs": 163,
+      "LaunchManagerService.cs": 190,
+      "LocalApiHostTests.cs": 1
+    }
+  }
+}

@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="db39ee2b-2983-44fe-86e4-a6223b65daa4" name="Yzn@DESKTOP-GE9SQF9 2026-10-22 00:39:49" runUser="DESKTOP-GE9SQF9\Yzn" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-10-22T00:39:49.1791144+03:00" queuing="2026-10-22T00:39:49.1791145+03:00" start="2026-10-22T00:39:48.6105630+03:00" finish="2026-10-22T00:39:49.2561028+03:00" />
+  <TestSettings name="default" id="1a03f267-10e1-4a35-aa81-2830e88dd824">
+    <Deployment runDeploymentRoot="Yzn_DESKTOP-GE9SQF9_2026-10-22_00_39_49" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="eb3d681c-b0a0-499a-b1a7-aa028d73d5d8" testId="162b0307-a7d0-7988-1acb-93f31bd91946" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicDetectsRepeatedPaginationCursor" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0023760" startTime="2026-10-22T00:39:49.1924397+03:00" endTime="2026-10-22T00:39:49.1947765+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb3d681c-b0a0-499a-b1a7-aa028d73d5d8" />
+    <UnitTestResult executionId="190f76f2-7d16-431a-bf48-10037a7f8558" testId="b0d1bec1-99ea-9f9b-f5ed-7b5b00c4416a" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{}}&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0000137" startTime="2026-10-22T00:39:49.1359741+03:00" endTime="2026-10-22T00:39:49.1359886+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="190f76f2-7d16-431a-bf48-10037a7f8558" />
+    <UnitTestResult executionId="43c79dae-b025-4ad2-9879-26ac6d019d4e" testId="49220101-02ba-0ddb-9b26-82671f82450e" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;data\&quot;:{\&quot;me\&quot;:{\&quot;id\&quot;:\&quot;5678\&quot;,\&quot;ownedGameProd&quot;···)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0000684" startTime="2026-10-22T00:39:49.1353546+03:00" endTime="2026-10-22T00:39:49.1353733+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43c79dae-b025-4ad2-9879-26ac6d019d4e" />
+    <UnitTestResult executionId="25d7f84c-ac3d-4373-a506-a91a89d99041" testId="b8f3c047-ebb6-1544-3353-cf73e4b1cae0" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;76561198000000001&quot;, key: &quot;not-a-real-key&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0002516" startTime="2026-10-22T00:39:49.1598087+03:00" endTime="2026-10-22T00:39:49.1598274+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="25d7f84c-ac3d-4373-a506-a91a89d99041" />
+    <UnitTestResult executionId="931b4df9-e5a4-4b76-814b-14d41fcbde24" testId="1b1e9ace-8c4f-3910-5b3f-495b113f9683" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicRefreshesExpiredAuthorizationAndVerifiesItsIdentity" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0013722" startTime="2026-10-22T00:39:49.2100200+03:00" endTime="2026-10-22T00:39:49.2113729+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="931b4df9-e5a4-4b76-814b-14d41fcbde24" />
+    <UnitTestResult executionId="cd47bb3f-2b6f-4888-af99-0f43f8007b00" testId="55c20679-d744-e270-ddef-4cd40c82e014" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:1,\&quot;games\&quot;:[{\&quot;appi&quot;···)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0000526" startTime="2026-10-22T00:39:49.1359368+03:00" endTime="2026-10-22T00:39:49.1359515+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd47bb3f-2b6f-4888-af99-0f43f8007b00" />
+    <UnitTestResult executionId="a9cc3c69-89e8-4264-9169-703bdc1a9ae9" testId="196504ea-21c1-08e7-94c5-7119cdad0ab8" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.UnlinkWithoutExistingDirectoryIsIdempotent" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0015969" startTime="2026-10-22T00:39:49.1906968+03:00" endTime="2026-10-22T00:39:49.1907406+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9cc3c69-89e8-4264-9169-703bdc1a9ae9">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.DirectoryNotFoundException : Could not find a part of the path 'C:\Users\Yzn\AppData\Local\Temp\PenguinLauncher.Tests\d08dd181b4fd4101888d2b66d4b9d2f8\missing\E7DCEE3CC63D170BA049DA2C754A63EA55DCDD8D36F19C552CB59E0D4063B660.protected'.</Message>
+          <StackTrace>   at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+   at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken) in C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs:line 69&#xD;
+   at PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.UnlinkWithoutExistingDirectoryIsIdempotent() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibrarySecurityTests.cs:line 140&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="62ed2f5f-c93c-4b22-8128-ed3e371a31dc" testId="2037b796-2d28-83d5-a02b-ca48ba79cd5e" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:2,\&quot;games\&quot;:[{\&quot;appi&quot;···, count: 1)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0001182" startTime="2026-10-22T00:39:49.1600527+03:00" endTime="2026-10-22T00:39:49.1600692+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62ed2f5f-c93c-4b22-8128-ed3e371a31dc" />
+    <UnitTestResult executionId="b99309c2-dfc9-42ad-af9e-f207d0a4a127" testId="7956be4f-4cc6-778d-e72f-0e2d9ccfd14d" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:0}}&quot;, count: 0)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0001919" startTime="2026-10-22T00:39:49.1600107+03:00" endTime="2026-10-22T00:39:49.1600276+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b99309c2-dfc9-42ad-af9e-f207d0a4a127" />
+    <UnitTestResult executionId="3c19038a-17c9-4b31-8b37-1a6564e54d3d" testId="67d75e9f-2783-adf8-950a-d86e8ae3a0f1" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:2,\&quot;games\&quot;:[{\&quot;appi&quot;···)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0017399" startTime="2026-10-22T00:39:49.1358075+03:00" endTime="2026-10-22T00:39:49.1358266+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c19038a-17c9-4b31-8b37-1a6564e54d3d" />
+    <UnitTestResult executionId="6f6b7a53-9330-435e-8682-dfac615e775c" testId="80024719-1593-71d0-455f-de70178d917b" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.FailedCancelledWritePreservesLastSuccessfulProtectedBundle" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0305527" startTime="2026-10-22T00:39:49.1601088+03:00" endTime="2026-10-22T00:39:49.1783783+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f6b7a53-9330-435e-8682-dfac615e775c" />
+    <UnitTestResult executionId="9f8a8997-5ce4-4b97-a599-7fb03cb2e063" testId="09900ef2-2c7e-bf39-fe05-80b96fad4b6c" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:1,\&quot;games\&quot;:[{\&quot;appi&quot;···)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0001765" startTime="2026-10-22T00:39:49.1358601+03:00" endTime="2026-10-22T00:39:49.1358760+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f8a8997-5ce4-4b97-a599-7fb03cb2e063" />
+    <UnitTestResult executionId="830a09f0-2861-49c9-8f5e-1a8757b82db3" testId="38ea18f6-14f9-a00c-078b-162baf0c5530" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.MismatchedPlatformIdentityCannotBeSaved" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0082270" startTime="2026-10-22T00:39:49.1360325+03:00" endTime="2026-10-22T00:39:49.1411357+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="830a09f0-2861-49c9-8f5e-1a8757b82db3" />
+    <UnitTestResult executionId="c00c44ce-35d4-4ebb-bafa-a2aaa6241e90" testId="ce606bd8-096e-7c65-50b3-9e1e8b9b58fe" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;1234&quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0000082" startTime="2026-10-22T00:39:49.1599045+03:00" endTime="2026-10-22T00:39:49.1599207+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c00c44ce-35d4-4ebb-bafa-a2aaa6241e90" />
+    <UnitTestResult executionId="d808940d-beb6-4ac2-be6b-7ad47767ad3d" testId="91eedd49-b3d1-7ffa-97ef-894d803cf2b1" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.ProtectedBundleCannotBeCopiedToAnotherProfile" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0148855" startTime="2026-10-22T00:39:49.1948488+03:00" endTime="2026-10-22T00:39:49.2099383+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d808940d-beb6-4ac2-be6b-7ad47767ad3d" />
+    <UnitTestResult executionId="9764d7fb-0cd7-4d49-a3e1-a7dd5c4b8516" testId="266d4797-5a1d-fc9a-7543-e4e144e0b3e9" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.CredentialDiagnosticsDoNotExposeTokens" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0023398" startTime="2026-10-22T00:39:49.1789959+03:00" endTime="2026-10-22T00:39:49.1866690+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9764d7fb-0cd7-4d49-a3e1-a7dd5c4b8516">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Sub-string found&#xD;
+                                ↓ (pos 84)&#xD;
+String: ···"user, AccessToken = synthetic-private-acc"···&#xD;
+Found:  "synthetic-private-access"</Message>
+          <StackTrace>   at PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.CredentialDiagnosticsDoNotExposeTokens() in C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibrarySecurityTests.cs:line 148&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="205d2397-2c3e-45c0-b90c-8b5dc2e53d3c" testId="e5e137bf-15bf-4464-dac9-7a2cf20cfc03" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;076561198000000001&quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0000199" startTime="2026-10-22T00:39:49.1598618+03:00" endTime="2026-10-22T00:39:49.1598786+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="205d2397-2c3e-45c0-b90c-8b5dc2e53d3c" />
+    <UnitTestResult executionId="11395641-a029-46e6-8616-6a6a0f1f61db" testId="da039203-e646-72d3-7170-134ad40e7485" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;errors\&quot;:[{\&quot;message\&quot;:\&quot;synthetic-private\&quot;}]}&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0004683" startTime="2026-10-22T00:39:49.1349769+03:00" endTime="2026-10-22T00:39:49.1350209+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="11395641-a029-46e6-8616-6a6a0f1f61db" />
+    <UnitTestResult executionId="9c9561e3-543a-4267-ae1c-5a3c3423ecb3" testId="c029b052-f25d-5bf8-2631-d5adc2ec5444" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:0,\&quot;games\&quot;:[]}}&quot;, count: 0)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0023762" startTime="2026-10-22T00:39:49.1599684+03:00" endTime="2026-10-22T00:39:49.1599844+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c9561e3-543a-4267-ae1c-5a3c3423ecb3" />
+    <UnitTestResult executionId="69469bae-2841-4be3-812f-de6c6474c296" testId="e181497a-7223-98bf-acc3-d5469686e23e" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicRejectsOtherAccountsAuthorizationBeforeAnyLibraryRead" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0029969" startTime="2026-10-22T00:39:49.1909516+03:00" endTime="2026-10-22T00:39:49.1923668+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69469bae-2841-4be3-812f-de6c6474c296" />
+    <UnitTestResult executionId="938ee993-beda-47e8-87f5-31b3ebe8cc89" testId="e8d7e44f-6ca8-0f78-4eb8-e29b4b486625" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;76561198000000001 &quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0013979" startTime="2026-10-22T00:39:49.1596354+03:00" endTime="2026-10-22T00:39:49.1596641+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="938ee993-beda-47e8-87f5-31b3ebe8cc89" />
+    <UnitTestResult executionId="5d980b65-0ebf-4542-8a57-117bb0e0152e" testId="bd80d335-acdb-45ce-6d1a-4926b8a70372" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;synthetic-secret-not-json&quot;)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0015182" startTime="2026-10-22T00:39:49.1358999+03:00" endTime="2026-10-22T00:39:49.1359144+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d980b65-0ebf-4542-8a57-117bb0e0152e" />
+    <UnitTestResult executionId="a6ea521e-4b34-4a84-9497-a377899b939a" testId="a9559c18-86e0-4522-0712-aaea7dd0090c" testName="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;data\&quot;:{\&quot;me\&quot;:{\&quot;id\&quot;:\&quot;1234\&quot;,\&quot;ownedGameProd&quot;···)" computerName="DESKTOP-GE9SQF9" duration="00:00:00.0286206" startTime="2026-10-22T00:39:49.0947543+03:00" endTime="2026-10-22T00:39:49.1286003+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6ea521e-4b34-4a84-9497-a377899b939a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;76561198000000001 &quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="e8d7e44f-6ca8-0f78-4eb8-e29b4b486625">
+      <Execution id="938ee993-beda-47e8-87f5-31b3ebe8cc89" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamRejectsMalformedIdentifiersBeforeSendingAnything" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.UnlinkWithoutExistingDirectoryIsIdempotent" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="196504ea-21c1-08e7-94c5-7119cdad0ab8">
+      <Execution id="a9cc3c69-89e8-4264-9169-703bdc1a9ae9" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="UnlinkWithoutExistingDirectoryIsIdempotent" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.FailedCancelledWritePreservesLastSuccessfulProtectedBundle" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="80024719-1593-71d0-455f-de70178d917b">
+      <Execution id="6f6b7a53-9330-435e-8682-dfac615e775c" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="FailedCancelledWritePreservesLastSuccessfulProtectedBundle" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:2,\&quot;games\&quot;:[{\&quot;appi&quot;···)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="67d75e9f-2783-adf8-950a-d86e8ae3a0f1">
+      <Execution id="3c19038a-17c9-4b31-8b37-1a6564e54d3d" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;076561198000000001&quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="e5e137bf-15bf-4464-dac9-7a2cf20cfc03">
+      <Execution id="205d2397-2c3e-45c0-b90c-8b5dc2e53d3c" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamRejectsMalformedIdentifiersBeforeSendingAnything" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;76561198000000001&quot;, key: &quot;not-a-real-key&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="b8f3c047-ebb6-1544-3353-cf73e4b1cae0">
+      <Execution id="25d7f84c-ac3d-4373-a506-a91a89d99041" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamRejectsMalformedIdentifiersBeforeSendingAnything" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;data\&quot;:{\&quot;me\&quot;:{\&quot;id\&quot;:\&quot;5678\&quot;,\&quot;ownedGameProd&quot;···)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="49220101-02ba-0ddb-9b26-82671f82450e">
+      <Execution id="43c79dae-b025-4ad2-9879-26ac6d019d4e" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EaRejectsIdentityMismatchAndUnavailableInventories" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{}}&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="b0d1bec1-99ea-9f9b-f5ed-7b5b00c4416a">
+      <Execution id="190f76f2-7d16-431a-bf48-10037a7f8558" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;data\&quot;:{\&quot;me\&quot;:{\&quot;id\&quot;:\&quot;1234\&quot;,\&quot;ownedGameProd&quot;···)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="a9559c18-86e0-4522-0712-aaea7dd0090c">
+      <Execution id="a6ea521e-4b34-4a84-9497-a377899b939a" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EaRejectsIdentityMismatchAndUnavailableInventories" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicDetectsRepeatedPaginationCursor" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="162b0307-a7d0-7988-1acb-93f31bd91946">
+      <Execution id="eb3d681c-b0a0-499a-b1a7-aa028d73d5d8" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EpicDetectsRepeatedPaginationCursor" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:1,\&quot;games\&quot;:[{\&quot;appi&quot;···)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="55c20679-d744-e270-ddef-4cd40c82e014">
+      <Execution id="cd47bb3f-2b6f-4888-af99-0f43f8007b00" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.CredentialDiagnosticsDoNotExposeTokens" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="266d4797-5a1d-fc9a-7543-e4e144e0b3e9">
+      <Execution id="9764d7fb-0cd7-4d49-a3e1-a7dd5c4b8516" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="CredentialDiagnosticsDoNotExposeTokens" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:2,\&quot;games\&quot;:[{\&quot;appi&quot;···, count: 1)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="2037b796-2d28-83d5-a02b-ca48ba79cd5e">
+      <Execution id="62ed2f5f-c93c-4b22-8128-ed3e371a31dc" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EaRejectsIdentityMismatchAndUnavailableInventories(body: &quot;{\&quot;errors\&quot;:[{\&quot;message\&quot;:\&quot;synthetic-private\&quot;}]}&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="da039203-e646-72d3-7170-134ad40e7485">
+      <Execution id="11395641-a029-46e6-8616-6a6a0f1f61db" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EaRejectsIdentityMismatchAndUnavailableInventories" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicRejectsOtherAccountsAuthorizationBeforeAnyLibraryRead" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="e181497a-7223-98bf-acc3-d5469686e23e">
+      <Execution id="69469bae-2841-4be3-812f-de6c6474c296" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EpicRejectsOtherAccountsAuthorizationBeforeAnyLibraryRead" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;synthetic-secret-not-json&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="bd80d335-acdb-45ce-6d1a-4926b8a70372">
+      <Execution id="5d980b65-0ebf-4542-8a57-117bb0e0152e" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:0}}&quot;, count: 0)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="7956be4f-4cc6-778d-e72f-0e2d9ccfd14d">
+      <Execution id="b99309c2-dfc9-42ad-af9e-f207d0a4a127" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:0,\&quot;games\&quot;:[]}}&quot;, count: 0)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="c029b052-f25d-5bf8-2631-d5adc2ec5444">
+      <Execution id="9c9561e3-543a-4267-ae1c-5a3c3423ecb3" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamAcceptsExplicitZeroAndDeduplicatesActualAppIds" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamRejectsMalformedIdentifiersBeforeSendingAnything(id: &quot;1234&quot;, key: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="ce606bd8-096e-7c65-50b3-9e1e8b9b58fe">
+      <Execution id="c00c44ce-35d4-4ebb-bafa-a2aaa6241e90" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamRejectsMalformedIdentifiersBeforeSendingAnything" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.MismatchedPlatformIdentityCannotBeSaved" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="38ea18f6-14f9-a00c-078b-162baf0c5530">
+      <Execution id="830a09f0-2861-49c9-8f5e-1a8757b82db3" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="MismatchedPlatformIdentityCannotBeSaved" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.EpicRefreshesExpiredAuthorizationAndVerifiesItsIdentity" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="1b1e9ace-8c4f-3910-5b3f-495b113f9683">
+      <Execution id="931b4df9-e5a4-4b76-814b-14d41fcbde24" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="EpicRefreshesExpiredAuthorizationAndVerifiesItsIdentity" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty(json: &quot;{\&quot;response\&quot;:{\&quot;game_count\&quot;:1,\&quot;games\&quot;:[{\&quot;appi&quot;···)" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="09900ef2-2c7e-bf39-fe05-80b96fad4b6c">
+      <Execution id="9f8a8997-5ce4-4b97-a599-7fb03cb2e063" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="SteamNeverTreatsPrivateIncompleteOrMalformedInventoryAsEmpty" />
+    </UnitTest>
+    <UnitTest name="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.ProtectedBundleCannotBeCopiedToAnotherProfile" storage="c:\users\yzn\desktop\project\pengiunl-pl\tests\penguinlauncher.tests\bin\debug\net10.0\penguinlauncher.tests.dll" id="91eedd49-b3d1-7ffa-97ef-894d803cf2b1">
+      <Execution id="d808940d-beb6-4ac2-be6b-7ad47767ad3d" />
+      <TestMethod codeBase="C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\bin\Debug\net10.0\PenguinLauncher.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests" name="ProtectedBundleCannotBeCopiedToAnotherProfile" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="162b0307-a7d0-7988-1acb-93f31bd91946" executionId="eb3d681c-b0a0-499a-b1a7-aa028d73d5d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0d1bec1-99ea-9f9b-f5ed-7b5b00c4416a" executionId="190f76f2-7d16-431a-bf48-10037a7f8558" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49220101-02ba-0ddb-9b26-82671f82450e" executionId="43c79dae-b025-4ad2-9879-26ac6d019d4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8f3c047-ebb6-1544-3353-cf73e4b1cae0" executionId="25d7f84c-ac3d-4373-a506-a91a89d99041" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b1e9ace-8c4f-3910-5b3f-495b113f9683" executionId="931b4df9-e5a4-4b76-814b-14d41fcbde24" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="55c20679-d744-e270-ddef-4cd40c82e014" executionId="cd47bb3f-2b6f-4888-af99-0f43f8007b00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="196504ea-21c1-08e7-94c5-7119cdad0ab8" executionId="a9cc3c69-89e8-4264-9169-703bdc1a9ae9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2037b796-2d28-83d5-a02b-ca48ba79cd5e" executionId="62ed2f5f-c93c-4b22-8128-ed3e371a31dc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7956be4f-4cc6-778d-e72f-0e2d9ccfd14d" executionId="b99309c2-dfc9-42ad-af9e-f207d0a4a127" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67d75e9f-2783-adf8-950a-d86e8ae3a0f1" executionId="3c19038a-17c9-4b31-8b37-1a6564e54d3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80024719-1593-71d0-455f-de70178d917b" executionId="6f6b7a53-9330-435e-8682-dfac615e775c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09900ef2-2c7e-bf39-fe05-80b96fad4b6c" executionId="9f8a8997-5ce4-4b97-a599-7fb03cb2e063" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="38ea18f6-14f9-a00c-078b-162baf0c5530" executionId="830a09f0-2861-49c9-8f5e-1a8757b82db3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce606bd8-096e-7c65-50b3-9e1e8b9b58fe" executionId="c00c44ce-35d4-4ebb-bafa-a2aaa6241e90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91eedd49-b3d1-7ffa-97ef-894d803cf2b1" executionId="d808940d-beb6-4ac2-be6b-7ad47767ad3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="266d4797-5a1d-fc9a-7543-e4e144e0b3e9" executionId="9764d7fb-0cd7-4d49-a3e1-a7dd5c4b8516" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5e137bf-15bf-4464-dac9-7a2cf20cfc03" executionId="205d2397-2c3e-45c0-b90c-8b5dc2e53d3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="da039203-e646-72d3-7170-134ad40e7485" executionId="11395641-a029-46e6-8616-6a6a0f1f61db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c029b052-f25d-5bf8-2631-d5adc2ec5444" executionId="9c9561e3-543a-4267-ae1c-5a3c3423ecb3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e181497a-7223-98bf-acc3-d5469686e23e" executionId="69469bae-2841-4be3-812f-de6c6474c296" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e8d7e44f-6ca8-0f78-4eb8-e29b4b486625" executionId="938ee993-beda-47e8-87f5-31b3ebe8cc89" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bd80d335-acdb-45ce-6d1a-4926b8a70372" executionId="5d980b65-0ebf-4542-8a57-117bb0e0152e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9559c18-86e0-4522-0712-aaea7dd0090c" executionId="a6ea521e-4b34-4a84-9497-a377899b939a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="23" executed="23" passed="21" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.06]   Discovering: PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    PenguinLauncher.Tests&#xD;
+[xUnit.net 00:00:00.26]       Assert.DoesNotContain() Failure: Sub-string found&#xD;
+[xUnit.net 00:00:00.26]                                       ↓ (pos 84)&#xD;
+[xUnit.net 00:00:00.26]       String: ···"user, AccessToken = synthetic-private-acc"···&#xD;
+[xUnit.net 00:00:00.26]       Found:  "synthetic-private-access"&#xD;
+[xUnit.net 00:00:00.26]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.27]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibrarySecurityTests.cs(148,0): at PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.CredentialDiagnosticsDoNotExposeTokens()&#xD;
+[xUnit.net 00:00:00.27]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.27]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.27]       System.IO.DirectoryNotFoundException : Could not find a part of the path 'C:\Users\Yzn\AppData\Local\Temp\PenguinLauncher.Tests\d08dd181b4fd4101888d2b66d4b9d2f8\missing\E7DCEE3CC63D170BA049DA2C754A63EA55DCDD8D36F19C552CB59E0D4063B660.protected'.&#xD;
+[xUnit.net 00:00:00.27]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.27]            at System.IO.FileSystem.DeleteFile(String fullPath)&#xD;
+[xUnit.net 00:00:00.27]         C:\Users\Yzn\Desktop\project\PengiunL-PL\src\PenguinLauncher\Services\LibrarySync\LibraryStore.cs(69,0): at PenguinLauncher.Services.LibrarySync.LibraryStore.DeleteAsync(String accountId, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:00.27]         C:\Users\Yzn\Desktop\project\PengiunL-PL\tests\PenguinLauncher.Tests\LibrarySync\LibrarySecurityTests.cs(140,0): at PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.UnlinkWithoutExistingDirectoryIsIdempotent()&#xD;
+[xUnit.net 00:00:00.27]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.29]   Finished:    PenguinLauncher.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:39:49.1885231+03:00">
+        <Text>[xUnit.net 00:00:00.26]     PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.CredentialDiagnosticsDoNotExposeTokens [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="DESKTOP-GE9SQF9" outcome="Error" timestamp="2026-10-22T00:39:49.1925357+03:00">
+        <Text>[xUnit.net 00:00:00.27]     PenguinLauncher.Tests.LibrarySync.LibrarySecurityTests.UnlinkWithoutExistingDirectoryIsIdempotent [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
